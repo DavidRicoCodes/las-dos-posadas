@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="470" viewBox="0 0 1020 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<rect x="0" y="0" width="1020" height="470" rx="0" fill="#ACCBE6" stroke="none"/>
+<path d="M0 113Q220 152 420 125T1020 131V470H0Z" fill="#CFE4F3" stroke="none"/>
+<path d="M0 256Q245 218 510 248T1020 238V470H0Z" fill="#ECEEE9" stroke="none"/>
+<path d="M0 373Q193 328 471 368T1020 350V470H0Z" fill="#FFF5E3" stroke="none"/>
+</g>
+</svg>

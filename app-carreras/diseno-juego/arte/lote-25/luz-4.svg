@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g opacity="0.17">
+<ellipse cx="47" cy="24" rx="14" ry="14" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.36">
+<ellipse cx="47" cy="24" rx="8" ry="8" fill="#FCE0B8" stroke="none"/>
+</g>
+</g>
+</svg>

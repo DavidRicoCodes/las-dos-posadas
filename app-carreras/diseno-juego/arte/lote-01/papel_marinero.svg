@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_marinero" width="56" height="116" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="56" height="116" rx="0" fill="#FFF5E3" stroke="none"/>
+<path d="M6 0H25Q26 26 25 52Q24 82 25 116H6Q7 89 6 60Q5 25 6 0" fill="#CFE4F3" stroke="none"/>
+<path d="M30 0H33Q34 61 33 116H30Q31 54 30 0M49 0H51Q50 62 51 116H49Q48 71 49 0" fill="#B9D4EB" stroke="none"/>
+</pattern>
+</svg>

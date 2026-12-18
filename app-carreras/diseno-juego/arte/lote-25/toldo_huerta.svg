@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<path d="M215 286L327 289L343 304L208 304Z" fill="#FFF5E3" stroke="#4A2832"/>
+<g transform="translate(209 0)">
+<path d="M5 289H21L16 309L0 309Z" fill="#A9D08A" stroke="#4A2832"/>
+<rect x="1" y="303" width="14" height="4" rx="0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(225 0)">
+<path d="M5 289H21L16 309L0 309Z" fill="#FFF5E3" stroke="#4A2832"/>
+<rect x="1" y="303" width="14" height="4" rx="0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(241 0)">
+<path d="M5 289H21L16 309L0 309Z" fill="#A9D08A" stroke="#4A2832"/>
+<rect x="1" y="303" width="14" height="4" rx="0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(257 0)">
+<path d="M5 289H21L16 309L0 309Z" fill="#FFF5E3" stroke="#4A2832"/>
+<rect x="1" y="303" width="14" height="4" rx="0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(273 0)">
+<path d="M5 289H21L16 309L0 309Z" fill="#A9D08A" stroke="#4A2832"/>
+<rect x="1" y="303" width="14" height="4" rx="0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(289 0)">
+<path d="M5 289H21L16 309L0 309Z" fill="#FFF5E3" stroke="#4A2832"/>
+<rect x="1" y="303" width="14" height="4" rx="0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(305 0)">
+<path d="M5 289H21L16 309L0 309Z" fill="#A9D08A" stroke="#4A2832"/>
+<rect x="1" y="303" width="14" height="4" rx="0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(321 0)">
+<path d="M5 289H21L16 309L0 309Z" fill="#FFF5E3" stroke="#4A2832"/>
+<rect x="1" y="303" width="14" height="4" rx="0" fill="#7FB06A" stroke="none"/>
+</g>
+<path d="M200 301L215 300L216 323H201Z" fill="#FCE0B8" stroke="#4A2832"/>
+<path d="M196 302L208 290L221 302Z" fill="#7FB06A" stroke="#4A2832"/>
+<path d="M216 305C229 302 227 316 217 322Q221 313 216 310Z" fill="#EE6F87" stroke="#4A2832"/>
+<path d="M217 305Q218 301 222 301" fill="none" stroke="#4A2832"/>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g id="icono">
+<path d="M4 12L24 22L44 12V36L24 27L4 36Z" fill="#F4A3A0" stroke="#4A2832"/>
+<ellipse cx="24" cy="24" rx="12" ry="12" fill="#EE6F87" stroke="#4A2832"/>
+</g>
+</svg>

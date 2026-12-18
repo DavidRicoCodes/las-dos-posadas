@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="corazon">
+<path d="M16 43Q29 46 40 42L30 53Z" fill="#EE6F87" stroke="#4A2832"/>
+<g transform="translate(29 47)">
+<path d="M0 4C-10 -2 -3 -7 0 -3C4 -7 9 -2 0 4" fill="#FFF5E3" stroke="none"/>
+</g>
+</g>
+<g id="menta">
+<path d="M16 43Q29 46 40 42L30 53Z" fill="#B5E3CC" stroke="#4A2832"/>
+<g transform="translate(29 47)">
+<path d="M0 4C-10 -2 -3 -7 0 -3C4 -7 9 -2 0 4" fill="#FFF5E3" stroke="none"/>
+</g>
+</g>
+<g id="lavanda">
+<path d="M16 43Q29 46 40 42L30 53Z" fill="#D4C6F0" stroke="#4A2832"/>
+<g transform="translate(29 47)">
+<path d="M0 4C-10 -2 -3 -7 0 -3C4 -7 9 -2 0 4" fill="#FFF5E3" stroke="none"/>
+</g>
+</g>
+</svg>

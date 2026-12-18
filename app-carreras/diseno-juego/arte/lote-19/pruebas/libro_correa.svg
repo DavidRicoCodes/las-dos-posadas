@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="accesorio">
+<path d="M37 42L11 51" fill="none" stroke="#4A2832"/>
+<path d="M5 42L24 40L28 58L8 61Z" fill="#6F9FCF" stroke="#4A2832"/>
+<path d="M9 43L22 42L24 54L11 57Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M13 42L18 41L20 52L16 49L14 52Z" fill="#EE6F87" stroke="none"/>
+<path d="M10 58L26 55" fill="none" stroke="#4A2832"/>
+</g>
+</svg>

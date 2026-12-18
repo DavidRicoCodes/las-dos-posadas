@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="accesorio">
+<path d="M41 43L15 51L16 46L36 41Z" fill="#B5E3CC" stroke="#4A2832"/>
+<path d="M4 45L22 46L24 58Q13 63 3 57Z" fill="#B5E3CC" stroke="#4A2832"/>
+<g transform="translate(13 53)">
+<g transform="rotate(0)">
+<ellipse cx="0" cy="-3" rx="2.37" ry="3" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-3" rx="2.37" ry="3" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-3" rx="2.37" ry="3" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-3" rx="2.37" ry="3" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-3" rx="2.37" ry="3" fill="#FFF5E3" stroke="none"/>
+</g>
+<ellipse cx="0" cy="0" rx="2.04" ry="2.04" fill="#EBB574" stroke="none"/>
+</g>
+</g>
+</svg>

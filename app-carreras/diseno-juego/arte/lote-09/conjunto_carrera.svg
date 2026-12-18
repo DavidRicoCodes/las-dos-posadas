@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="prenda">
+<path d="M19 42L24 43Q28 49 32 43L37 42Q41 48 41 58Q29 62 15 58Q15 49 19 42Z" fill="#6F9FCF" stroke="#4A2832"/>
+<path d="M17 50L23 53L23 57L16 54M38 49L33 52V57L40 54" fill="#B5E3CC" stroke="none"/>
+<rect x="22" y="48" width="12" height="9" rx="1" fill="#FFF5E3" stroke="#4A2832"/>
+</g>
+</svg>

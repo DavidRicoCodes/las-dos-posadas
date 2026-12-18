@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- El fondo del icono: el cielo de la posada al atardecer. -->
+    <color name="icono_fondo">#FCE0B8</color>
+</resources>

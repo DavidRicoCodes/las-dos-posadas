@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g id="icono">
+<path d="M5 33Q1 9 23 6Q52 -2 58 22Q67 54 41 58Q8 65 5 33Z" fill="#FFF5E3" stroke="#4A2832"/>
+<g transform="translate(8 8)">
+<ellipse cx="24" cy="24" rx="13" ry="13" fill="#EBB574" stroke="#4A2832"/>
+<g transform="translate(24 24)">
+<g transform="rotate(0)">
+<path d="M0 17V21" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(45)">
+<path d="M0 17V21" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(90)">
+<path d="M0 17V21" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(135)">
+<path d="M0 17V21" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(180)">
+<path d="M0 17V21" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(225)">
+<path d="M0 17V21" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(270)">
+<path d="M0 17V21" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(315)">
+<path d="M0 17V21" fill="none" stroke="#4A2832"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

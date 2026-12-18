@@ -1,0 +1,137 @@
+====================================================================================================
+SIMULACIÓN v3 · 12 meses desde el 6-1-2027 · 30 semillas por escenario · con actualizaciones de temporada · política de gasto normal
+====================================================================================================
+
+### Escenario flojo · posada de Mei (flojo)
+mes  | km mes | km cord | hab | niv | resid | paso | vecin | ganado | gastado |  saldo | encant | útil | vacíos | ociosos
+ene  |    4.5 |     5.2 | 2.1 | 1.0 |   2.1 |  0.6 |   0.0 |    383 |     392 |    140 |     3% |  7.0 |    0.0 |     0.0
+feb  |    2.9 |     9.2 | 2.7 | 1.0 |   2.6 |  1.1 |   0.1 |    379 |     402 |    117 |     5% |  6.1 |    0.0 |     0.0
+mar  |    3.3 |    13.3 | 3.0 | 1.0 |   3.0 |  1.9 |   0.7 |    385 |     355 |    147 |    13% |  6.8 |    0.0 |     0.0
+abr  |    3.3 |    17.3 | 3.6 | 1.0 |   3.5 |  2.6 |   1.1 |    456 |     456 |    147 |    22% |  6.1 |    0.1 |     0.0
+may  |    5.2 |    23.4 | 4.0 | 1.1 |   3.9 |  4.1 |   2.2 |    545 |     524 |    168 |    38% |  6.1 |    0.1 |     0.0
+jun  |    2.3 |    26.4 | 4.2 | 1.1 |   4.1 |  4.7 |   2.6 |    472 |     458 |    183 |    13% |  7.2 |    0.2 |     0.0
+jul  |    2.4 |    29.3 | 4.3 | 1.1 |   4.2 |  5.5 |   3.2 |    407 |     404 |    186 |    23% |  5.8 |    0.2 |     0.0
+ago  |    3.0 |    33.1 | 4.5 | 1.1 |   4.5 |  6.3 |   3.9 |    474 |     465 |    195 |    23% |  5.4 |    0.9 |     0.0
+sep  |    2.2 |    36.3 | 4.7 | 1.2 |   4.7 |  6.9 |   4.3 |    475 |     463 |    207 |    26% |  5.6 |    1.3 |     0.0
+oct  |    3.3 |    40.5 | 4.8 | 1.3 |   4.8 |  8.0 |   5.1 |    488 |     521 |    174 |    31% |  5.8 |    1.6 |     0.0
+nov  |    2.2 |    43.2 | 4.9 | 1.5 |   4.9 |  8.6 |   5.6 |    491 |     475 |    189 |    18% |  5.0 |    1.7 |     0.0
+dic  |    2.3 |    45.9 | 5.0 | 1.6 |   5.0 |  9.4 |   6.2 |    475 |     461 |    203 |    23% |  5.1 |    2.1 |     0.0
+ene+ |    0.5 |    46.6 | 5.0 | 1.6 |   5.0 |  9.6 |   6.4 |     79 |      99 |    184 |    32% |  4.7 |    2.1 |     0.0
+Habitaciones (mediana): H1: día 0 · H2: día 10 · H3: día 36 · H4: día 88 · H5: día 228 · H6: 0% la abre
+Días desde que se desbloquea hasta que se compra (mediana, sin teñidos): exterior 65 · mueble 11 · ropa 18
+Reparto del gasto: deseos 35% · ropa 23% · decoracion 12% · mejoras 11% · coleccion 9% · proyectos 7% · barrio 2% · de paso 1% · exterior 1%
+Deseos cumplidos/año: 101 (caprichos de casa: 60) (con pieza de su estilo en abiertos: 7 · con algo del almacén: 76) · rebose del tarro a la hucha: 1558 (22%) · días abiertos: 116
+Puerta: llegan 14/año · con cuarto en el acto 57% los primeros 60 días y 21% después · de paso 9.6/año (deseo cumplido 92% · se quedan porque alguien estrena casita 6.2) · aperturas con un de paso: 6% / 9% · con pieza de su estilo (30): 0.6 · llegan desde la otra posada (desbordamiento): 0.1 · Tula se despierta: 4.3 veces/año · en el 100% de las partidas
+Novedad (habitación, ojal, paquete, temporada, lazo, viajero, sello, evento o Tula): cada 7 días de mediana · la espera más larga del año: 36 días (peor partida: 39) · obras: 22 días desde el permiso (o la v1.1) hasta pagarla · días abiertos con ≥800 monedas: 0%
+Encantados entre los huéspedes en su historia (media · p25-p75 entre partidas): ene 3% (0-0) · mar 13% (0-0) · jun 13% (0-0) · dic 23% (0-50)
+Compartido: especies comunes vistas 8.6/12 · ilustres 1.6/6 · lazos 0.4 · km juntas 74 · proyectos 3.0/5 · casitas en el lazo 12.8 (encendidas con su pieza: 12.7) · de paso que se van con su postal 6.3 · siguen viaje (recibidor ocupado) 0.0 · ilustres que esperan en el sillón 0.5 (días de espera, mediana: 0; siguen en él a final de año: 0.0)
+Caminos de temporada (premios de 6): invierno 2.9 · primavera 3.0 · verano 2.8 · otono 2.3 · navidad 1.3
+
+### Escenario normal · posada de Mei (normal)
+mes  | km mes | km cord | hab | niv | resid | paso | vecin | ganado | gastado |  saldo | encant | útil | vacíos | ociosos
+ene  |   17.5 |    21.2 | 3.8 | 1.0 |   3.8 |  1.9 |   0.0 |    869 |     944 |     75 |    14% | 11.0 |    0.0 |     0.0
+feb  |   12.3 |    37.2 | 4.7 | 1.0 |   4.6 |  4.3 |   0.9 |   1045 |    1001 |    119 |    39% | 15.8 |    0.0 |     0.0
+mar  |   15.4 |    57.0 | 5.2 | 1.2 |   5.1 |  7.8 |   3.3 |   1248 |    1261 |    106 |    55% | 19.1 |    0.0 |     0.0
+abr  |   15.8 |    76.4 | 5.5 | 1.5 |   5.5 | 11.3 |   6.1 |   1455 |    1422 |    139 |    74% | 19.0 |    0.0 |     0.0
+may  |   17.5 |    98.2 | 5.9 | 1.8 |   5.9 | 15.4 |   9.3 |   1730 |    1743 |    126 |    82% | 16.0 |    0.0 |     0.0
+jun  |   15.3 |   116.5 | 6.0 | 1.9 |   6.0 | 19.3 |  12.6 |   1508 |    1495 |    138 |    92% | 23.0 |    0.0 |     0.0
+jul  |   10.2 |   129.7 | 6.0 | 2.0 |   6.0 | 22.0 |  14.6 |   1233 |    1237 |    135 |    76% | 15.2 |    0.0 |     0.0
+ago  |    8.7 |   140.7 | 6.0 | 2.0 |   6.0 | 24.3 |  16.4 |   1081 |    1065 |    150 |    70% | 13.3 |    0.0 |     0.0
+sep  |   12.4 |   156.7 | 6.0 | 2.1 |   6.0 | 27.4 |  19.0 |   1304 |    1261 |    194 |    77% | 12.1 |    0.0 |     0.0
+oct  |   14.5 |   175.0 | 6.0 | 2.1 |   6.0 | 31.2 |  21.7 |   1304 |    1304 |    194 |    90% | 11.9 |    0.0 |     0.0
+nov  |   12.5 |   190.6 | 6.0 | 2.3 |   6.0 | 34.2 |  24.2 |   1366 |    1355 |    204 |    73% | 10.0 |    0.0 |     0.0
+dic  |   11.6 |   205.5 | 6.0 | 2.4 |   6.0 | 37.2 |  26.6 |   1307 |    1272 |    240 |    80% |  9.8 |    0.0 |     0.0
+ene+ |    2.9 |   209.2 | 6.0 | 2.5 |   6.0 | 37.9 |  27.2 |    242 |     266 |    216 |    97% | 10.1 |    0.0 |     0.0
+Habitaciones (mediana): H1: día 0 · H2: día 2 · H3: día 8 · H4: día 18 · H5: día 43 · H6: día 107
+Días desde que se desbloquea hasta que se compra (mediana, sin teñidos): mueble 12 · ropa 42
+Reparto del gasto: deseos 46% · ropa 18% · mejoras 14% · decoracion 10% · proyectos 6% · barrio 5% · de paso 1%
+Deseos cumplidos/año: 275 (caprichos de casa: 101) (con pieza de su estilo en abiertos: 35 · con algo del almacén: 199) · rebose del tarro a la hucha: 569 (4%) · días abiertos: 223
+Puerta: llegan 45/año · con cuarto en el acto 41% los primeros 60 días y 3% después · de paso 37.9/año (deseo cumplido 92% · se quedan porque alguien estrena casita 25.3) · aperturas con un de paso: 13% / 18% · con pieza de su estilo (30): 5.8 · llegan desde la otra posada (desbordamiento): 0.2 · Tula se despierta: 3.4 veces/año · en el 100% de las partidas
+Novedad (habitación, ojal, paquete, temporada, lazo, viajero, sello, evento o Tula): cada 4 días de mediana · la espera más larga del año: 25 días (peor partida: 35) · obras: 72 días desde el permiso (o la v1.1) hasta pagarla · días abiertos con ≥800 monedas: 0%
+Encantados entre los huéspedes en su historia (media · p25-p75 entre partidas): ene 14% (0-25) · mar 55% (19-100) · jun 92% (100-100) · dic 80% (100-100)
+Compartido: especies comunes vistas 11.9/12 · ilustres 5.5/6 · lazos 5.4 · km juntas 337 · proyectos 3.0/5 · casitas en el lazo 53.9 (encendidas con su pieza: 53.9) · de paso que se van con su postal 26.5 · siguen viaje (recibidor ocupado) 0.0 · ilustres que esperan en el sillón 4.9 (días de espera, mediana: 0; siguen en él a final de año: 0.1)
+Caminos de temporada (premios de 6): invierno 5.9 · primavera 5.9 · verano 5.4 · otono 5.1 · navidad 3.7
+
+### Escenario animado · posada de Mei (animado)
+mes  | km mes | km cord | hab | niv | resid | paso | vecin | ganado | gastado |  saldo | encant | útil | vacíos | ociosos
+ene  |   36.6 |    44.7 | 4.9 | 1.0 |   4.9 |  3.6 |   0.0 |   1198 |    1290 |     58 |    18% | 15.2 |    0.0 |     0.0
+feb  |   30.5 |    84.0 | 5.8 | 1.0 |   5.8 |  9.0 |   2.6 |   1590 |    1581 |     68 |    51% | 23.4 |    0.0 |     0.0
+mar  |   38.0 |   131.1 | 6.0 | 1.3 |   6.0 | 16.4 |   7.1 |   2236 |    2185 |    118 |    89% | 25.9 |    0.0 |     0.0
+abr  |   39.0 |   179.5 | 6.0 | 1.8 |   6.0 | 24.1 |  12.3 |   2232 |    2229 |    121 |    97% | 24.0 |    0.0 |     0.0
+may  |   38.2 |   226.9 | 6.0 | 2.0 |   6.0 | 31.4 |  17.9 |   2392 |    2367 |    146 |    98% | 17.5 |    0.0 |     0.0
+jun  |   27.4 |   262.2 | 6.0 | 2.1 |   6.0 | 36.8 |  21.6 |   1963 |    1976 |    133 |    92% | 27.7 |    0.0 |     0.0
+jul  |   23.1 |   291.1 | 6.0 | 2.1 |   6.0 | 41.7 |  25.1 |   1702 |    1702 |    132 |    93% | 15.9 |    0.0 |     0.0
+ago  |   21.0 |   317.1 | 6.0 | 2.3 |   6.0 | 46.1 |  28.1 |   1640 |    1558 |    214 |    89% | 11.6 |    0.0 |     0.0
+sep  |   31.4 |   357.0 | 6.0 | 2.6 |   6.0 | 52.8 |  32.8 |   1937 |    1945 |    206 |    90% |  8.9 |    0.0 |     0.0
+oct  |   37.5 |   403.2 | 6.0 | 2.9 |   6.0 | 60.7 |  37.6 |   2233 |    2187 |    251 |    93% |  5.5 |    0.8 |     0.0
+nov  |   29.3 |   440.1 | 6.0 | 3.0 |   6.0 | 66.8 |  41.6 |   1940 |    1914 |    277 |    97% |  3.5 |    2.4 |     0.0
+dic  |   26.1 |   473.8 | 6.0 | 3.0 |   6.0 | 72.3 |  45.4 |   1843 |    1873 |    247 |    90% |  2.2 |    5.9 |     0.0
+ene+ |    5.4 |   480.9 | 6.0 | 3.0 |   6.0 | 73.4 |  46.0 |    306 |     292 |    261 |    83% |  2.4 |    6.5 |     0.0
+Habitaciones (mediana): H1: día 0 · H2: día 1 · H3: día 3 · H4: día 8 · H5: día 19 · H6: día 44
+Días desde que se desbloquea hasta que se compra (mediana, sin teñidos): exterior 265 · mueble 17 · ropa 42
+Reparto del gasto: deseos 40% · mejoras 15% · ropa 13% · coleccion 9% · decoracion 9% · proyectos 6% · barrio 5% · exterior 2% · de paso 1%
+Deseos cumplidos/año: 375 (caprichos de casa: 76) (con pieza de su estilo en abiertos: 66 · con algo del almacén: 283) · rebose del tarro a la hucha: 28 (0%) · días abiertos: 322
+Puerta: llegan 81/año · con cuarto en el acto 31% los primeros 60 días y 0% después · de paso 73.4/año (deseo cumplido 93% · se quedan porque alguien estrena casita 43.2) · aperturas con un de paso: 19% / 23% · con pieza de su estilo (30): 18.1 · llegan desde la otra posada (desbordamiento): 0.1 · Tula se despierta: 1.0 veces/año · en el 70% de las partidas
+Novedad (habitación, ojal, paquete, temporada, lazo, viajero, sello, evento o Tula): cada 3 días de mediana · la espera más larga del año: 25 días (peor partida: 31) · obras: 95 días desde el permiso (o la v1.1) hasta pagarla · días abiertos con ≥800 monedas: 0%
+Encantados entre los huéspedes en su historia (media · p25-p75 entre partidas): ene 18% (0-29) · mar 89% (83-100) · jun 92% (100-100) · dic 90% (100-100)
+Compartido: especies comunes vistas 11.9/12 · ilustres 6.0/6 · lazos 18.2 · km juntas 773 · proyectos 3.0/5 · casitas en el lazo 93.2 (encendidas con su pieza: 93.2) · de paso que se van con su postal 60.1 · siguen viaje (recibidor ocupado) 0.0 · ilustres que esperan en el sillón 5.9 (días de espera, mediana: 0; siguen en él a final de año: 0.0)
+Caminos de temporada (premios de 6): invierno 6.0 · primavera 6.0 · verano 6.0 · otono 6.0 · navidad 5.2
+
+### Escenario animado+flojo · posada de Mei (animado)
+mes  | km mes | km cord | hab | niv | resid | paso | vecin | ganado | gastado |  saldo | encant | útil | vacíos | ociosos
+ene  |   36.6 |    37.4 | 4.6 | 1.0 |   4.6 |  4.0 |   0.0 |   1174 |    1275 |     50 |    21% | 13.7 |    0.0 |     0.0
+feb  |   30.5 |    68.9 | 5.4 | 1.0 |   5.4 |  9.3 |   2.2 |   1402 |    1385 |     66 |    54% | 21.3 |    0.0 |     0.0
+mar  |   38.0 |   107.8 | 6.0 | 1.3 |   6.0 | 16.1 |   6.2 |   2063 |    2022 |    107 |    80% | 24.0 |    0.0 |     0.0
+abr  |   39.0 |   147.4 | 6.0 | 1.8 |   6.0 | 24.0 |  11.4 |   2268 |    2265 |    110 |    93% | 23.1 |    0.0 |     0.0
+may  |   38.2 |   186.6 | 6.0 | 2.0 |   6.0 | 31.2 |  16.7 |   2345 |    2298 |    156 |    99% | 17.9 |    0.0 |     0.0
+jun  |   27.4 |   214.6 | 6.0 | 2.0 |   6.0 | 36.3 |  20.5 |   1914 |    1919 |    151 |    95% | 26.9 |    0.0 |     0.0
+jul  |   23.1 |   238.3 | 6.0 | 2.1 |   6.0 | 40.9 |  24.4 |   1776 |    1765 |    162 |    90% | 14.0 |    0.0 |     0.0
+ago  |   21.0 |   260.2 | 6.0 | 2.3 |   6.0 | 45.1 |  27.4 |   1710 |    1655 |    217 |    87% | 10.9 |    0.0 |     0.0
+sep  |   31.4 |   292.6 | 6.0 | 2.6 |   6.0 | 51.8 |  32.2 |   1973 |    1988 |    202 |   100% |  9.1 |    0.0 |     0.0
+oct  |   37.5 |   330.9 | 6.0 | 2.9 |   6.0 | 59.6 |  37.3 |   2259 |    2241 |    220 |    93% |  6.0 |    0.0 |     0.0
+nov  |   29.3 |   360.7 | 6.0 | 3.0 |   6.0 | 65.7 |  41.4 |   1986 |    1946 |    261 |    93% |  3.6 |    0.9 |     0.0
+dic  |   26.1 |   387.2 | 6.0 | 3.0 |   6.0 | 71.2 |  45.2 |   1805 |    1819 |    247 |    90% |  2.6 |    3.3 |     0.0
+ene+ |    5.4 |   392.7 | 6.0 | 3.0 |   6.0 | 72.3 |  45.9 |    315 |     307 |    255 |    90% |  2.7 |    3.9 |     0.0
+Habitaciones (mediana): H1: día 0 · H2: día 1 · H3: día 4 · H4: día 9 · H5: día 22 · H6: día 54
+Días desde que se desbloquea hasta que se compra (mediana, sin teñidos): exterior 264 · mueble 14 · ropa 44
+Reparto del gasto: deseos 40% · mejoras 15% · ropa 13% · decoracion 10% · coleccion 8% · barrio 6% · proyectos 6% · exterior 2% · de paso 1%
+Deseos cumplidos/año: 371 (caprichos de casa: 75) (con pieza de su estilo en abiertos: 60 · con algo del almacén: 279) · rebose del tarro a la hucha: 30 (0%) · días abiertos: 323
+Puerta: llegan 81/año · con cuarto en el acto 30% los primeros 60 días y 1% después · de paso 72.3/año (deseo cumplido 92% · se quedan porque alguien estrena casita 42.6) · aperturas con un de paso: 20% / 23% · con pieza de su estilo (30): 15.6 · llegan desde la otra posada (desbordamiento): 0.0 · Tula se despierta: 1.0 veces/año · en el 70% de las partidas
+Novedad (habitación, ojal, paquete, temporada, lazo, viajero, sello, evento o Tula): cada 4 días de mediana · la espera más larga del año: 24 días (peor partida: 31) · obras: 88 días desde el permiso (o la v1.1) hasta pagarla · días abiertos con ≥800 monedas: 0%
+Encantados entre los huéspedes en su historia (media · p25-p75 entre partidas): ene 21% (0-40) · mar 80% (67-100) · jun 95% (100-100) · dic 90% (100-100)
+
+### Escenario animado+flojo · posada de Cristina (flojo)
+mes  | km mes | km cord | hab | niv | resid | paso | vecin | ganado | gastado |  saldo | encant | útil | vacíos | ociosos
+ene  |    3.1 |    12.2 | 2.8 | 1.0 |   2.0 |  0.2 |   0.0 |    374 |     421 |    103 |    19% |  8.4 |    0.0 |     0.0
+feb  |    4.2 |    24.1 | 3.9 | 1.0 |   3.9 |  1.0 |   0.2 |    678 |     679 |    102 |    22% | 12.6 |    0.0 |     0.0
+mar  |    3.3 |    36.9 | 4.7 | 1.0 |   4.6 |  1.8 |   1.0 |    688 |     671 |    120 |    27% | 16.9 |    0.0 |     0.0
+abr  |    2.6 |    49.3 | 5.0 | 1.1 |   5.0 |  2.6 |   1.7 |    675 |     667 |    127 |    36% | 19.3 |    0.0 |     0.0
+may  |    3.9 |    62.7 | 5.2 | 1.2 |   5.2 |  4.0 |   2.7 |    619 |     629 |    118 |    33% | 19.6 |    0.0 |     0.0
+jun  |    2.6 |    72.1 | 5.6 | 1.3 |   5.6 |  4.6 |   3.3 |    633 |     630 |    120 |    42% | 21.4 |    0.0 |     0.0
+jul  |    2.3 |    80.2 | 5.8 | 1.3 |   5.8 |  5.3 |   3.7 |    620 |     613 |    127 |    27% | 20.4 |    0.0 |     0.0
+ago  |    3.3 |    88.7 | 5.9 | 1.4 |   5.8 |  6.3 |   4.7 |    617 |     598 |    145 |    33% | 20.4 |    0.0 |     0.0
+sep  |    4.0 |   100.5 | 6.0 | 1.5 |   6.0 |  7.6 |   5.8 |    666 |     672 |    139 |    55% | 21.7 |    0.0 |     0.0
+oct  |    3.2 |   113.1 | 6.0 | 1.6 |   6.0 |  8.8 |   6.6 |    684 |     681 |    142 |    30% | 23.2 |    0.0 |     0.0
+nov  |    2.2 |   122.6 | 6.0 | 1.7 |   6.0 |  9.6 |   7.1 |    529 |     553 |    118 |    27% | 22.7 |    0.0 |     0.0
+dic  |    1.9 |   131.0 | 6.0 | 1.7 |   6.0 | 10.3 |   7.6 |    555 |     521 |    151 |    23% | 24.7 |    0.0 |     0.0
+ene+ |    0.4 |   132.8 | 6.0 | 1.7 |   6.0 | 10.5 |   7.7 |     85 |      90 |    147 |    20% | 25.0 |    0.0 |     0.0
+Habitaciones (mediana): H1: día 0 · H2: día 9 · H3: día 16 · H4: día 31 · H5: día 72 · H6: día 172
+Días desde que se desbloquea hasta que se compra (mediana, sin teñidos): mueble 22 · ropa 69
+Reparto del gasto: deseos 58% · decoracion 13% · mejoras 11% · ropa 9% · proyectos 6% · barrio 3% · de paso 0%
+Deseos cumplidos/año: 167 (caprichos de casa: 109) (con pieza de su estilo en abiertos: 20 · con algo del almacén: 118) · rebose del tarro a la hucha: 1898 (20%) · días abiertos: 121
+Puerta: llegan 14/año · con cuarto en el acto 60% los primeros 60 días y 7% después · de paso 10.5/año (deseo cumplido 96% · se quedan porque alguien estrena casita 6.8) · aperturas con un de paso: 5% / 9% · con pieza de su estilo (30): 1.5 · llegan desde la otra posada (desbordamiento): 2.5 · Tula se despierta: 4.3 veces/año · en el 100% de las partidas
+Novedad (habitación, ojal, paquete, temporada, lazo, viajero, sello, evento o Tula): cada 4 días de mediana · la espera más larga del año: 26 días (peor partida: 34) · obras: 123 días desde el permiso (o la v1.1) hasta pagarla · días abiertos con ≥800 monedas: 0%
+Encantados entre los huéspedes en su historia (media · p25-p75 entre partidas): ene 19% (0-33) · mar 27% (0-50) · jun 42% (0-100) · dic 23% (0-25)
+Compartido: especies comunes vistas 11.6/12 · ilustres 5.6/6 · lazos 3.1 · km juntas 420 · proyectos 3.0/5 · casitas en el lazo 53.6 (encendidas con su pieza: 53.6) · de paso que se van con su postal 31.1 · siguen viaje (recibidor ocupado) 0.0 · ilustres que esperan en el sillón 4.4 (días de espera, mediana: 0; siguen en él a final de año: 0.0)
+Caminos de temporada (premios de 6): invierno 6.0 · primavera 6.0 · verano 5.6 · otono 5.6 · navidad 3.9
+
+====================================================================================================
+SENSIBILIDAD (S14) · jugadora que se encariña: acepta 20% de las mudanzas (la simulada, 75%) · 30 semillas
+====================================================================================================
+pareja   | acepta | caprichos | ganado/año | saldo dic | deseos (caprichos) | encant mar/jun | casitas | se van con postal
+normal   |   75%  | sí        |      15450 |       240 |    275 ( 101)      |    55% /  92% |    27.2 |  26.5
+normal   |   20%  | sí        |      10524 |       148 |    215 ( 140)      |    54% /  55% |     9.1 |  61.9
+normal   |   20%  | no        |       8992 |       172 |     73 (   2)      |    50% /  37% |     8.2 |  63.1
+animado  |   75%  | sí        |      22903 |       247 |    375 (  76)      |    89% /  92% |    46.0 |  60.1
+animado  |   20%  | sí        |      14450 |       244 |    267 ( 144)      |    57% /  60% |    16.2 | 119.8
+animado  |   20%  | no        |      12926 |       224 |    123 (   2)      |    57% /  53% |    15.8 | 120.1

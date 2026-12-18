@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="piso_musgo" width="132" height="80" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="132" height="80" rx="0" fill="#A9D08A" stroke="none"/>
+<path d="M5 22Q6 15 16 15C18 4 41 4 45 12Q62 12 58 22Q48 31 17 28Q5 29 5 22 M68 59Q60 51 75 49Q84 39 100 48Q118 44 124 56Q126 67 95 66Q73 68 68 59" fill="#94C07A" stroke="none"/>
+<g transform="translate(34 55)">
+<g transform="rotate(17)">
+<path d="M0 0Q3 6 -5 12L-3 13Q4 10 2 0" fill="#7FB06A" stroke="none"/>
+<g transform="rotate(-100)">
+<path d="M0 1C-11 -6 -5 -12 0 -8C6 -13 10 -6 0 1" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="rotate(0)">
+<path d="M0 1C-11 -6 -5 -12 0 -8C6 -13 10 -6 0 1" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="rotate(105)">
+<path d="M0 1C-11 -6 -5 -12 0 -8C6 -13 10 -6 0 1" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+</g>
+<g transform="translate(108 20)">
+<g transform="rotate(-31)">
+<path d="M0 0Q3 6 -5 12L-3 13Q4 10 2 0" fill="#7FB06A" stroke="none"/>
+<g transform="rotate(-100)">
+<path d="M0 1C-11 -6 -5 -12 0 -8C6 -13 10 -6 0 1" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="rotate(0)">
+<path d="M0 1C-11 -6 -5 -12 0 -8C6 -13 10 -6 0 1" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="rotate(105)">
+<path d="M0 1C-11 -6 -5 -12 0 -8C6 -13 10 -6 0 1" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+</g>
+<path d="M71 26L66 18L73 22L77 14L76 26 M12 67L8 60L14 64L18 60L16 68" fill="#7FB06A" stroke="none"/>
+</pattern>
+</svg>

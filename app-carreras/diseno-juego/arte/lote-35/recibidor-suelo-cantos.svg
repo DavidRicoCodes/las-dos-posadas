@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="recibidor-suelo-cantos" patternUnits="userSpaceOnUse" width="64" height="64">
+<rect x="0" y="0" width="64" height="64" rx="0" fill="#CFE4F3" stroke="none"/>
+<g opacity="0.48">
+<ellipse cx="15" cy="13" rx="12" ry="7" fill="#6F9FCF" stroke="none"/>
+<ellipse cx="42" cy="43" rx="15" ry="8" fill="#FFF5E3" stroke="none"/>
+</g>
+</pattern>
+</svg>

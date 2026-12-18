@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La luz del cuarto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ciruela:#2B2036;
+  --ciruela-media:#3C2D4A;
+  --hortensia:#7189C0;
+  --hortensia-sombra:#5A6FA6;
+  --miel:#C98A5B;
+  --luz:#FFD98C;
+  --mantequilla:#F6D66B;
+  --frambuesa:#D9577A;
+  --salvia:#9CC59A;
+  --kraft:#C99B6A;
+  --kraft-hondo:#A87A4C;
+  --leche:#FBEFE0;
+  --leche-suave:#D9C9D8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+  color:var(--leche);
+  background-color:var(--ciruela);
+  /* papel pintado de polillas, casi invisible */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23FBEFE0' fill-opacity='.045'%3E%3Cpath d='M16 18c-6-6-12-2-8 4 2 3 6 2 8-2 2 4 6 5 8 2 4-6-2-10-8-4z'/%3E%3Cpath d='M48 50c-5-5-10-2-7 3 2 3 5 2 7-2 2 4 5 5 7 2 3-5-2-8-7-3z'/%3E%3C/g%3E%3C/svg%3E");
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--mantequilla);color:var(--ciruela)}
+:focus-visible{outline:3px solid var(--mantequilla);outline-offset:3px;border-radius:8px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{overflow:hidden;height:100%;height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;position:relative}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px 0}
+h1{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:24px;line-height:1.1;letter-spacing:.01em}
+.monedas{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 14px 0 8px;border-radius:24px;background:var(--ciruela-media);font-family:"Yusei Magic",sans-serif;font-size:20px;font-variant-numeric:tabular-nums}
+.monedas svg{width:30px;height:30px}
+.luzTxt{padding:4px 18px 0;font-size:14px;line-height:1.35;color:var(--leche-suave);max-width:40ch}
+.luzTxt b{color:var(--luz);font-weight:700;white-space:nowrap}
+
+.cuarto{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.cuarto svg{width:100%;height:100%;display:block;overflow:visible}
+#haz{transition:none}
+.paq-nuevo{cursor:pointer}
+
+/* fila de paquetes */
+.semana{padding:0 14px}
+.semana h2{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:16px;margin:0 4px 6px}
+.paquetes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none}
+.paq{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-height:104px;padding:8px 4px 8px;border-radius:6px 8px 6px 9px;background:var(--kraft);color:var(--ciruela);font-size:13px;line-height:1.2;box-shadow:0 3px 0 var(--kraft-hondo)}
+.paq::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:12px;margin-left:-6px;background:rgba(240,224,182,.55)}
+.paq > *{position:relative}
+.paq svg{width:42px;height:34px}
+.paq b{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:14px}
+.paq.nuevo{background:var(--mantequilla);box-shadow:0 3px 0 #C9A73E;width:100%}
+.paq.nuevo::before{background:rgba(217,87,122,.35)}
+.paq.lazo{background:#E7B7C3;box-shadow:0 3px 0 #C3889A}
+.paq.lazo::before{background:rgba(217,87,122,.5)}
+li.paq{list-style:none}
+
+.acciones{display:flex;gap:10px;padding:12px 14px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.correr{flex:1;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:18px;background:var(--mantequilla);color:var(--ciruela);font-family:"Yusei Magic",sans-serif;font-size:20px;box-shadow:0 4px 0 #C9A73E}
+.correr svg{width:28px;height:28px}
+.catalogo{min-width:112px;min-height:58px;border-radius:18px;border:2px solid rgba(251,239,224,.5);font-family:"Yusei Magic",sans-serif;font-size:17px;display:flex;align-items:center;justify-content:center;gap:6px}
+.catalogo svg{width:22px;height:22px}
+.correr:active{transform:translateY(2px);box-shadow:0 2px 0 #C9A73E}
+
+.velo{position:absolute;inset:0;background:rgba(20,12,26,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{position:absolute;left:0;right:0;bottom:0;background:var(--leche);color:var(--ciruela);border-radius:24px 24px 0 0;padding:22px 20px 18px;padding-bottom:max(18px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.hoja.on{transform:none}
+.hoja h3{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:23px;line-height:1.15;margin-bottom:6px}
+.hoja p{font-size:15px;line-height:1.45;color:#4A3B55;max-width:36ch}
+.caja{display:flex;justify-content:center;margin:12px 0 6px}
+.caja svg{width:180px;height:150px;overflow:visible}
+#tapa{transform-origin:90px 62px;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.caja.abierta #tapa{transform:translate(58px,-30px) rotate(22deg)}
+#objeto{opacity:0;transform:translateY(22px);transition:opacity .4s .25s,transform .7s .25s cubic-bezier(.22,1,.36,1)}
+.caja.abierta #objeto{opacity:1;transform:none}
+.cifras{display:flex;gap:8px;margin:10px 0 0}
+.cifras div{flex:1;border-radius:12px;background:#F1E0CF;padding:8px 10px;font-size:13px;color:#5A4766}
+.cifras strong{display:block;font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:20px;color:var(--ciruela)}
+.hoja .vale{margin-top:14px;width:100%;min-height:54px;border-radius:16px;background:var(--ciruela);color:var(--leche);font-family:"Yusei Magic",sans-serif;font-size:18px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+.item{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:118px;padding:8px 4px;border-radius:12px;background:#F1E0CF;font-size:14px;line-height:1.2;text-align:center}
+.item svg{width:58px;height:52px}
+.item .p{font-weight:700}
+.item[aria-pressed="true"]{outline:3px solid var(--frambuesa)}
+
+@media (max-height:820px){
+  .paq{min-height:96px}
+  .acciones{padding-top:10px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>El cuarto de las dos</h1>
+    <div class="monedas" role="status" aria-live="polite" id="bote" aria-label="240 monedas">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="16.5" r="11" fill="#C9A73E"/><circle cx="15" cy="15" r="11" fill="#F6D66B"/><path d="M15 9.5 c-3 -3 -7 -1 -5 2.4 1.2 2 3.6 1.2 5 -1.2 1.4 2.4 3.8 3.2 5 1.2 2 -3.4 -2 -5.4 -5 -2.4z M15 11 v8" fill="#C9A73E" stroke="#C9A73E" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span id="monedas">240</span>
+    </div>
+  </header>
+  <p class="luzTxt" id="luzTxt">La luz de la ventana ya recorre <b>23 de 40 km</b>. Cuando toque la puerta, se abre la galería.</p>
+
+  <main class="cuarto">
+    <svg id="sala" viewBox="0 0 390 420" role="img" aria-labelledby="salaT salaD">
+      <title id="salaT">El cuarto de las dos, en isométrico</title>
+      <desc id="salaD">Un cuarto azul hortensia con suelo de madera. Una litera: arriba la cama de Mei, abajo la de Cristina. Por la ventana de la izquierda entra un haz de luz que avanza por el suelo con los kilómetros de las dos, hacia una puerta cerrada al fondo: la galería. Malva, una polilla rosa, revolotea junto a la lámpara.</desc>
+      <defs>
+        <pattern id="tablas" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="matrix(0.866 0.5 -0.866 0.5 0 0)">
+          <rect width="12" height="12" fill="#C98A5B"/>
+          <rect width="12" height="1" fill="#B97A4E"/>
+        </pattern>
+        <filter id="suave" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <g id="escena"></g>
+    </svg>
+  </main>
+
+  <section class="semana" aria-labelledby="semT">
+    <h2 id="semT">Paquetes de esta semana</h2>
+    <ul class="paquetes" id="paquetes">
+      <li><button class="paq nuevo" id="nuevo" type="button" aria-label="Paquete nuevo de Cristina, sin abrir. Ha corrido 4,2 km. Toca para abrirlo">
+        <svg viewBox="0 0 42 34" aria-hidden="true"><path d="M4 12 L21 6 L38 12 L21 18Z" fill="#E0B07A"/><path d="M4 12 V26 L21 32 V18Z" fill="#C99B6A"/><path d="M38 12 V26 L21 32 V18Z" fill="#A87A4C"/><path d="M12.5 9 L29.5 15 V22" stroke="#D9577A" stroke-width="3" fill="none"/></svg>
+        <b>¡Nuevo!</b><span>Cristina<br>4,2 km</span></button></li>
+      <li class="paq lazo">
+        <svg viewBox="0 0 42 34" aria-hidden="true"><path d="M4 12 L21 6 L38 12 L21 18Z" fill="#F0C9D3"/><path d="M4 12 V26 L21 32 V18Z" fill="#E7B7C3"/><path d="M38 12 V26 L21 32 V18Z" fill="#C3889A"/><path d="M12.5 9 L29.5 15 M29.5 9 L12.5 15" stroke="#D9577A" stroke-width="2.6"/><path d="M21 12 c-5 -6 -9 -2 -5 1z M21 12 c5 -6 9 -2 5 1z" fill="#D9577A"/></svg>
+        <b>Jueves</b><span>Las dos<br>2 cojines</span></li>
+      <li class="paq">
+        <svg viewBox="0 0 42 34" aria-hidden="true"><path d="M4 12 L21 6 L38 12 L21 18Z" fill="#E0B07A"/><path d="M4 12 V26 L21 32 V18Z" fill="#C99B6A"/><path d="M38 12 V26 L21 32 V18Z" fill="#A87A4C"/><path d="M12 9 L22 13 L30 10" stroke="#F0E0B6" stroke-width="2.6" fill="none"/></svg>
+        <b>Martes</b><span>Cristina<br>una alfombra</span></li>
+      <li class="paq">
+        <svg viewBox="0 0 42 34" aria-hidden="true"><path d="M10 14 L21 10 L32 14 L21 18Z" fill="#E0B07A"/><path d="M10 14 V24 L21 28 V18Z" fill="#C99B6A"/><path d="M32 14 V24 L21 28 V18Z" fill="#A87A4C"/></svg>
+        <b>Lunes</b><span>Mei<br>una taza</span></li>
+    </ul>
+  </section>
+
+  <div class="acciones">
+    <button class="catalogo" id="catalogo" type="button">
+      <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 4 h7 c1 0 1 1 1 1 v14 c0 -1 -1 -1 -1 -1 H3z M19 4 h-7 c-1 0 -1 1 -1 1 v14 c0 -1 1 -1 1 -1 h7z" fill="none" stroke="#FBEFE0" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      Catálogo</button>
+    <button class="correr" type="button">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 19 c0-4 3-6 6-6 l3-6 c1-2 4-2 5 0 l2 4 c1 2 3 3 5 3 c2 0 3 2 3 4 v2 h-24z" fill="#2B2036"/><path d="M3 22 h24" stroke="#D9577A" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Salir a correr</button>
+  </div>
+
+  <div class="velo" id="velo"></div>
+  <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hojaT" aria-hidden="true"><div id="hojaCuerpo"></div></div>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString('es-ES', {maximumFractionDigits:1});
+
+  /* proyección isométrica suave */
+  const K = 23, C = K * .866, S = K * .5, OX = 175, OY = 196;
+  const P = (x, y, z = 0) => [OX + (x - y) * C, OY + (x + y) * S - z * K];
+  const pts = a => a.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+  const poly = (a, fill, extra = '') => `<polygon points="${pts(a)}" fill="${fill}" ${extra}/>`;
+  const W = 10, D = 8, H = 7.6;
+  function caja(x, y, z, w, d, h, top, izq, der, extra = '') {
+    return `<g ${extra}>` +
+      poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], izq) +
+      poly([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], der) +
+      poly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], top) + '</g>';
+  }
+  const elipse = (cx, cy, r, z, fill, extra = '') => {
+    const a = []; for (let i = 0; i < 28; i++) { const t = i / 28 * Math.PI * 2; a.push(P(cx + r * Math.cos(t), cy + r * Math.sin(t), z)); }
+    return poly(a, fill, extra);
+  };
+  /* superficies de pared: (u a lo largo, v altura) */
+  const paredIzq = (y1, y2, z1, z2) => [P(0, y1, z1), P(0, y2, z1), P(0, y2, z2), P(0, y1, z2)];
+  const paredFondo = (x1, x2, z1, z2) => [P(x1, 0, z1), P(x2, 0, z1), P(x2, 0, z2), P(x1, 0, z2)];
+
+  let s = '';
+  /* suelo y paredes */
+  s += poly([P(0, 0, 0), P(W, 0, 0), P(W, D, 0), P(0, D, 0)], 'url(#tablas)');
+  s += poly([P(0, D, 0), P(W, D, 0), P(W, D, -.5), P(0, D, -.5)], '#A86F45');
+  s += poly([P(W, 0, 0), P(W, D, 0), P(W, D, -.5), P(W, 0, -.5)], '#8E5C38');
+  s += poly(paredIzq(0, D, 0, H), '#5F74A8');
+  s += poly(paredFondo(0, W, 0, H), '#7189C0');
+  /* zócalo */
+  s += poly(paredIzq(0, D, 0, .35), '#E6D2B5');
+  s += poly(paredFondo(0, W, 0, .35), '#F4E3C3');
+  /* canto de las paredes cortadas */
+  s += poly([P(0, D, H), P(0, 0, H), P(W, 0, H), P(W, -.35, H), P(-.35, -.35, H), P(-.35, D, H)], '#EFDCC0');
+  s += poly([P(-.35, D, H), P(0, D, H), P(0, D, 0), P(-.35, D, 0)], '#D8C2A2');
+  s += poly([P(W, -.35, H), P(W, 0, H), P(W, 0, 0), P(W, -.35, 0)], '#CDB693');
+  /* cenefa de florecitas pintada en la pared del fondo */
+  for (let x = .5; x < W; x += .8) { const [a, b] = P(x, 0, H - .7); s += `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="1.6" fill="#F4E3C3" opacity=".6"/>`; }
+  for (let y = .5; y < D; y += .8) { const [a, b] = P(0, y, H - .7); s += `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="1.6" fill="#F4E3C3" opacity=".45"/>`; }
+
+  /* ventana (pared izquierda) con atardecer */
+  s += poly(paredIzq(2.2, 4.6, 1.8, 4.8), '#F4E3C3');
+  s += poly(paredIzq(2.4, 4.4, 2, 4.6), '#F4A982');
+  s += poly(paredIzq(2.4, 4.4, 2, 3), '#E98C6B');
+  s += poly(paredIzq(3.2, 4.4, 2, 3.2), '#6E8C5E');
+  { const [a, b] = P(0, 3.0, 4.0); s += `<circle cx="${a}" cy="${b}" r="7" fill="#FFE3A6"/>`; }
+  s += poly(paredIzq(3.35, 3.45, 2, 4.6), '#F4E3C3');
+  s += poly(paredIzq(2.4, 4.4, 3.25, 3.35), '#F4E3C3');
+  s += poly([P(.25, 2.2, 1.8), P(.25, 4.6, 1.8), P(0, 4.6, 1.75), P(0, 2.2, 1.75)], '#E6D2B5');
+
+  /* puerta de la galería (pared del fondo) */
+  s += poly(paredFondo(7.5, 9.3, 0, 4.4), '#F4E3C3');
+  s += poly(paredFondo(7.7, 9.1, 0, 4.2), '#4C5F94', 'id="puerta"');
+  s += poly(paredFondo(7.9, 8.9, 2.4, 3.9), '#5A6FA6');
+  s += poly(paredFondo(7.9, 8.9, .3, 2.1), '#5A6FA6');
+  { const [a, b] = P(8.95, 0, 2.2); s += `<circle cx="${a}" cy="${b}" r="2.4" fill="#F6D66B"/>`; }
+  { const [a, b] = P(8.4, 0, 4.85); s += `<g transform="translate(${a} ${b})"><path d="M-22 -9 h44 l-2 14 h-40z" fill="#F4E3C3" transform="skewY(26.5)"/><text x="0" y="6" text-anchor="middle" font-family="Yusei Magic" font-size="10" fill="#2B2036" transform="skewY(26.5)">galería</text></g>`; }
+
+  /* lámpara de pie en el rincón */
+  s += elipse(.5, 1.3, .4, 0, '#2B2036');
+  { const [a, b] = P(.5, 1.3, 0), [c, d] = P(.5, 1.3, 3.6); s += `<path d="M${a} ${b} L${c} ${d}" stroke="#2B2036" stroke-width="2"/>`; }
+  s += `<g id="halo"><circle cx="${P(.5, 1.3, 3.9)[0]}" cy="${P(.5, 1.3, 3.9)[1]}" r="26" fill="#FFD98C" opacity=".28" filter="url(#suave)"/></g>`;
+  { const [a, b] = P(.5, 1.3, 3.6); s += `<path d="M${a - 13} ${b} L${a - 8} ${b - 16} H${a + 8} L${a + 13} ${b}Z" fill="#F6D66B"/><path d="M${a - 13} ${b} H${a + 13}" stroke="#E0B94B" stroke-width="2"/>`; }
+
+  /* haz de luz: se dibuja aparte para animarlo */
+  s += `<g id="hazG"><polygon id="haz" points="" fill="#FFE3A0" opacity=".62"/><circle id="punta" r="5" fill="#FFF3C9"/><g id="marcas"></g></g>`;
+
+  /* alfombra del martes (paquete de Cristina) */
+  s += elipse(5.2, 4.8, 2.2, .02, '#D9577A');
+  s += elipse(5.2, 4.8, 1.7, .03, '#E98AA2');
+  s += elipse(5.2, 4.8, .9, .04, '#F6D66B');
+  /* cojines gemelos del jueves */
+  s += caja(4.2, 5.2, .04, 1, 1, .35, '#B6D9B3', '#9CC59A', '#86AE84');
+  s += caja(5.6, 3.6, .04, 1, 1, .35, '#F2A0B6', '#D9577A', '#BF4767');
+
+  /* litera junto a la pared del fondo */
+  const madera = ['#E3B98A', '#C99B6A', '#A87A4C'];
+  s += caja(1.2, .05, 0, .2, .2, 4.6, ...madera);
+  s += caja(4.6, .05, 0, .2, .2, 4.6, ...madera);
+  s += caja(1.2, .2, .5, 3.6, 1.9, .25, ...madera);
+  s += caja(1.35, .2, .75, 3.3, 1.8, .35, '#F4E3C3', '#E6D2B5', '#D8C2A2');
+  s += caja(2.4, .2, 1.1, 2.25, 1.8, .14, '#E98AA2', '#D9577A', '#BF4767');
+  s += caja(1.4, .5, 1.1, .8, 1.2, .3, '#FFFFFF', '#EFE6DA', '#DDD2C3');
+  s += caja(1.2, .2, 2.9, 3.6, 1.9, .25, ...madera);
+  s += caja(1.35, .2, 3.15, 3.3, 1.8, .35, '#F4E3C3', '#E6D2B5', '#D8C2A2');
+  s += caja(2.4, .2, 3.5, 2.25, 1.8, .14, '#B6D9B3', '#9CC59A', '#86AE84');
+  s += caja(1.4, .5, 3.5, .8, 1.2, .3, '#FFFFFF', '#EFE6DA', '#DDD2C3');
+  s += caja(1.2, 1.95, 0, .2, .2, 4.6, ...madera);
+  s += caja(4.6, 1.95, 0, .2, .2, 4.6, ...madera);
+  /* escalerilla */
+  for (let z = .9; z < 3.4; z += .55) s += caja(4.8, .5, z, .15, 1.2, .08, ...madera);
+  /* nombres colgados de la litera */
+  const etiqueta = (x, y, z, txt, col) => { const [a, b] = P(x, y, z); return `<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)})"><path d="M0 0 v6" stroke="#2B2036" stroke-width="1"/><rect x="-2" y="6" width="${txt.length * 6.4 + 10}" height="16" rx="3" fill="${col}"/><text x="3" y="18" font-family="Yusei Magic" font-size="11" fill="#2B2036">${txt}</text></g>`; };
+  s += etiqueta(3.4, 2.15, 4.25, 'Mei', '#B6D9B3');
+  s += etiqueta(3.4, 2.15, 1.85, 'Cristina', '#F2A0B6');
+
+  /* estantería con lo desempaquetado */
+  s += caja(5.4, 0, 3.2, 1.9, .7, .12, ...madera);
+  { const [a, b] = P(5.85, .35, 3.32); s += `<g transform="translate(${a} ${b})"><path d="M-5 -10 h10 v8 c0 3 -10 3 -10 0z" fill="#FBEFE0"/><path d="M-5 -7 h10 M-5 -4 h10" stroke="#7189C0" stroke-width="1.4"/><path d="M5 -8 c4 0 4 5 0 5" stroke="#FBEFE0" stroke-width="1.6" fill="none"/></g>`; }
+  { const [a, b] = P(6.9, .35, 3.32); s += `<g transform="translate(${a} ${b})"><path d="M-5 0 h10 l-1.5 -8 h-7z" fill="#C97B5A"/><path d="M0 -8 c-6 -10 -10 -8 -8 -14 M0 -8 c2 -10 8 -12 7 -16 M0 -8 c0 -8 -2 -12 0 -16" stroke="#5E9E6E" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`; }
+  s += `<g id="nuevoEstante"></g>`;
+
+  /* tocadiscos y planta delante a la izquierda */
+  s += caja(.15, 5.4, 0, 1.2, 1.5, 1.4, '#F4E3C3', '#E6D2B5', '#D8C2A2');
+  s += elipse(.75, 6.15, .5, 1.42, '#2B2036');
+  s += elipse(.75, 6.15, .14, 1.43, '#D9577A');
+  s += caja(.3, 7, 0, .9, .8, .9, '#E08A64', '#C97B5A', '#AE6646');
+  { const [a, b] = P(.75, 7.4, .9); s += `<g transform="translate(${a} ${b})"><path d="M0 0 C-18 -14 -26 -30 -20 -44 C-10 -36 -4 -20 0 0 M0 0 C10 -18 22 -26 32 -24 C28 -12 14 -4 0 0 M0 0 C-2 -22 4 -40 12 -50 C16 -36 10 -16 0 0" fill="#5E9E6E"/><path d="M0 0 C-10 -12 -16 -26 -20 -44 M0 0 C10 -10 20 -18 32 -24 M0 0 C2 -18 6 -34 12 -50" stroke="#3F7A52" stroke-width="1.2" fill="none"/></g>`; }
+
+  /* paquete nuevo (aparece al llegar la carrera) */
+  s += `<g id="paqSala" class="paq-nuevo" opacity="0" role="button" aria-label="Paquete de Cristina sin abrir">${caja(6.6, 5.6, 0, 1.2, 1.2, 1, '#E0B07A', '#C99B6A', '#A87A4C')}${caja(7.12, 5.6, 1, .16, 1.2, .01, '#D9577A', '#D9577A', '#D9577A')}</g>`;
+  /* farolillo (lo que trae el paquete) */
+  s += `<g id="farolillo" opacity="0"></g>`;
+
+  /* Malva, la polilla rosa */
+  s += `<g id="malva" transform="translate(${P(.9, 2.2, 4.3)[0]} ${P(.9, 2.2, 4.3)[1]})"><g id="aleteo">
+    <path d="M0 0 C-16 -16 -24 -2 -14 6 C-8 10 -2 6 0 2Z" fill="#F2A0B6"/><path d="M0 0 C16 -16 24 -2 14 6 C8 10 2 6 0 2Z" fill="#F2A0B6"/>
+    <path d="M-4 1 C-10 -4 -14 0 -12 4 C-9 6 -5 4 -4 1Z M4 1 C10 -4 14 0 12 4 C9 6 5 4 4 1Z" fill="#F6D66B"/>
+    <path d="M0 3 C-7 8 -12 16 -6 18 C-2 18 0 12 0 6Z M0 3 C7 8 12 16 6 18 C2 18 0 12 0 6Z" fill="#E98AA2"/>
+    <ellipse cx="0" cy="5" rx="4.5" ry="7" fill="#F6D66B"/>
+    <circle cx="0" cy="-3" r="5" fill="#FBE79A"/>
+    <circle cx="-2" cy="-3.5" r="1.1" fill="#2B2036"/><circle cx="2" cy="-3.5" r="1.1" fill="#2B2036"/>
+    <path d="M-2 -7 C-5 -12 -8 -13 -10 -12 M2 -7 C5 -12 8 -13 10 -12" stroke="#E98AA2" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </g></g>`;
+  $('escena').innerHTML = s;
+
+  /* el haz: nace bajo la ventana y avanza hacia la puerta */
+  const LMAX = 8.4, T = 2.4 / LMAX;
+  const marcas = $('marcas');
+  [10, 20, 30, 40].forEach(k => {
+    const L = k / 40 * LMAX, [a, b] = P(L, 4.4 - T * L + .35, .02);
+    marcas.insertAdjacentHTML('beforeend', `<g aria-hidden="true"><circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2" fill="#FBEFE0" opacity=".7"/><text x="${(a + 5).toFixed(1)}" y="${(b + 4).toFixed(1)}" font-family="Yusei Magic" font-size="10" fill="#FBEFE0" opacity=".85">${k}</text></g>`);
+  });
+  function haz(km) {
+    const L = Math.max(.2, Math.min(1, km / 40)) * LMAX;
+    $('haz').setAttribute('points', pts([P(0, 2.4, .01), P(0, 4.4, .01), P(L, 4.4 - T * L, .01), P(L, 2.4 - T * L, .01)]));
+    const [px, py] = P(L, 3.4 - T * L, .01); $('punta').setAttribute('cx', px.toFixed(1)); $('punta').setAttribute('cy', py.toFixed(1));
+  }
+  let km = 23, monedas = 240;
+  haz(km);
+  function animarHaz(desde, hasta) {
+    if (reduce) { haz(hasta); return; }
+    const t0 = performance.now(), d = 1800;
+    const f = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 4); haz(desde + (hasta - desde) * e); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+  function contar(desde, hasta) {
+    $('bote').setAttribute('aria-label', `${hasta} monedas`);
+    if (reduce) { $('monedas').textContent = hasta; return; }
+    const t0 = performance.now(), d = 1100;
+    const f = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 4); $('monedas').textContent = Math.round(desde + (hasta - desde) * e); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+
+  /* Malva respira */
+  if (!reduce) {
+    $('aleteo').animate([{transform:'translateY(0) scaleX(1)'},{transform:'translateY(-4px) scaleX(.82)'},{transform:'translateY(0) scaleX(1)'}], {duration:1600, iterations:Infinity, easing:'ease-in-out'});
+  }
+
+  /* hoja inferior */
+  let vuelta = null, abierta = false;
+  function abrir(html, origen) {
+    vuelta = origen; $('hojaCuerpo').innerHTML = html;
+    $('hoja').classList.add('on'); $('velo').classList.add('on'); $('hoja').setAttribute('aria-hidden', 'false'); abierta = true;
+    setTimeout(() => { const b = $('hoja').querySelector('button'); b && b.focus({preventScroll:true}); }, reduce ? 0 : 220);
+  }
+  function cerrar() {
+    $('hoja').classList.remove('on'); $('velo').classList.remove('on'); $('hoja').setAttribute('aria-hidden', 'true'); abierta = false;
+    if (vuelta && vuelta.isConnected) vuelta.focus({preventScroll:true});
+  }
+  $('velo').addEventListener('click', cerrar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierta) cerrar(); });
+
+  const FAROL = `<ellipse cx="0" cy="-10" rx="13" ry="15" fill="#F2A0B6"/><path d="M-13 -10 h26 M-12 -16 h24 M-12 -4 h24" stroke="#D9577A" stroke-width="1.2"/><rect x="-6" y="-27" width="12" height="4" rx="1" fill="#D9577A"/><rect x="-6" y="4" width="12" height="4" rx="1" fill="#D9577A"/><circle cx="0" cy="-10" r="24" fill="#FFD98C" opacity=".22"/>`;
+
+  /* la simulación: llega el paquete de Cristina */
+  $('nuevo').addEventListener('click', () => {
+    const paq = $('paqSala');
+    paq.setAttribute('opacity', '1');
+    if (!reduce) paq.animate([{transform:'translateY(-60px)', opacity:0},{transform:'translateY(4px)', opacity:1, offset:.8},{transform:'translateY(0)'}], {duration:700, easing:'cubic-bezier(.22,1,.36,1)'});
+    setTimeout(() => {
+      abrir(`
+        <h3 id="hojaT">Cristina ha corrido 4,2 km</h3>
+        <p>Su carrera llega en un paquete mediano. Malva ya está encima, curioseando.</p>
+        <div class="caja" id="cajaVista">
+          <svg viewBox="0 0 180 150" aria-hidden="true">
+            <path d="M30 70 L90 92 L150 70 V120 L90 142 L30 120Z" fill="#C99B6A"/>
+            <path d="M90 92 V142 L150 120 V70Z" fill="#A87A4C"/>
+            <path d="M30 70 L90 48 L150 70 L90 92Z" fill="#7A5634"/>
+            <g id="objeto"><g transform="translate(84 46)">${FAROL}</g></g>
+            <g id="tapa"><path d="M30 70 L90 48 L150 70 L90 92Z" fill="#E0B07A"/><path d="M60 59 L120 81" stroke="#D9577A" stroke-width="6"/></g>
+          </svg>
+        </div>
+        <button class="vale" id="abrirPaq" type="button">Abrir el paquete</button>`, $('nuevo'));
+      $('abrirPaq').addEventListener('click', () => {
+        $('cajaVista').classList.add('abierta');
+        $('hojaT').textContent = 'Un farolillo de papel';
+        $('hojaCuerpo').querySelector('p').textContent = 'Para dejarlo junto a la alfombra. Da una luz rosa que a Malva le encanta.';
+        $('abrirPaq').remove();
+        $('hojaCuerpo').insertAdjacentHTML('beforeend', `
+          <div class="cifras"><div><strong>+62</strong>monedas al bote</div><div><strong>27,2 km</strong>de luz, de 40</div></div>
+          <button class="vale" id="colgar" type="button">Ponerlo en el cuarto</button>`);
+        $("colgar").focus({preventScroll:true});
+        $('colgar').addEventListener('click', () => {
+          cerrar();
+          paq.setAttribute('opacity', '0');
+          const [a, b] = P(8.3, 5.4, 0);
+          const f = $('farolillo'); f.innerHTML = `<g transform="translate(${a} ${b - 8})">${FAROL}</g>`; f.setAttribute('opacity', '1');
+          if (!reduce) f.animate([{opacity:0, transform:'translateY(-20px)'},{opacity:1, transform:'translateY(0)'}], {duration:900, easing:'cubic-bezier(.22,1,.36,1)'});
+          const m = $('malva'); const [ma, mb] = P(8.3, 5.4, 2.9);
+          if (!reduce) m.animate([{transform:m.getAttribute('transform')},{transform:`translate(${ma}px, ${mb}px)`}].map((k, i) => i === 0 ? {transform:`translate(${P(.9, 2.2, 4.3)[0]}px, ${P(.9, 2.2, 4.3)[1]}px)`} : k), {duration:1600, easing:'cubic-bezier(.22,1,.36,1)', fill:'forwards'});
+          else m.setAttribute('transform', `translate(${ma} ${mb})`);
+          const desde = km; km = 27.2;
+          animarHaz(desde, km);
+          contar(monedas, monedas + 62); monedas += 62;
+          $('luzTxt').innerHTML = `La luz de la ventana ya recorre <b>${fmt(km)} de 40 km</b>. Cuando toque la puerta, se abre la galería.`;
+          const li = $('nuevo').parentElement;
+          li.innerHTML = `<div class="paq"><svg viewBox="0 0 42 34" aria-hidden="true"><ellipse cx="21" cy="17" rx="9" ry="11" fill="#F2A0B6"/><path d="M12 17 h18 M13 12 h16 M13 22 h16" stroke="#D9577A" stroke-width="1.2"/><rect x="17" y="4" width="8" height="3" fill="#D9577A"/><rect x="17" y="27" width="8" height="3" fill="#D9577A"/></svg><b>Hoy</b><span>Cristina<br>un farolillo</span></div>`;
+          vuelta = null;
+        });
+      });
+    }, reduce ? 0 : 650);
+  });
+
+  /* catálogo: lo que se elige a propósito */
+  const CAT = [
+    {id:'guirnalda', n:'Guirnalda de luces', p:90, svg:'<path d="M4 14 C20 30 40 30 56 14" stroke="#2B2036" stroke-width="1.4" fill="none"/><g fill="#F6D66B"><circle cx="12" cy="21" r="4"/><circle cx="24" cy="26" r="4"/><circle cx="36" cy="26" r="4"/><circle cx="48" cy="21" r="4"/></g>'},
+    {id:'gato', n:'Gato de cerámica', p:60, svg:'<ellipse cx="30" cy="36" rx="14" ry="12" fill="#FBEFE0" stroke="#7189C0" stroke-width="2"/><path d="M18 28 l2 -10 l6 6 M42 28 l-2 -10 l-6 6" fill="#FBEFE0" stroke="#7189C0" stroke-width="2"/><circle cx="25" cy="32" r="1.8" fill="#2B2036"/><circle cx="35" cy="32" r="1.8" fill="#2B2036"/><circle cx="30" cy="40" r="3" fill="#D9577A"/>'},
+    {id:'cuadro', n:'Cuadro de setas', p:120, svg:'<rect x="10" y="6" width="40" height="40" fill="#A87A4C"/><rect x="14" y="10" width="32" height="32" fill="#F4E3C3"/><path d="M20 32 c0-8 14-8 14 0z" fill="#D9577A"/><rect x="25" y="32" width="4" height="7" fill="#FBEFE0"/><path d="M34 36 c0-5 8-5 8 0z" fill="#F6D66B"/><rect x="37" y="36" width="2.4" height="4" fill="#FBEFE0"/>'}
+  ];
+  $('catalogo').addEventListener('click', e => {
+    let sel = null;
+    abrir(`<h3 id="hojaT">Catálogo</h3><p>Lo que llega en los paquetes es sorpresa. Esto lo elegís vosotras con las monedas del bote (${monedas}).</p>
+      <div class="items">${CAT.map(c => `<button type="button" class="item" data-id="${c.id}" aria-pressed="false"><svg viewBox="0 0 60 52" aria-hidden="true">${c.svg}</svg>${c.n}<span class="p">${c.p} monedas</span></button>`).join('')}</div>
+      <button class="vale" id="comprar" type="button" disabled>Elegid algo</button>`, e.currentTarget);
+    const bs = [...$('hoja').querySelectorAll('.item')];
+    bs.forEach(b => b.addEventListener('click', () => { bs.forEach(o => o.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); sel = CAT.find(c => c.id === b.dataset.id); $('comprar').disabled = false; $('comprar').textContent = `Comprar por ${sel.p}`; }));
+    $('comprar').addEventListener('click', () => {
+      if (!sel || sel.p > monedas) return;
+      const [a, b] = P(6.2, 0, 4.4);
+      $('nuevoEstante').insertAdjacentHTML('beforeend', `<g transform="translate(${a - 26} ${b - 30}) scale(.9)">${sel.svg}</g>`);
+      contar(monedas, monedas - sel.p); monedas -= sel.p;
+      cerrar();
+    });
+  });
+})();
+</script>
+</body>
+</html>

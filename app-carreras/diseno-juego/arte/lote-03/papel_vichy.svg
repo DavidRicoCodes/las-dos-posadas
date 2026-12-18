@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_vichy" patternUnits="userSpaceOnUse" width="72" height="72">
+<rect x="0" y="0" width="72" height="72" rx="0" fill="#FFF5E3" stroke="none"/>
+<rect x="0" y="0" width="36" height="72" rx="0" fill="#FCDED0" stroke="none"/>
+<rect x="0" y="0" width="72" height="36" rx="0" fill="#FCDED0" stroke="none"/>
+<rect x="0" y="0" width="36" height="36" rx="0" fill="#F9CBC1" stroke="none"/>
+</pattern>
+</svg>

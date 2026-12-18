@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" preserveAspectRatio="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<clipPath id="cristal">
+<rect x="55" y="43" width="86" height="78"/>
+</clipPath>
+</defs>
+<g id="caja" >
+<rect x="0" y="0" width="360" height="280" rx="0" fill="#F6E3C3" stroke="none" />
+<rect x="26" y="10" width="308" height="186" rx="0" fill="#FFF5E3" stroke="none" />
+<path d="M0 0H360L334 10Q180 9 26 10Z" fill="#C4874D" stroke="#4A2832" />
+<path d="M26 10Q25 102 26 196L0 225 M334 10Q335 99 334 196L360 225" fill="none" stroke="#4A2832" />
+<path d="M26 196H334L363 228V284H-3V228Z" fill="#F6E3C3" stroke="#4A2832" />
+<path d="M0 213L26 185Q180 187 334 185L360 213V225L334 196H26L0 225Z" fill="#EBB574" stroke="#4A2832" />
+<path d="M26 185V196M334 185V196" fill="none" stroke="#4A2832" />
+</g>
+<g id="ventana" >
+<rect x="50" y="38" width="96" height="88" rx="3" fill="#EBB574" stroke="#4A2832" />
+<g id="pinar" clip-path="url(#cristal)">
+<rect x="55" y="43" width="86" height="78" rx="0" fill="#FFF5E3" stroke="none" />
+</g>
+<rect x="55" y="43" width="86" height="78" rx="1" fill="none" stroke="#4A2832" />
+<path d="M96 43L95 121H101L101 43Z" fill="#EBB574" stroke="#4A2832" />
+<path d="M46 128L50 125Q99 126 146 125L151 128L150 134Q102 135 46 134Z" fill="#F6E3C3" stroke="#4A2832" />
+<path d="M47 129Q92 130 150 129" fill="none" stroke="#4A2832" />
+</g>
+<g id="mesilla" >
+<path d="M193 186L223 185L222 222Q218 225 216 222L215 215H200L199 223Q195 225 193 222Z" fill="#C4874D" stroke="#4A2832" />
+<path d="M190 183L194 178Q209 179 222 178L226 183V188H190Z" fill="#EBB574" stroke="#4A2832" />
+<path d="M190 183Q211 182 226 183" fill="none" stroke="#4A2832" />
+<rect x="193" y="188" width="30" height="20" rx="2" fill="#EBB574" stroke="#4A2832" />
+<ellipse cx="208" cy="198" rx="3" ry="2.8" fill="#F6E3C3" stroke="#4A2832"/>
+</g>
+<g id="tiza" opacity=".48">
+<rect x="162" y="22" width="36" height="36" rx="7" fill="none" stroke="#4A2832" stroke-dasharray="5 6"/>
+<rect x="168" y="68" width="46" height="46" rx="7" fill="none" stroke="#4A2832" stroke-dasharray="5 6"/>
+<rect x="228" y="68" width="46" height="46" rx="7" fill="none" stroke="#4A2832" stroke-dasharray="5 6"/>
+<rect x="80" y="92" width="36" height="36" rx="7" fill="none" stroke="#4A2832" stroke-dasharray="5 6"/>
+<rect x="188" y="140" width="40" height="40" rx="7" fill="none" stroke="#4A2832" stroke-dasharray="5 6"/>
+<rect x="34" y="208" width="56" height="56" rx="7" fill="none" stroke="#4A2832" stroke-dasharray="5 6"/>
+</g>
+</svg>

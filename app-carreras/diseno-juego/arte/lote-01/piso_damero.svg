@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="piso_damero" width="68" height="68" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="68" height="68" rx="0" fill="#FACDC2" stroke="none"/>
+<path d="M0 0H34Q33 18 34 34Q14 35 0 34Z M34 34Q52 33 68 34V68H34Q35 53 34 34Z" fill="#F3989A" stroke="none"/>
+</pattern>
+</svg>

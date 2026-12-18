@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="prenda">
+<path d="M19 42L24 43Q28 49 32 43L37 42Q41 48 41 58Q29 62 15 58Q15 49 19 42Z" fill="#F4A3A0" stroke="#4A2832"/>
+<path d="M20 43L29 51L37 43M29 51V60" fill="none" stroke="#4A2832"/>
+<ellipse cx="26" cy="53" rx="1.5" ry="1.5" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="26" cy="57" rx="1.5" ry="1.5" fill="#FFF5E3" stroke="none"/>
+</g>
+</svg>

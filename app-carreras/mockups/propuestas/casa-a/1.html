@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La casa abierta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Corben:wght@400;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cielo:#9CC3DE;
+  --cielo-hondo:#7FAED0;
+  --nube:#F6EEDF;
+  --botella:#2D5B55;
+  --botella-hondo:#21463F;
+  --frambuesa:#B43C5A;
+  --frambuesa-hondo:#932C47;
+  --mostaza:#E2B04A;
+  --salvia:#A8C3A0;
+  --rosa:#E9A3A6;
+  --cobalto:#3E63A8;
+  --miel:#C98F55;
+  --tinta:#1E2A3A;
+  --leche:#FFF6E6;
+  --leche-suave:#D7E6DF;
+  --moneda:#F2C14E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-variant-ligatures:no-common-ligatures no-discretionary-ligatures no-contextual;
+  font-family:"Karla",system-ui,sans-serif;
+  color:var(--tinta);
+  background:var(--cielo);
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--mostaza);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--mostaza);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{overflow:hidden;height:100%;height:100dvh;display:flex;flex-direction:column;position:relative;max-width:520px;margin:0 auto}
+
+/* cabecera pintada sobre el cielo */
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px 0}
+h1{font-family:"Corben",serif;font-weight:700;font-size:23px;line-height:1.05;letter-spacing:-.01em;color:var(--tinta)}
+.sub{font-size:14px;line-height:1.3;margin-top:4px;color:#1F3346;max-width:24ch}
+.sub b{font-weight:700}
+.bote{display:flex;align-items:center;gap:6px;min-height:48px;padding:4px 12px 4px 6px;border-radius:26px 22px 24px 20px;background:var(--leche);box-shadow:0 2px 0 rgba(30,42,58,.18),0 6px 14px -6px rgba(30,42,58,.35)}
+.bote svg{width:34px;height:34px}
+.bote span{font-family:"Corben",serif;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;min-width:3ch}
+
+/* el mundo */
+.mundo{flex:1;min-height:0;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.mundo svg{width:100%;height:100%;display:block}
+.hueco{cursor:pointer}
+.hueco .tiza{transition:opacity .3s}
+.hueco:hover .tiza,.hueco:focus-visible .tiza{opacity:1}
+.hueco:focus-visible{outline:none}
+.hueco:focus-visible .marco-foco{stroke:var(--mostaza);stroke-width:3}
+#tula{transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+.tira{transition:height 1.4s cubic-bezier(.22,1,.36,1)}
+
+/* panel inferior: franja de pintura verde botella */
+.panel{position:relative;background:var(--botella);color:var(--leche);padding:6px 16px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.panel::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 14' preserveAspectRatio='none'%3E%3Cpath d='M0 9 C30 4 52 12 88 7 S150 2 186 8 S250 13 292 6 S356 3 390 8 V14 H0Z' fill='%232D5B55'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.panel h2{font-family:"Corben",serif;font-weight:400;font-size:16px;margin:2px 2px 6px}
+.feed{list-style:none;display:flex;flex-direction:column}
+.feed li{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 2px;border-top:1px solid rgba(255,246,230,.14)}
+.feed li:first-child{border-top:0}
+.feed .ico{flex:none;width:32px;height:32px}
+.feed .txt{font-size:14px;line-height:1.25;color:var(--leche-suave)}
+.feed .txt b{color:var(--leche);font-weight:700}
+.feed .dia{margin-left:auto;font-size:13px;color:#BFD4CC;white-space:nowrap}
+.nota{width:100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:8px 12px;margin:2px 0 6px;border-radius:14px 18px 12px 16px;background:var(--mostaza);color:var(--tinta);box-shadow:0 3px 0 #B5862C}
+.nota .ico{width:36px;height:36px;flex:none}
+.nota b{display:block;font-weight:700;font-size:15px}
+.nota small{font-size:13px;color:#3A3222}
+.nota[hidden]{display:none}
+.correr{margin-top:10px;width:100%;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:20px 26px 22px 24px;background:var(--frambuesa);color:#fff;font-family:"Corben",serif;font-weight:700;font-size:19px;box-shadow:0 4px 0 var(--frambuesa-hondo)}
+.correr svg{width:30px;height:30px}
+.correr:active,.nota:active{transform:translateY(2px);box-shadow:0 1px 0 var(--frambuesa-hondo)}
+
+/* hoja inferior */
+.velo{position:absolute;inset:0;background:rgba(20,34,44,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{position:absolute;left:0;right:0;bottom:0;background:#F7DCD6;color:var(--tinta);border-radius:26px 30px 0 0;padding:22px 20px 18px;padding-bottom:max(18px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:0 -10px 30px -10px rgba(20,34,44,.5)}
+.hoja.on{transform:none}
+.hoja h3{font-family:"Corben",serif;font-weight:700;font-size:22px;line-height:1.2;margin-bottom:6px}
+.hoja p{font-size:15px;line-height:1.4;color:#3B2F35;max-width:34ch}
+.cuenta{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.cuenta div{flex:1 1 30%;background:var(--leche);border-radius:14px 16px 12px 18px;padding:8px 10px;font-size:13px;color:#4A3A40}
+.cuenta strong{display:block;font-family:"Corben",serif;font-size:20px;color:var(--tinta);font-variant-numeric:tabular-nums}
+.muebles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.mueble{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:120px;padding:8px 6px;border-radius:16px 14px 18px 12px;background:var(--leche);font-size:14px;line-height:1.2;text-align:center}
+.mueble svg{width:64px;height:58px}
+.mueble .precio{display:flex;align-items:center;gap:3px;font-weight:700}
+.mueble .precio svg{width:16px;height:16px}
+.mueble[aria-pressed="true"]{outline:3px solid var(--frambuesa)}
+.mueble:disabled{opacity:.5;cursor:default}
+.hoja .vale{margin-top:14px;width:100%;min-height:52px;border-radius:18px 22px 20px 16px;background:var(--botella);color:var(--leche);font-family:"Corben",serif;font-weight:700;font-size:17px}
+
+@media (max-height:820px){
+  header{padding-top:10px}
+  .feed li{min-height:40px}
+  .correr{min-height:54px;margin-top:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>La casa abierta</h1>
+      <p class="sub" id="sub">El desván se abre a los 40 km juntas. Lleváis <b id="kmTxt">23</b>.</p>
+    </div>
+    <div class="bote" role="status" aria-live="polite" aria-label="240 monedas en el bote común" id="bote">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="18.5" rx="12.5" ry="12" fill="#B9832A"/><ellipse cx="17" cy="17" rx="12.5" ry="12" fill="#F2C14E"/><path d="M8.5 12.5c2.6-3.8 8.2-5.6 13-3.4" stroke="#FFF1C2" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M12 22c2 1.6 4.6 2 6.6 1.6" stroke="#C99332" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M11.5 17.5 L17 12.5 L22.5 17.5 V23 H11.5Z" fill="#C99332"/><rect x="15.6" y="19" width="2.8" height="4" fill="#F2C14E"/></svg>
+      <span id="monedas">240</span>
+    </div>
+  </header>
+
+  <main class="mundo">
+    <svg id="casa" style="font-variant-ligatures:none" viewBox="0 0 390 470" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="casaT casaD">
+      <title id="casaT">La casa de muñecas de las dos, vista en corte</title>
+      <desc id="casaD">Tres plantas abiertas. Abajo, la cocina con la vitrina de tazas y el salón con chimenea. Arriba, el cuarto de Mei y el cuarto de Cristina, cada uno con un hueco libre para un mueble. Bajo el tejado, el desván todavía cerrado: Tula, la caracola, lo está empapelando tira a tira con los kilómetros de las dos.</desc>
+      <defs>
+        <!-- gouache: borde que tiembla y pincelada seca dentro del color -->
+        <filter id="gua" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.42" numOctaves="3" seed="9" result="pin"/>
+          <feColorMatrix in="pin" type="matrix" values="0.3 0 0 0 0.75  0.3 0 0 0 0.75  0.3 0 0 0 0.75  0 0 0 0 1" result="ping"/>
+          <feBlend in="d" in2="ping" mode="multiply" result="m"/>
+          <feComposite in="m" in2="d" operator="in"/>
+        </filter>
+        <filter id="guaV" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.5 0.015" numOctaves="3" seed="2" result="pin"/>
+          <feColorMatrix in="pin" type="matrix" values="0.4 0 0 0 0.68  0.4 0 0 0 0.68  0.4 0 0 0 0.68  0 0 0 0 1" result="ping"/>
+          <feBlend in="d" in2="ping" mode="multiply" result="m"/>
+          <feComposite in="m" in2="d" operator="in"/>
+        </filter>
+        <pattern id="pRamitas" width="15.1" height="18" patternUnits="userSpaceOnUse">
+          <rect width="15.1" height="18" fill="#F0C2BD"/>
+          <path d="M4 5 q2 2 0 5 M4 7 l-2 -1.5 M4 8 l2 -1.5" stroke="#5E8A5A" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <circle cx="11.5" cy="14" r="1.4" fill="#C8546E"/>
+        </pattern>
+        <pattern id="pPuntos" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#A8C3A0"/>
+          <circle cx="3" cy="3" r="1.3" fill="#8DAE86"/><circle cx="9" cy="9" r="1.3" fill="#8DAE86"/>
+        </pattern>
+        <pattern id="pRayas" width="14" height="10" patternUnits="userSpaceOnUse">
+          <rect width="14" height="10" fill="#E9A3A6"/>
+          <rect width="5" height="10" fill="#EDB4B5"/>
+        </pattern>
+        <pattern id="pVichy" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#E2B04A"/>
+          <rect width="6" height="12" fill="#E8BE62" opacity=".8"/>
+          <rect width="12" height="6" fill="#E8BE62" opacity=".8"/>
+        </pattern>
+        <pattern id="pRombos" width="16" height="16" patternUnits="userSpaceOnUse">
+          <rect width="16" height="16" fill="#3E7C7A"/>
+          <path d="M8 3 L11 8 L8 13 L5 8Z" fill="#4C8C88"/>
+        </pattern>
+        <pattern id="pAzulejo" width="10" height="10" patternUnits="userSpaceOnUse">
+          <rect width="10" height="10" fill="#F2EADB"/>
+          <rect width="5" height="5" fill="#3E63A8"/><rect x="5" y="5" width="5" height="5" fill="#3E63A8"/>
+        </pattern>
+        <pattern id="pTablas" width="22" height="14" patternUnits="userSpaceOnUse">
+          <rect width="22" height="14" fill="#C98F55"/>
+          <path d="M0 4.5h22M0 9.5h22" stroke="#B07A45" stroke-width="1"/>
+          <path d="M14 0v4.5M6 4.5v5M18 9.5v4.5" stroke="#B07A45" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="fundido" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC3DE"/><stop offset="1" stop-color="#9CC3DE" stop-opacity="0"/></linearGradient>
+        <clipPath id="clipDesvan"><polygon points="195,60 46,170 344,170"/></clipPath>
+      </defs>
+
+      <!-- cielo con pinceladas -->
+      <g filter="url(#gua)">
+        <rect x="-10" y="-10" width="410" height="490" fill="#9CC3DE"/>
+        <path d="M-10 40 C80 30 160 48 400 34" stroke="#A9CCE3" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <path d="M-10 120 C100 112 220 128 400 116" stroke="#93BCDA" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M20 205 C120 198 260 210 400 200" stroke="#A6CAE1" stroke-width="16" fill="none" stroke-linecap="round"/>
+      </g>
+      <rect x="-10" y="-10" width="410" height="60" fill="url(#fundido)"/>
+      <g filter="url(#gua)" fill="#F6EEDF">
+        <path d="M14 92 c4-16 26-18 32-8 c6-14 30-12 32 4 c12-2 18 12 8 16 H18 c-10 0-12-10-4-12z"/>
+        <path d="M322 66 c3-12 20-13 25-5 c5-10 23-8 24 4 c9-1 13 9 6 12 h-49 c-8 0-9-8-6-11z"/>
+      </g>
+
+      <!-- colinas y suelo -->
+      <g filter="url(#gua)">
+        <path d="M-10 420 C60 380 130 392 200 410 S330 380 400 398 V480 H-10Z" fill="#7FA866"/>
+        <path d="M-10 448 C80 430 170 440 240 446 S350 432 400 440 V480 H-10Z" fill="#5E8A50"/>
+      </g>
+
+      <!-- chimenea -->
+      <g filter="url(#gua)">
+        <rect x="268" y="56" width="24" height="56" fill="#8C4C3E"/>
+        <rect x="264" y="50" width="32" height="10" fill="#6E3A30"/>
+      </g>
+      <path id="humo" d="M280 44 c-8-8 6-12 -2-22 c-6-8 4-12 0-18" stroke="#F6EEDF" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+
+      <!-- tejado -->
+      <g filter="url(#gua)">
+        <polygon points="195,24 4,180 386,180" fill="#B43C5A"/>
+        <g stroke="#932C47" stroke-width="2" fill="none" stroke-linecap="round">
+          <path d="M150 64 q6 6 12 0 q6 6 12 0 M120 88 q6 6 12 0 q6 6 12 0 M84 116 q6 6 12 0 q6 6 12 0 M50 144 q6 6 12 0 q6 6 12 0"/>
+          <path d="M218 64 q6 6 12 0 q6 6 12 0 M248 88 q6 6 12 0 q6 6 12 0 M284 116 q6 6 12 0 q6 6 12 0 M318 144 q6 6 12 0 q6 6 12 0"/>
+        </g>
+        <path d="M195 24 L4 180" stroke="#D2617B" stroke-width="4" stroke-linecap="round"/>
+      </g>
+
+      <!-- desván: yeso sin papel -->
+      <g clip-path="url(#clipDesvan)">
+        <rect x="40" y="56" width="310" height="120" fill="#D9CDB6"/>
+        <g id="tiras"></g>
+        <!-- ventanuco redondo -->
+        <circle cx="195" cy="100" r="14" fill="#2D5B55"/>
+        <circle cx="195" cy="100" r="11" fill="#B9D7EA"/>
+        <path d="M195 89v22M184 100h22" stroke="#2D5B55" stroke-width="2.4"/>
+        <!-- muebles tapados con sábanas -->
+        <g filter="url(#gua)">
+          <path d="M84 170 c0-18 4-30 18-30 c12 0 16 10 16 30z" fill="#F3EEE4"/>
+          <path d="M94 150 c4 6 2 14 -2 20 M108 146 c3 8 2 16 0 24" stroke="#CFC6B6" stroke-width="1.6" fill="none"/>
+          <path d="M266 170 c-2-12 2-20 10-22 c4-6 16-6 20 0 c8 2 10 10 8 22z" fill="#F3EEE4"/>
+          <path d="M280 152 c2 6 0 12 -3 18 M294 152 c1 6 0 12 -1 18" stroke="#CFC6B6" stroke-width="1.6" fill="none"/>
+        </g>
+        <!-- bombilla apagada -->
+        <path d="M150 90 V118" stroke="#2D2A26" stroke-width="1.2"/>
+        <circle cx="150" cy="122" r="4.5" fill="#E8E2D2" stroke="#7D7465" stroke-width="1"/>
+        <!-- penumbra del desván cerrado -->
+        <rect id="penumbra" x="40" y="56" width="310" height="120" fill="#2B3350" opacity=".28"/>
+        <!-- escalerilla + Tula -->
+        <g id="tula" transform="translate(228 0)">
+          <g filter="url(#gua)">
+            <path d="M2 170 L7 132 M18 170 L13 132" stroke="#8C5A34" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M5 146h11M4 158h13M6 136h9" stroke="#8C5A34" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <!-- Tula: caracola con una casita por concha -->
+          <g transform="translate(-10 92) scale(1.3)">
+            <path d="M4 26 c6 2 20 2 26 -1 c3 -1 5 -5 4 -8 l-3 -4 c-6 6 -18 8 -27 6 z" fill="#C7B3CB"/>
+            <path d="M31 14 c1-6 -1-10 -3-12" stroke="#8E7393" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M35 15 c2-6 2-10 1-13" stroke="#8E7393" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="28" cy="2" r="2.3" fill="#1E2A3A"/><circle cx="36" cy="2" r="2.3" fill="#1E2A3A"/>
+            <circle cx="33" cy="19" r="1.8" fill="#E98AA0"/>
+            <path d="M30 22 q2 1.5 4 0" stroke="#1E2A3A" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <!-- concha-casita -->
+            <path d="M3 24 c-4-10 0-20 10-21 c9-1 14 6 13 13 c-1 6 -6 9 -11 8" fill="#E2B04A"/>
+            <path d="M13 9 c4 0 7 3 6 7 c-1 3 -4 4 -6 3" stroke="#B5862C" stroke-width="1.6" fill="none"/>
+            <rect x="8" y="12" width="5" height="5" fill="#9CC3DE" stroke="#B5862C" stroke-width=".8"/>
+            <path d="M5 6 l2 -5 h3 l-1 4" fill="#B43C5A"/>
+            <!-- pincel -->
+            <path d="M34 24 L44 8" stroke="#8C5A34" stroke-width="2" stroke-linecap="round"/>
+            <path d="M43 9 l4 -6 2 1.4 -3 6.4z" fill="#F0C2BD"/>
+          </g>
+        </g>
+      </g>
+      <!-- canto del desván -->
+      <g filter="url(#gua)">
+        <polygon points="195,24 4,180 386,180 344,170 195,60 46,170" fill="none"/>
+        <path d="M195 60 L46 170 M195 60 L344 170" stroke="#932C47" stroke-width="4"/>
+      </g>
+
+      <!-- estructura de la casa -->
+      <g filter="url(#gua)">
+        <rect x="24" y="170" width="342" height="12" fill="#7A4A2C"/>
+        <rect x="24" y="182" width="12" height="252" fill="#2D5B55"/>
+        <rect x="354" y="182" width="12" height="252" fill="#2D5B55"/>
+        <rect x="190" y="182" width="10" height="252" fill="#2D5B55"/>
+        <rect x="24" y="298" width="342" height="10" fill="#7A4A2C"/>
+        <rect x="18" y="424" width="354" height="12" fill="#7A4A2C"/>
+        <rect x="22" y="436" width="346" height="12" fill="#8E8778"/>
+        <path d="M40 442h26M80 442h30M126 442h22M170 442h34M222 442h26M266 442h30M314 442h36" stroke="#76705F" stroke-width="2"/>
+      </g>
+
+      <!-- CUARTO DE MEI -->
+      <g filter="url(#gua)">
+        <rect x="36" y="182" width="154" height="104" fill="url(#pPuntos)"/>
+        <rect x="36" y="284" width="154" height="14" fill="url(#pTablas)"/>
+        <!-- cuadro -->
+        <rect x="68" y="200" width="30" height="24" fill="#7A4A2C"/>
+        <rect x="71" y="203" width="24" height="18" fill="#BFDCEB"/>
+        <path d="M71 217 c6-6 10-6 14-2 c3-3 6-3 10 0 v6 h-24z" fill="#6E9B5A"/>
+        <!-- cama -->
+        <path d="M44 290 V242 c0-8 10-8 10 0 V290z" fill="#7A4A2C"/>
+        <rect x="52" y="262" width="74" height="18" fill="#F6EEDF"/>
+        <rect x="64" y="258" width="62" height="24" fill="#E2B04A"/>
+        <path d="M64 266h62M64 274h62M80 258v24M96 258v24M112 258v24" stroke="#B43C5A" stroke-width="1.6" opacity=".75"/>
+        <rect x="72" y="262" width="8" height="8" fill="#B43C5A" opacity=".55"/>
+        <rect x="104" y="270" width="8" height="8" fill="#3E63A8" opacity=".55"/>
+        <ellipse cx="60" cy="258" rx="10" ry="6" fill="#FFFFFF"/>
+        <rect x="120" y="278" width="5" height="12" fill="#7A4A2C"/>
+        <!-- mesilla y lámpara -->
+        <rect x="132" y="266" width="22" height="20" fill="#3E63A8"/>
+        <rect x="134" y="274" width="18" height="2" fill="#2F4E89"/>
+        <path d="M143 266 V254" stroke="#1E2A3A" stroke-width="1.6"/>
+        <path d="M135 254 L139 242 H147 L151 254Z" fill="#F2C14E"/>
+        <!-- poto colgante -->
+        <path d="M172 182 V204" stroke="#5B4632" stroke-width="1"/>
+        <path d="M164 204 h16 l-3 10 h-10z" fill="#B43C5A"/>
+        <path d="M167 214 c-2 10 2 20 -2 30 M176 214 c3 8 0 16 4 24" stroke="#4F7F48" stroke-width="1.6" fill="none"/>
+        <g fill="#6E9B5A"><ellipse cx="164" cy="226" rx="3.5" ry="2.2"/><ellipse cx="168" cy="236" rx="3.5" ry="2.2"/><ellipse cx="179" cy="224" rx="3.5" ry="2.2"/><ellipse cx="182" cy="234" rx="3.5" ry="2.2"/><ellipse cx="164" cy="244" rx="3.5" ry="2.2"/></g>
+      </g>
+      <g aria-hidden="true">
+        <rect x="42" y="187" width="38" height="16" rx="3" fill="#FFF6E6"/>
+        <text x="61" y="199" text-anchor="middle" font-family="Corben" font-weight="700" font-size="11" fill="#1E2A3A">Mei</text>
+      </g>
+      <!-- hueco libre de Mei -->
+      <g class="hueco" id="huecoMei" tabindex="0" role="button" aria-label="Hueco libre en el cuarto de Mei. Elegir un mueble">
+        <rect x="150" y="236" width="40" height="52" fill="transparent"/>
+        <rect class="marco-foco" x="156" y="244" width="30" height="40" rx="4" fill="#FFF6E6" fill-opacity=".25" stroke="#FFF6E6" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M171 257v14M164 264h14" stroke="#FFF6E6" stroke-width="2.6" stroke-linecap="round"/>
+        <g id="nuevoMei"></g>
+      </g>
+
+      <!-- CUARTO DE CRISTINA -->
+      <g filter="url(#gua)">
+        <rect x="200" y="182" width="154" height="104" fill="url(#pRayas)"/>
+        <rect x="200" y="284" width="154" height="14" fill="url(#pTablas)"/>
+        <!-- ventana con cortinas -->
+        <rect x="292" y="196" width="48" height="44" fill="#F6EEDF"/>
+        <rect x="296" y="200" width="40" height="36" fill="#9CC3DE"/>
+        <path d="M316 200v36M296 218h40" stroke="#F6EEDF" stroke-width="3"/>
+        <path d="M288 194 h12 c-2 16 -2 32 2 50 h-14z" fill="#3E63A8"/>
+        <path d="M344 194 h-12 c2 16 2 32 -2 50 h14z" fill="#3E63A8"/>
+        <!-- estantería -->
+        <rect x="300" y="250" width="44" height="40" fill="#7A4A2C"/>
+        <rect x="303" y="253" width="38" height="16" fill="#5B3620"/>
+        <rect x="303" y="271" width="38" height="16" fill="#5B3620"/>
+        <rect x="305" y="255" width="5" height="14" fill="#E2B04A"/><rect x="311" y="257" width="4" height="12" fill="#B43C5A"/><rect x="316" y="254" width="5" height="15" fill="#A8C3A0"/><rect x="323" y="258" width="4" height="11" fill="#F6EEDF"/>
+        <circle cx="334" cy="263" r="5" fill="#6E9B5A"/><rect x="330" y="264" width="8" height="5" fill="#C98F55"/>
+        <rect x="306" y="273" width="12" height="14" fill="#3E63A8"/><rect x="320" y="275" width="5" height="12" fill="#E2B04A"/><rect x="327" y="274" width="4" height="13" fill="#E9A3A6"/>
+        <!-- butaca -->
+        <ellipse cx="248" cy="292" rx="44" ry="5" fill="#B43C5A" opacity=".7"/>
+        <path d="M212 288 V258 c0-12 40-12 40 0 V288z" fill="#E2B04A"/>
+        <rect x="208" y="268" width="10" height="20" fill="#D19A36"/>
+        <rect x="246" y="268" width="10" height="20" fill="#D19A36"/>
+        <rect x="216" y="274" width="32" height="10" fill="#EBC064"/>
+        <rect x="222" y="262" width="12" height="10" fill="#B43C5A" transform="rotate(-10 228 267)"/>
+      </g>
+      <g aria-hidden="true">
+        <rect x="206" y="187" width="62" height="16" rx="3" fill="#FFF6E6"/>
+        <text x="237" y="199" text-anchor="middle" font-family="Corben" font-weight="700" font-size="11" fill="#1E2A3A">Cristina</text>
+      </g>
+      <g class="hueco" id="huecoCri" tabindex="0" role="button" aria-label="Hueco libre en el cuarto de Cristina. Elegir un mueble">
+        <rect x="256" y="236" width="42" height="52" fill="transparent"/>
+        <rect class="marco-foco" x="262" y="244" width="30" height="40" rx="4" fill="#FFF6E6" fill-opacity=".25" stroke="#FFF6E6" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M277 257v14M270 264h14" stroke="#FFF6E6" stroke-width="2.6" stroke-linecap="round"/>
+        <g id="nuevoCri"></g>
+      </g>
+      <g id="brilloCri" opacity="0">
+        <circle cx="236" cy="246" r="3" fill="#FFF6E6"/><circle cx="262" cy="236" r="2" fill="#FFF6E6"/><circle cx="222" cy="232" r="2.4" fill="#FFF6E6"/>
+      </g>
+
+      <!-- COCINA -->
+      <g filter="url(#gua)">
+        <rect x="36" y="308" width="154" height="102" fill="url(#pVichy)"/>
+        <rect x="36" y="356" width="154" height="20" fill="url(#pAzulejo)"/>
+        <rect x="36" y="408" width="154" height="16" fill="url(#pTablas)"/>
+        <!-- fogón esmaltado -->
+        <rect x="44" y="370" width="42" height="44" fill="#3F7A5A"/>
+        <rect x="49" y="384" width="32" height="22" fill="#2F6347"/>
+        <rect x="52" y="388" width="26" height="4" fill="#F2C14E"/>
+        <rect x="42" y="366" width="46" height="6" fill="#2D5B55"/>
+        <path d="M54 366 v-8 h22 v8" fill="#B43C5A"/>
+        <rect x="52" y="356" width="26" height="4" fill="#932C47"/>
+        <!-- vitrina de tazas -->
+        <rect x="100" y="336" width="84" height="5" fill="#7A4A2C"/>
+        <path d="M104 341 l6 6 M180 341 l-6 6" stroke="#7A4A2C" stroke-width="3"/>
+        <g id="tazas">
+          <g transform="translate(108 322)"><path d="M0 2 h12 v8 c0 3-3 4-6 4 s-6-1-6-4z" fill="#F6EEDF"/><path d="M12 4 c4 0 4 6 0 6" stroke="#F6EEDF" stroke-width="2" fill="none"/><circle cx="6" cy="8" r="2" fill="#B43C5A"/></g>
+          <g transform="translate(128 322)"><path d="M0 2 h12 v8 c0 3-3 4-6 4 s-6-1-6-4z" fill="#3E63A8"/><path d="M12 4 c4 0 4 6 0 6" stroke="#3E63A8" stroke-width="2" fill="none"/><path d="M2 6h8" stroke="#F6EEDF" stroke-width="1.4"/></g>
+        </g>
+        <g fill="none" stroke="#7A4A2C" stroke-width="1.2" stroke-dasharray="2 2" opacity=".75"><path d="M148 324 h12 v8 c0 3-3 4-6 4 s-6-1-6-4z"/><path d="M166 324 h12 v8 c0 3-3 4-6 4 s-6-1-6-4z"/></g>
+        <!-- mesa para dos -->
+        <rect x="106" y="384" width="74" height="6" fill="#7A4A2C"/>
+        <rect x="112" y="390" width="5" height="26" fill="#7A4A2C"/><rect x="170" y="390" width="5" height="26" fill="#7A4A2C"/>
+        <path d="M98 416 V380 M98 396 h12 v20" stroke="#B43C5A" stroke-width="4" fill="none"/>
+        <path d="M190 416 V380 M190 396 h-12 v20" stroke="#B43C5A" stroke-width="4" fill="none"/>
+        <path d="M108 384 h70 l-4 -4 h-62z" fill="#F6EEDF"/>
+        <path d="M143 380 v-10" stroke="#4F7F48" stroke-width="1.4"/>
+        <rect x="138" y="372" width="10" height="9" fill="#9CC3DE"/>
+        <circle cx="140" cy="364" r="3.4" fill="#F6EEDF"/><circle cx="147" cy="366" r="3" fill="#E2B04A"/><circle cx="143" cy="360" r="2.8" fill="#E9A3A6"/>
+      </g>
+      <g aria-hidden="true">
+        <rect x="42" y="313" width="50" height="16" rx="3" fill="#FFF6E6"/>
+        <text x="67" y="325" text-anchor="middle" font-family="Corben" font-weight="700" font-size="11" fill="#1E2A3A">Cocina</text>
+      </g>
+
+      <!-- SALÓN -->
+      <g filter="url(#gua)">
+        <rect x="200" y="308" width="154" height="102" fill="url(#pRombos)"/>
+        <rect x="200" y="408" width="154" height="16" fill="url(#pTablas)"/>
+        <!-- chimenea -->
+        <rect x="300" y="350" width="48" height="66" fill="#F6EEDF"/>
+        <rect x="296" y="346" width="56" height="7" fill="#E9DFCB"/>
+        <rect x="310" y="368" width="28" height="48" fill="#2A2522"/>
+        <path d="M316 414 c-2-10 6-12 4-22 c6 6 10 10 6 22z" fill="#F2C14E"/>
+        <path d="M321 414 c0-6 4-8 3-14 c4 4 4 10 2 14z" fill="#E86A3C"/>
+        <circle cx="314" cy="340" r="5" fill="#E2B04A"/><rect x="326" y="334" width="10" height="12" fill="#B43C5A"/>
+        <!-- alfombra y sofá -->
+        <ellipse cx="256" cy="420" rx="50" ry="5" fill="#E2B04A" opacity=".8"/>
+        <path d="M208 414 V386 c0-10 74-10 74 0 V414z" fill="#E9A3A6"/>
+        <rect x="204" y="392" width="12" height="22" fill="#D88C90"/>
+        <rect x="274" y="392" width="12" height="22" fill="#D88C90"/>
+        <rect x="214" y="398" width="62" height="12" fill="#F0B8B9"/>
+        <rect x="222" y="386" width="12" height="11" fill="#3E63A8" transform="rotate(-8 228 391)"/>
+        <rect x="256" y="386" width="12" height="11" fill="#E2B04A" transform="rotate(8 262 391)"/>
+        <!-- maceta grande -->
+        <path d="M286 416 l2 -14 h-0z" fill="none"/>
+        <path d="M262 340 c4-10 14-10 18 0" stroke="none" fill="none"/>
+        <rect x="214" y="330" width="40" height="30" fill="#7A4A2C"/>
+        <rect x="217" y="333" width="34" height="24" fill="#BFDCEB"/>
+        <path d="M217 352 c8-8 14-8 20 -2 c4-4 10-4 14 0 v5 h-34z" fill="#6E9B5A"/>
+      </g>
+      <g aria-hidden="true">
+        <rect x="262" y="313" width="34" height="16" rx="3" fill="#FFF6E6"/>
+        <text x="279" y="325" text-anchor="middle" font-family="Corben" font-weight="700" font-size="11" fill="#1E2A3A">Salón</text>
+      </g>
+
+      <!-- jardín: margaritas pintadas -->
+      <g filter="url(#gua)">
+        <g fill="#F6EEDF"><circle cx="12" cy="452" r="3"/><circle cx="378" cy="456" r="3"/><circle cx="50" cy="462" r="2.6"/><circle cx="340" cy="464" r="2.6"/></g>
+        <g fill="#E2B04A"><circle cx="12" cy="452" r="1.1"/><circle cx="378" cy="456" r="1.1"/><circle cx="50" cy="462" r="1"/><circle cx="340" cy="464" r="1"/></g>
+        <path d="M6 470 c2-8 4-12 2-18 M16 470 c0-6 4-10 2-16 M384 470 c-2-8 -4-12 -2-16" stroke="#3F6B3A" stroke-width="2" fill="none"/>
+      </g>
+    </svg>
+  </main>
+
+  <section class="panel" aria-labelledby="ultimo">
+    <h2 id="ultimo">Esta semana en casa</h2>
+    <button class="nota" id="nota" type="button">
+      <svg class="ico" viewBox="0 0 36 36" aria-hidden="true"><path d="M5 10 h26 v18 h-26z" fill="#FFF6E6"/><path d="M5 10 l13 10 l13 -10" stroke="#B43C5A" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="27" cy="11" r="5" fill="#B43C5A"/></svg>
+      <span><b>Cristina ha vuelto de correr</b><small>Toca para ver qué trae a casa</small></span>
+    </button>
+    <ul class="feed" id="feed">
+      <li>
+        <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11 h14 v9 c0 4-3 6-7 6 s-7-2-7-6z" fill="#F6EEDF"/><path d="M21 13 c5 0 5 7 0 7" stroke="#F6EEDF" stroke-width="2.2" fill="none"/><circle cx="14" cy="18" r="2.4" fill="#B43C5A"/><path d="M11 6 c1 2 -1 3 0 4 M16 5 c1 2 -1 3 0 5" stroke="#D7E6DF" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+        <span class="txt"><b>Corristeis las dos</b><br>2,0 y 2,6 km: taza nueva en la vitrina</span>
+        <span class="dia">jueves</span>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="#E9A3A6"/><path d="M11 17 q5 5 10 0" stroke="#1E2A3A" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="13" r="1.4" fill="#1E2A3A"/><circle cx="19.5" cy="13" r="1.4" fill="#1E2A3A"/></svg>
+        <span class="txt"><b>Cristina, 5,4 km</b><br>74 monedas al bote</span>
+        <span class="dia">martes</span>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="#A8C3A0"/><path d="M11 17 q5 5 10 0" stroke="#1E2A3A" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="13" r="1.4" fill="#1E2A3A"/><circle cx="19.5" cy="13" r="1.4" fill="#1E2A3A"/></svg>
+        <span class="txt"><b>Mei, 3,1 km</b><br>51 monedas al bote</span>
+        <span class="dia">lunes</span>
+      </li>
+    </ul>
+    <button class="correr" type="button" aria-label="Salir a correr">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 20 c0-4 3-6 6-6 l3-6 c1-2 4-2 5 0 l2 4 c1 2 3 3 5 3 c2 0 3 2 3 4 v3 h-24z" fill="#FFF6E6"/><path d="M4 22 h24" stroke="#F2C14E" stroke-width="2.4" stroke-linecap="round"/><path d="M13 12 l3 2 M15 9 l3 2" stroke="#B43C5A" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Salir a correr
+    </button>
+  </section>
+
+  <div class="velo" id="velo"></div>
+  <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hojaT" aria-hidden="true">
+    <div id="hojaCuerpo"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  let km = 23, monedas = 240, abierto = null, vuelta = null;
+  const fmt = n => n.toLocaleString('es-ES', {maximumFractionDigits:1});
+
+  /* Desván: 10 tiras de papel pintado, una cada 4 km juntas */
+  const X0 = 46, ANCHO = 298 / 10, APEX = [195, 60], SUELO = 170;
+  const techo = x => x <= APEX[0]
+    ? APEX[1] + (APEX[0] - x) / (APEX[0] - 46) * (SUELO - APEX[1])
+    : APEX[1] + (x - APEX[0]) / (344 - APEX[0]) * (SUELO - APEX[1]);
+  const tiras = $('tiras');
+  const piezas = [];
+  for (let i = 0; i < 10; i++) {
+    const x = X0 + i * ANCHO;
+    const top = Math.min(techo(x), techo(x + ANCHO)) - 2;
+    const g = document.createElementNS(NS, 'g');
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', x); r.setAttribute('y', top); r.setAttribute('width', ANCHO + .4); r.setAttribute('height', 0);
+    r.setAttribute('fill', 'url(#pRamitas)'); r.setAttribute('class', 'tira');
+    const borde = document.createElementNS(NS, 'path');
+    borde.setAttribute('d', `M${x + ANCHO} ${top} V${SUELO}`); borde.setAttribute('stroke', '#C99A93'); borde.setAttribute('stroke-width', '1'); borde.setAttribute('opacity', '0');
+    const rollo = document.createElementNS(NS, 'rect');
+    rollo.setAttribute('x', x - 1); rollo.setAttribute('width', ANCHO + 2); rollo.setAttribute('height', 6); rollo.setAttribute('rx', 3);
+    rollo.setAttribute('fill', '#F7D3CF'); rollo.setAttribute('stroke', '#C8546E'); rollo.setAttribute('stroke-width', '.8'); rollo.setAttribute('opacity', '0');
+    g.append(r, borde, rollo); tiras.append(g);
+    piezas.push({x, top, r, borde, rollo});
+  }
+  function empapelar(kmTotal) {
+    const n = Math.min(kmTotal / 4, 10);
+    piezas.forEach((p, i) => {
+      const f = Math.max(0, Math.min(1, n - i));
+      const h = (SUELO - p.top) * f;
+      p.r.style.height = h + 'px';
+      p.r.setAttribute('height', h);
+      p.borde.setAttribute('opacity', f >= 1 ? '.8' : '0');
+      p.rollo.setAttribute('y', p.top + h - 3);
+      p.rollo.setAttribute('opacity', f > 0 && f < 1 ? '1' : '0');
+    });
+    const activa = Math.min(Math.floor(n), 9);
+    $('tula').setAttribute('transform', `translate(${X0 + (activa + 1) * ANCHO + 3} 0)`);
+  }
+  empapelar(km);
+
+  /* contador del bote */
+  function contar(desde, hasta) {
+    const el = $('monedas');
+    $('bote').setAttribute('aria-label', `${hasta} monedas en el bote común`);
+    if (reduce) { el.textContent = hasta; return; }
+    const t0 = performance.now(), d = 1100;
+    const paso = t => {
+      const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = Math.round(desde + (hasta - desde) * e);
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+
+  /* hoja inferior */
+  function abrir(html, origen) {
+    vuelta = origen || document.activeElement;
+    $('hojaCuerpo').innerHTML = html;
+    $('hoja').classList.add('on'); $('velo').classList.add('on');
+    $('hoja').setAttribute('aria-hidden', 'false');
+    abierto = true;
+    setTimeout(() => { const f = $('hoja').querySelector('button'); f && f.focus({preventScroll:true}); }, reduce ? 0 : 200);
+  }
+  function cerrar() {
+    $('hoja').classList.remove('on'); $('velo').classList.remove('on');
+    $('hoja').setAttribute('aria-hidden', 'true');
+    abierto = false;
+    if (vuelta && vuelta.isConnected) vuelta.focus({preventScroll:true});
+  }
+  $('velo').addEventListener('click', cerrar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierto) cerrar(); });
+
+  /* simulación: Cristina ha corrido 4,2 km */
+  $('nota').addEventListener('click', () => {
+    const ganadas = 42 + 20;
+    const antes = Math.floor(km / 4);
+    const nuevoKm = Math.round((km + 4.2) * 10) / 10;
+    const tirasNuevas = Math.floor(nuevoKm / 4) - antes;
+    abrir(`
+      <h3 id="hojaT">Cristina ha corrido 4,2 km</h3>
+      <p>Ya ha llegado a casa. Tula ha mojado el pincel y sigue empapelando el desván.</p>
+      <div class="cuenta">
+        <div><strong>+42</strong>por los km</div>
+        <div><strong>+20</strong>por salir</div>
+        <div><strong>${tirasNuevas > 0 ? '+' + tirasNuevas : 'casi'}</strong>${tirasNuevas === 1 ? 'tira de papel' : 'tiras de papel'}</div>
+      </div>
+      <p>Lleváis ${fmt(nuevoKm)} de 40 km. Faltan ${fmt(40 - nuevoKm)} para abrir el desván.</p>
+      <button class="vale" type="button" id="vale">Ver la casa</button>`, $('nota'));
+    $('vale').addEventListener('click', () => {
+      cerrar();
+      const desde = monedas; monedas += ganadas; km = nuevoKm;
+      setTimeout(() => {
+        contar(desde, monedas);
+        empapelar(km);
+        $('kmTxt').textContent = fmt(km);
+        $('brilloCri').setAttribute('opacity', '1');
+        if (!reduce) $('brilloCri').animate([{opacity:1, transform:'translateY(0)'},{opacity:0, transform:'translateY(-14px)'}], {duration:1400, easing:'ease-out', fill:'forwards'});
+        else $('brilloCri').setAttribute('opacity', '0');
+      }, reduce ? 0 : 300);
+      $('nota').hidden = true;
+      const li = document.createElement('li');
+      li.innerHTML = `<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="#E9A3A6"/><path d="M11 17 q5 5 10 0" stroke="#1E2A3A" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="13" r="1.4" fill="#1E2A3A"/><circle cx="19.5" cy="13" r="1.4" fill="#1E2A3A"/></svg><span class="txt"><b>Cristina, 4,2 km</b><br>62 monedas y una tira de papel</span><span class="dia">hoy</span>`;
+      const feed = $('feed'); feed.prepend(li); feed.lastElementChild.remove();
+    });
+  });
+
+  /* comprar un mueble para un hueco */
+  const CAT = {
+    Mei: [
+      {id:'seta', n:'Lámpara de seta', p:80, svg:'<ellipse cx="32" cy="22" rx="18" ry="12" fill="#B43C5A"/><circle cx="25" cy="18" r="3" fill="#FFF6E6"/><circle cx="37" cy="15" r="2.4" fill="#FFF6E6"/><rect x="28" y="28" width="8" height="22" rx="3" fill="#F6EEDF"/><ellipse cx="32" cy="52" rx="12" ry="3" fill="#7A4A2C"/>'},
+      {id:'helecho', n:'Helecho en cesta', p:60, svg:'<path d="M20 38 h24 l-4 16 h-16z" fill="#C98F55"/><path d="M22 42h20M23 47h18" stroke="#A8743E" stroke-width="1.4"/><path d="M32 38 C30 26 22 16 12 12 M32 38 C34 24 42 14 52 12 M32 38 C32 26 32 18 32 8" stroke="#4F7F48" stroke-width="2.6" fill="none" stroke-linecap="round"/>'},
+      {id:'baul', n:'Baúl de mimbre', p:120, svg:'<rect x="12" y="26" width="40" height="26" rx="4" fill="#E2B04A"/><path d="M12 34h40M12 42h40M22 26v26M32 26v26M42 26v26" stroke="#C4912F" stroke-width="1.4"/><rect x="10" y="20" width="44" height="8" rx="3" fill="#D19A36"/>'}
+    ],
+    Cristina: [
+      {id:'gato', n:'Cojín de gato', p:40, svg:'<ellipse cx="32" cy="38" rx="20" ry="14" fill="#E2B04A"/><path d="M16 30 l2 -10 l7 7 M48 30 l-2 -10 l-7 7" fill="#E2B04A"/><circle cx="26" cy="36" r="2" fill="#1E2A3A"/><circle cx="38" cy="36" r="2" fill="#1E2A3A"/><path d="M30 41 q2 2 4 0" stroke="#1E2A3A" stroke-width="1.4" fill="none"/>'},
+      {id:'reloj', n:'Reloj de pared', p:90, svg:'<circle cx="32" cy="28" r="20" fill="#3E63A8"/><circle cx="32" cy="28" r="15" fill="#FFF6E6"/><path d="M32 28 V18 M32 28 l7 4" stroke="#1E2A3A" stroke-width="2.2" stroke-linecap="round"/><path d="M28 48 l4 8 l4 -8" fill="#3E63A8"/>'},
+      {id:'mesita', n:'Mesita con flores', p:70, svg:'<rect x="18" y="34" width="28" height="5" fill="#7A4A2C"/><path d="M22 39 v16 M42 39 v16" stroke="#7A4A2C" stroke-width="3"/><rect x="27" y="22" width="10" height="12" rx="2" fill="#9CC3DE"/><circle cx="29" cy="16" r="4" fill="#E9A3A6"/><circle cx="36" cy="18" r="3.4" fill="#F2C14E"/><circle cx="32" cy="12" r="3" fill="#FFF6E6"/>'}
+    ]
+  };
+  const MONEDA = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.6" r="6.5" fill="#B9832A"/><circle cx="8" cy="7.8" r="6.5" fill="#F2C14E"/></svg>';
+  function tienda(quien, hueco, destino, colocar) {
+    let elegido = null;
+    abrir(`
+      <h3 id="hojaT">Para el cuarto de ${quien}</h3>
+      <p>Hay ${monedas} monedas en el bote. Elegid algo para este hueco.</p>
+      <div class="muebles" role="group" aria-label="Muebles">
+        ${CAT[quien].map(m => `<button type="button" class="mueble" data-id="${m.id}" aria-pressed="false" ${m.p > monedas ? 'disabled' : ''}>
+          <svg viewBox="0 0 64 58" aria-hidden="true">${m.svg}</svg>${m.n}<span class="precio">${MONEDA}${m.p}</span></button>`).join('')}
+      </div>
+      <button class="vale" type="button" id="comprar" disabled>Elegid un mueble</button>`, hueco);
+    const bts = [...$('hoja').querySelectorAll('.mueble')];
+    bts.forEach(b => b.addEventListener('click', () => {
+      bts.forEach(o => o.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      elegido = CAT[quien].find(m => m.id === b.dataset.id);
+      $('comprar').disabled = false;
+      $('comprar').textContent = `Poner ${elegido.n.toLowerCase()} (${elegido.p})`;
+    }));
+    $('comprar').addEventListener('click', () => {
+      if (!elegido) return;
+      const desde = monedas; monedas -= elegido.p;
+      const g = $(destino);
+      g.innerHTML = `<g transform="translate(${colocar[0]} ${colocar[1]}) scale(.62)" filter="url(#gua)">${elegido.svg}</g>`;
+      const h = $(hueco.id);
+      h.querySelectorAll('.marco-foco, path').forEach(el => { if (!el.closest('#' + destino)) el.style.display = 'none'; });
+      h.setAttribute('aria-label', `${elegido.n} en el cuarto de ${quien}`);
+      h.removeAttribute('tabindex'); h.removeAttribute('role');
+      cerrar();
+      contar(desde, monedas);
+    });
+  }
+  const atar = (id, quien, destino, pos) => {
+    const h = $(id);
+    const go = () => { if (h.getAttribute('role')) tienda(quien, h, destino, pos); };
+    h.addEventListener('click', go);
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  };
+  atar('huecoMei', 'Mei', 'nuevoMei', [151, 251]);
+  atar('huecoCri', 'Cristina', 'nuevoCri', [257, 251]);
+
+  /* humo de la chimenea, lento */
+  if (!reduce) {
+    $('humo').animate([{transform:'translateY(0)', opacity:.85},{transform:'translateY(-6px)', opacity:.5},{transform:'translateY(0)', opacity:.85}], {duration:5000, iterations:Infinity, easing:'ease-in-out'});
+  }
+})();
+</script>
+</body>
+</html>

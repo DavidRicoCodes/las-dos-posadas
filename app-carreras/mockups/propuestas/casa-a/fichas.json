@@ -1,0 +1,98 @@
+[
+  {
+    "archivo": "1.html",
+    "titulo": "La casa abierta",
+    "en_una_frase": "Una casa de muñecas sin fachada: cada carrera trae monedas para amueblar los cuartos y, con 40 km juntas, Tula termina de empapelar el desván y se abre.",
+    "concepto": "La pantalla es una casa de muñecas vista de frente y en corte, con cuatro cuartos como casillas: la cocina y el salón abajo, el cuarto de Mei y el de Cristina arriba, y bajo el tejado un desván todavía cerrado, con los muebles tapados con sábanas. Sale de las casas de muñecas de toda la vida y de los cortes de Brambly Hedge, donde se ve a la vez la vida de todas las habitaciones. Es compartida pero cada una tiene su cuarto, así que hay sitio para decorar juntas y para decorar a su aire. Está pintada como gouache: color plano y mate, bordes que tiemblan y pincelada seca dentro de cada mancha.",
+    "jugabilidad": "Cada carrera da monedas al bote común (10 por km y 20 por salir). Las monedas se gastan en muebles: cada cuarto tiene huecos marcados con tiza; al tocar uno, se elige entre tres muebles para ese cuarto y aparece colocado. Los km de las dos juntas empapelan el desván: una tira de papel cada 4 km. A los 40 km el desván se enciende, se quitan las sábanas y queda un cuarto nuevo con huecos nuevos. Si corréis el mismo día, se pone una taza nueva en la vitrina de la cocina; la vitrina es la colección de días juntas.",
+    "estetica": "Gouache sobre papel: tintas planas de mostaza, salvia, rosa y cobalto sobre un cielo pintado a brochazos, con bordes temblorosos y pincelada seca generados con filtros SVG. Rótulos en Corben, que parece letra pintada en un cartelito de madera, y texto en Karla.",
+    "como_funciona": [
+      "Correr → monedas al bote común, y los km suman tiras de papel pintado en el desván.",
+      "El progreso → el desván se empapela tira a tira (una cada 4 km juntas); a los 40 km se abre.",
+      "Las casitas y el mundo → cada cuarto tiene huecos de tiza; con monedas se elige un mueble para cada hueco.",
+      "Compartir → la carrera de la otra llega como un sobre en «Esta semana en casa»; al abrirlo, Tula sigue empapelando y suben las monedas."
+    ],
+    "companera": "Tula, una caracola cuya concha es una casita con ventana y chimenea: lleva su casa a cuestas dentro de la casa. Está subida a una escalerilla con un pincel y empapela el desván a su ritmo. Nunca tiene prisa: si no corréis, se queda en su escalera esperando la siguiente tira.",
+    "inspiracion": [
+      {"referencia": "Mouse Mansion, de Karina Schaapman", "url": "https://talesfortadpoles.ie/pages/mouse-mansion", "que_tomo": "La casa de muñecas como mundo entero, hecha de cuartos que se coleccionan y se amueblan uno a uno, cada uno con su papel pintado y su suelo."},
+      {"referencia": "Brambly Hedge, de Jill Barklem (cortes de casas)", "url": "https://en.wikipedia.org/wiki/Brambly_Hedge", "que_tomo": "El corte que deja ver todas las habitaciones a la vez y la idea de que el detalle doméstico (tazas, vitrinas, colchas) es el premio."},
+      {"referencia": "Pintar y empapelar casas de muñecas (Stevie Storck)", "url": "https://stevie-storck.squarespace.com/blog/2020/9/15/painting-amp-wallpapering-the-dollhouse", "que_tomo": "Empapelar un cuarto antes de amueblarlo como paso real del hobby: de ahí sale la mecánica del desván que se empapela con los km."},
+      {"referencia": "Técnica de gouache con pincel plano y pincel seco (Hobbycraft, Mont Marte)", "url": "https://hobbycraft.co.uk/ideas/get-started-in-gouache-painting.html", "que_tomo": "El acabado mate y plano y la textura de pincel seco, que aquí se imitan con ruido direccional dentro de cada color."}
+    ],
+    "paleta": ["#9CC3DE", "#2D5B55", "#B43C5A", "#E2B04A", "#A8C3A0", "#E9A3A6", "#3E63A8", "#1E2A3A"],
+    "tipografias": ["Corben", "Karla"],
+    "skills": [
+      {"skill": "impeccable (SKILL.md + craft-floor.md)", "uso": "Las sombras del bote y de los botones tienen desplazamiento y desenfoque, nada de halos. «Esta semana» es una lista sobre la franja de pintura, no tarjetas iguales. Selección, foco y botones con los colores de la paleta. Un solo momento animado: Tula y la tira de papel avanzan al llegar la carrera."},
+      {"skill": "impeccable (new-work.md)", "uso": "Avisa de que lo hogareño sale por defecto en crema con serif y luz de lámpara. Por eso el fondo es un cielo azul pintado y la franja inferior es verde botella saturado; el crema solo aparece en cartelitos. No ejecuté concept-seed ni escribí surface brief porque el encargo prohíbe escribir en .impeccable/."},
+      {"skill": "ui-ux-pro-max (search.py)", "uso": "La paleta para 'cozy decorating game' devolvió rosa chicle con violeta de juego casual: la descarté y saqué los colores de papeles pintados de casa de muñecas. De UX apliqué 'Modal Dialog Focus': la hoja mueve el foco dentro, se cierra con Escape y lo devuelve a quien la abrió."},
+      {"skill": "frontend-design", "uso": "Una sola apuesta (la casa en corte a toda la pantalla) y lo demás contenido. El subtítulo dice lo que falta para el desván en vez de una etiqueta encima del título."},
+      {"skill": "mobile-design", "uso": "Acción principal abajo, en la zona del pulgar. Los huecos de tiza tienen un área táctil invisible mayor que el dibujo. Nada depende de hover."},
+      {"skill": "mobile-android-design", "uso": "Objetivos de 48 dp y aria-label (contentDescription) en lo gráfico. Descarté el aspecto Material: en Compose, la casa es un Canvas con rectángulos, patrones en mosaico y una textura de pincel en bitmap."}
+    ],
+    "por_que_no_es_ia": "El progreso no es una barra: es papel pintado que cuelga tira a tira en un desván de verdad, con su rollo a medio desenrollar. La pintura tiene bordes que tiemblan y pincelada seca, y cada cuarto lleva su propio patrón (vichy, rombos, rayas, ramitas)."
+  },
+  {
+    "archivo": "2.html",
+    "titulo": "La luz del cuarto",
+    "en_una_frase": "Un solo cuarto para las dos, con litera: cada carrera llega en un paquete que se abre, y los km juntas hacen avanzar la luz de la ventana hasta la puerta de la galería.",
+    "concepto": "Es el cuarto de una fiesta de pijamas que no se acaba: una litera con la cama de Mei arriba y la de Cristina abajo, visto en un isométrico suave y cercano, de objetos y no de mapa. Sale del placer de Unpacking (cada objeto cuenta algo de quien lo trae) y de la intimidad de Kind Words, pero con dibujo propio: volúmenes planos sin contorno, iluminados por una sola ventana. El progreso es la luz del atardecer, que avanza por la tarima con los km de las dos hasta tocar la puerta del fondo. Viven lejos, pero aquí duermen en la misma litera.",
+    "jugabilidad": "Cada carrera llega como un paquete con remitente. Su tamaño depende de los km (paquetito, mediano o caja grande) y dentro hay una sorpresa que se coloca en el cuarto; además suma monedas al bote (10 por km y 20 por salir). Las monedas se gastan en el catálogo, que es lo que se elige a propósito: guirnaldas, cuadros, figuritas. Los km juntas mueven el haz de luz por el suelo, con marcas en 10, 20, 30 y 40; cuando toca la puerta (40 km), se abre la galería y el cuarto crece. Si corréis el mismo día, el paquete llega doble, atado con lazo, y trae una pareja de cosas (dos cojines, dos tazas).",
+    "estetica": "Isométrico suave de volúmenes planos y sin contorno, con caras más claras u oscuras según la ventana, paredes azul hortensia, tarima de miel y un haz de luz amarilla como único elemento brillante. Fondo de noche ciruela con un papel pintado de polillas casi invisible. Rótulos en Yusei Magic, letra de rotulador como la de una etiqueta de paquete, y texto en Zen Kaku Gothic New.",
+    "como_funciona": [
+      "Correr → un paquete con sorpresa (más grande cuantos más km) y monedas al bote.",
+      "El progreso → la luz de la ventana avanza por el suelo con los km juntas; a los 40 toca la puerta y se abre la galería.",
+      "La casita y el mundo → lo que sale de los paquetes y lo comprado en el catálogo se coloca en el cuarto compartido.",
+      "Compartir → el paquete de la otra aparece en la fila «Paquetes de esta semana» y cae en el cuarto; se abre en una hoja y se coloca."
+    ],
+    "companera": "Malva, una polilla de arce rosa y amarilla, peluda y redonda. Vive junto a la lámpara y vuela hacia cualquier luz nueva: cuando llega un paquete se posa encima, y cuando aparece un farolillo se va con él. Nunca se apaga ni se pone triste: si no corréis, se queda dormitando junto a la lámpara.",
+    "inspiracion": [
+      {"referencia": "Unpacking (Witch Beam): contar una historia con objetos", "url": "https://www.gamedeveloper.com/gdc2022/gdc-2022-unpacking-a-narrative-through-1-000-household-items", "que_tomo": "Abrir cajas y colocar cosas sin prisa ni puntuación, y que los objetos cuenten quién los ha traído. No tomo su pixel art ni el cuarto flotando en el vacío: aquí el cuarto es un corte de casa con canto de pared."},
+      {"referencia": "Unpacking: la rejilla de dónde puede ir cada objeto", "url": "https://www.gamesradar.com/the-making-of-unpacking-developer-witch-bream-on-bringing-the-moving-indie-hit-to-life/", "que_tomo": "Pensar el cuarto como una rejilla isométrica de sitios posibles (suelo, estante, pared), que en Compose se traduce en una proyección simple."},
+      {"referencia": "Kind Words (lo fi chill beats to write to)", "url": "https://store.steampowered.com/app/1070710", "que_tomo": "La intimidad de un cuarto de noche con una sola luz, y que lo que llega de otra persona sea una sorpresa amable."},
+      {"referencia": "Polilla rosada del arce (Dryocampa rubicunda)", "url": "", "que_tomo": "La compañera: una polilla real que ya parece un peluche, rosa y amarilla, y que tiene sentido en un juego de luz."}
+    ],
+    "paleta": ["#2B2036", "#7189C0", "#5F74A8", "#C98A5B", "#FFE3A0", "#F6D66B", "#D9577A", "#9CC59A", "#C99B6A"],
+    "tipografias": ["Yusei Magic", "Zen Kaku Gothic New"],
+    "skills": [
+      {"skill": "impeccable (SKILL.md + craft-floor.md)", "uso": "La lista de la semana no son tarjetas blancas iguales: son paquetes de cartón con su cinta, y el del lazo es rosa. Un solo momento de autor: la luz avanza por la tarima. Contraste AA: texto leche sobre ciruela y ciruela sobre kraft."},
+      {"skill": "impeccable (new-work.md)", "uso": "Elegí oscuro porque la escena es de noche, después de correr y antes de dormir, y no por la categoría. Evité las sans de la lista por defecto (DM Sans, Outfit, Plus Jakarta); la etiqueta de paquete pedía letra de rotulador."},
+      {"skill": "ui-ux-pro-max (search.py)", "uso": "La búsqueda de tipografía devolvió Kalam + Patrick Hand: las descarté por estar muy vistas y elegí Yusei Magic, que también es letra a mano pero de rotulador sobre cartón. De UX apliqué el foco dentro de la hoja con retorno al cerrar y la regla de evitar el scroll horizontal (la fila de paquetes cabe siempre)."},
+      {"skill": "frontend-design", "uso": "La luz es el medidor y la estrella: no hay barra de progreso aparte, solo el texto «23 de 40 km» y las marcas de tiza en el suelo."},
+      {"skill": "mobile-design", "uso": "Acción principal grande abajo a la derecha (zona del pulgar diestro) y el catálogo como secundaria al lado; el paquete nuevo se abre con un toque, sin arrastrar."},
+      {"skill": "mobile-android-design", "uso": "La proyección isométrica es una función de 3 líneas que en Compose dibuja polígonos en Canvas; el haz es un Path animado con animateFloatAsState. Objetivos de 48 dp."}
+    ],
+    "por_que_no_es_ia": "El progreso es luz física: un haz de atardecer que cruza la tarima hacia una puerta, con marcas de tiza a los 10, 20, 30 y 40 km. Y la litera cuenta la historia sin palabras: dos amigas lejos que aquí duermen en el mismo cuarto."
+  },
+  {
+    "archivo": "3.html",
+    "titulo": "El árbol de las dos",
+    "en_una_frase": "Una casa en un árbol dibujada como un cuaderno de naturaleza: cada carrera clava una pieza nueva y, con 40 km juntas, el cesto de la polea llega arriba y se construye otro piso.",
+    "concepto": "La pantalla es una lámina larga de cuaderno de campo, a tinta y acuarela, que se recorre de arriba abajo: arriba, a lápiz, el piso que todavía no existe; luego el piso en obras con las piezas de la semana anotadas a mano; más abajo, los pisos ya hechos y los vecinos que se han mudado a las ramas. Sale de los cuadernos de Edith Holden y de los cortes de Brambly Hedge, y de la casa del árbol que crece piso a piso de los libros de Andy Griffiths y Terry Denton. Encaja con ellas porque es naturaleza, animalitos y una casa que se hace poco a poco, y porque las notas convierten el árbol en un diario de lo que han corrido.",
+    "jugabilidad": "Cada carrera da bellotas (10 por km y 20 por salir) y una pieza para el piso en obras según los km: una tabla, una ventanita o un trozo de tejado. Queda anotada a mano con el día y quién la trajo. Las bellotas se gastan en decorar (farolillos, banderines, macetas) y en casitas para vecinos: una caja nido trae un herrerillo, una hamaca trae un lirón. Los km juntas suben el cesto de la polea, con marcas en 10, 20, 30 y 40; cuando llega arriba, el mirador dibujado a lápiz se pinta y el árbol gana un piso. Si corréis el mismo día, la pieza es doble y para dos: un columpio doble o un puente colgante.",
+    "estetica": "Tinta de trazo tembloroso sobre papel con lavados de acuarela que sangran, borde húmedo más oscuro y grano de pigmento, todo generado con filtros SVG. Lo que falta está a lápiz. Títulos y notas en IM Fell English (y su cursiva), que recuerda a la letra de los libros de naturaleza antiguos, y la interfaz en Alegreya Sans.",
+    "como_funciona": [
+      "Correr → bellotas y una pieza nueva para el piso en obras, anotada con el día y el nombre.",
+      "El progreso → el cesto de la polea sube con los km juntas; a los 40 llega arriba y el mirador pasa del lápiz a la acuarela.",
+      "La casita y el mundo → con bellotas se decora y se ponen casitas para que se muden vecinos a las ramas.",
+      "Compartir → la carrera de la otra llega como carta; al abrirla, el árbol se desplaza al piso en obras, aparece la pieza y sube el cesto."
+    ],
+    "companera": "Lira, una lirona careta (con su antifaz negro y la cola con borla) que viaja en el cesto de la polea y tira de la cuerda cuando llega una carrera. Se balancea en el cesto mientras espera. Si no corréis, se echa la siesta en la hamaca del piso 1, como buena lirona: nunca se enfada.",
+    "inspiracion": [
+      {"referencia": "The 13-Storey Treehouse, de Andy Griffiths y Terry Denton", "url": "https://www.panmacmillan.com/authors/andy-griffiths/the-13-storey-treehouse/9781447279785", "que_tomo": "La casa del árbol que crece piso a piso y en la que cada piso tiene su ocurrencia. De su ritmo sale la meta de un piso nuevo cada 40 km."},
+      {"referencia": "Edith Holden, The Country Diary of an Edwardian Lady", "url": "https://en.wikipedia.org/wiki/Edith_Holden", "que_tomo": "El cuaderno de campo con acuarela y notas manuscritas: aquí las notas son el diario de las carreras."},
+      {"referencia": "Brambly Hedge, de Jill Barklem", "url": "https://tygertale.com/2019/12/04/brambly-hedge-the-secret-staircase-by-jill-barklem/", "que_tomo": "Casas metidas en troncos, cortes que enseñan muchos cuartos a la vez y una botánica exacta pero tierna."},
+      {"referencia": "Lirón careto (Eliomys quercinus), fauna ibérica", "url": "", "que_tomo": "La compañera: un animalito real de aquí, con antifaz y cola de borla, que duerme mucho y por eso nunca tiene prisa."}
+    ],
+    "paleta": ["#F2F3EB", "#2F2A2E", "#BFDCD8", "#A07454", "#7FA65A", "#3F7FBF", "#EBC94A", "#B7392F", "#3E6B3A"],
+    "tipografias": ["IM Fell English", "Alegreya Sans"],
+    "skills": [
+      {"skill": "impeccable (SKILL.md + craft-floor.md)", "uso": "Sin tarjetas ni etiquetas en versalitas: lo último que ha pasado son notas manuscritas con líneas guía, dentro del dibujo. Scrollbar y foco tematizados con lápiz y azul herrerillo. Un solo momento animado: la pieza nueva se posa con un leve desenfoque que se aclara, como acuarela que se seca, mientras sube el cesto."},
+      {"skill": "impeccable (new-work.md)", "uso": "Avisa de que libro más serif sobre crema es el look por defecto. Por eso el papel es blanco frío, los lavados de cielo son verde agua y azul, y el acento es rojo escaramujo y no terracota. La serif va solo en notas y títulos; la interfaz va en sans."},
+      {"skill": "ui-ux-pro-max (search.py)", "uso": "Para 'watercolor storybook hand-drawn' devolvió Kalam + Patrick Hand: lo descarté porque parece rotulador de pizarra y no un cuaderno de naturaleza. De UX: el área de scroll tiene etiqueta y se puede usar con teclado, y nada se desborda en horizontal."},
+      {"skill": "frontend-design", "uso": "Las notas solo dicen día, quién, km y qué pieza, con voz tierna y sin datos de más. El número de piso va como cartelito, no como numeración decorativa, porque los pisos sí son una secuencia."},
+      {"skill": "mobile-design", "uso": "El scroll vertical es el gesto natural del móvil. La cabecera y la acción principal quedan fijas, y la lámina arranca ya situada en el piso en obras, que es lo importante."},
+      {"skill": "mobile-android-design", "uso": "En Compose es una LazyColumn de pisos dibujados en Canvas; el lavado de acuarela es un shader de ruido o una textura en bitmap, y el cesto se anima con animateDpAsState. Objetivos de 48 dp."}
+    ],
+    "por_que_no_es_ia": "El futuro está literalmente a lápiz y el pasado a tinta y acuarela. Cada carrera queda escrita a mano junto a la pieza que trajo, y el progreso es un cesto que sube por una cuerda con sus marcas de km, no una barra."
+  }
+]

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g id="icono">
+<path d="M5 33Q1 9 23 6Q52 -2 58 22Q67 54 41 58Q8 65 5 33Z" fill="#FFF5E3" stroke="#4A2832"/>
+<g transform="translate(8 8)">
+<g transform="translate(24 24)">
+<g transform="rotate(-35)">
+<rect x="-22" y="-9" width="44" height="18" rx="7" fill="#EBB574" stroke="#4A2832"/>
+<rect x="-10" y="-8" width="20" height="16" rx="0" fill="#F6E3C3" stroke="none"/>
+<g transform="translate(0 0)">
+<path d="M0 4C-10 -2 -3 -7 0 -3C4 -7 9 -2 0 4" fill="#EE6F87" stroke="none"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

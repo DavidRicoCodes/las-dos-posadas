@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="recibidor-suelo-roble" patternUnits="userSpaceOnUse" width="64" height="64">
+<rect x="0" y="0" width="64" height="64" rx="0" fill="#EBB574" stroke="none"/>
+<g opacity="0.48">
+<path d="M0 0H64V2H0ZM0 32H64V34H0ZM14 0H16V32H14ZM44 32H46V64H44Z" fill="#C4874D" stroke="none"/>
+</g>
+</pattern>
+</svg>

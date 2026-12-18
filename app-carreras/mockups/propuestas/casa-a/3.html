@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El árbol de las dos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F2F3EB;
+  --tinta:#2F2A2E;
+  --tinta-suave:#4F4850;
+  --agua:#BFDCD8;
+  --savia:#3E6B3A;
+  --savia-honda:#2D5229;
+  --hoja:#7FA65A;
+  --tronco:#9C7A5B;
+  --tabla:#C49A6C;
+  --herrerillo:#3F7FBF;
+  --amarillo:#EBC94A;
+  --escaramujo:#B7392F;
+  --lapiz:#8C8C88;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Alegreya Sans",system-ui,sans-serif;
+  color:var(--tinta);
+  background:var(--papel);
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--amarillo);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--herrerillo);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{overflow:hidden;height:100%;height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;position:relative;background:var(--papel)}
+
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 10px;background:var(--papel)}
+header::after{content:"";position:absolute;left:10px;right:10px;bottom:-4px;height:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 370 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3 C60 1.6 120 4.4 185 2.8 S300 1.8 369 3.4' stroke='%232F2A2E' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+h1{font-family:"IM Fell English",serif;font-weight:400;font-size:26px;line-height:1.05}
+h1 em{font-style:italic}
+.sub{font-size:14px;color:var(--tinta-suave);margin-top:2px}
+.bellotas{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 6px 0 2px;font-family:"IM Fell English",serif;font-size:24px;font-variant-numeric:tabular-nums}
+.bellotas svg{width:34px;height:40px}
+
+.mundo{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--lapiz) transparent}
+.mundo::-webkit-scrollbar{width:6px}
+.mundo::-webkit-scrollbar-thumb{background:var(--lapiz);border-radius:3px}
+.mundo svg{display:block;width:100%;height:auto}
+.anota{font-family:"IM Fell English",serif;font-style:italic}
+
+.pie{position:relative;z-index:2;background:var(--papel);padding:12px 14px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.pie::before{content:"";position:absolute;left:10px;right:10px;top:-3px;height:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 370 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.2 C80 4.6 150 1.4 220 3 S320 4.2 369 2.6' stroke='%232F2A2E' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.nota{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 10px 6px 6px;text-align:left;border-radius:10px;background:#E6EFE0}
+.nota svg{width:44px;height:44px;flex:none}
+.nota b{display:block;font-size:16px;font-weight:700;line-height:1.2}
+.nota small{font-size:14px;color:var(--tinta-suave)}
+.nota[hidden]{display:none}
+.correr{margin-top:10px;width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px 14px 12px 16px;background:var(--savia);color:#fff;font-family:"IM Fell English",serif;font-size:22px;box-shadow:0 3px 0 var(--savia-honda)}
+.correr svg{width:30px;height:30px}
+.correr:active{transform:translateY(2px);box-shadow:0 1px 0 var(--savia-honda)}
+
+#cesto{transition:transform 1.8s cubic-bezier(.22,1,.36,1)}
+#lira{transform-box:fill-box;transform-origin:50% 100%}
+.pieza-nueva{opacity:0}
+
+.velo{position:absolute;inset:0;z-index:5;background:rgba(47,42,46,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{position:absolute;z-index:6;left:0;right:0;bottom:0;background:var(--papel);border-radius:20px 22px 0 0;padding:22px 20px 18px;padding-bottom:max(18px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:0 -8px 24px -8px rgba(47,42,46,.4)}
+.hoja.on{transform:none}
+.hoja h3{font-family:"IM Fell English",serif;font-weight:400;font-size:25px;line-height:1.1;margin-bottom:6px}
+.hoja p{font-size:16px;line-height:1.45;color:var(--tinta-suave);max-width:36ch}
+.lista{list-style:none;margin:12px 0 0;display:flex;flex-direction:column;gap:6px}
+.lista li{display:flex;align-items:center;gap:10px;font-size:16px}
+.lista svg{width:30px;height:30px;flex:none}
+.lista strong{font-family:"IM Fell English",serif;font-weight:400;font-size:19px}
+.hoja .vale{margin-top:16px;width:100%;min-height:54px;border-radius:12px;background:var(--savia);color:#fff;font-family:"IM Fell English",serif;font-size:20px}
+
+@media (prefers-reduced-motion: reduce){
+  .mundo{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>El árbol de las dos</h1>
+      <p class="sub">Piso 3, en obras</p>
+    </div>
+    <div class="bellotas" role="status" aria-live="polite" id="bote" aria-label="240 bellotas en el bote común">
+      <svg viewBox="0 0 34 40" aria-hidden="true">
+        <path d="M7 16 C6 28 12 36 17 37 C22 36 28 28 27 16Z" fill="#C49A6C" opacity=".85"/>
+        <path d="M5 15 C6 8 28 8 29 15 C24 18 10 18 5 15Z" fill="#7C5A3E" opacity=".9"/>
+        <path d="M7 16 C6 28 12 36 17 37 C22 36 28 28 27 16 M5 15 C6 8 28 8 29 15 C24 18 10 18 5 15Z M17 9 V4 c1-1 3-1 4 0" stroke="#2F2A2E" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M10 13 l2 1 M15 12 l1 1.4 M20 12 l1 1.4 M25 13 l-2 1" stroke="#2F2A2E" stroke-width=".9"/>
+      </svg>
+      <span id="bellotas">240</span>
+    </div>
+  </header>
+
+  <main class="mundo" id="mundo" tabindex="0" aria-label="El árbol. Desliza hacia abajo para ver los pisos antiguos y los vecinos">
+    <svg viewBox="0 0 390 1560" role="img" aria-labelledby="arbolT arbolD">
+      <title id="arbolT">La casa del árbol de Mei y Cristina</title>
+      <desc id="arbolD">Un árbol dibujado a tinta y acuarela. Arriba, a lápiz, el mirador que aún no existe. Una polea sube un cesto con Lira, la lirona, hacia él: va por 23 de 40 km. Debajo, el piso 3 en obras con las piezas de esta semana: la tabla de Mei, la ventanita de Cristina y el columpio doble del día que corrieron las dos. Más abajo, el piso 2 con el herrerillo en su casita, el piso 1 con el búho chico en el hueco del tronco, y las raíces con el erizo.</desc>
+      <defs>
+        <filter id="acuarela" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="3" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feMorphology in="d" operator="erode" radius="1.4" result="er"/>
+          <feComposite in="d" in2="er" operator="out" result="borde"/>
+          <feColorMatrix in="d" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .88 0" result="cuerpo"/>
+          <feMerge result="m"><feMergeNode in="cuerpo"/><feMergeNode in="borde"/></feMerge>
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="7" result="g"/>
+          <feColorMatrix in="g" type="matrix" values="0.25 0 0 0 0.8  0.25 0 0 0 0.8  0.25 0 0 0 0.8  0 0 0 0 1" result="gg"/>
+          <feBlend in="m" in2="gg" mode="multiply" result="mm"/>
+          <feComposite in="mm" in2="m" operator="in"/>
+        </filter>
+        <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="5" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="lapiz" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="1" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.35" result="a"/>
+          <feComposite in="SourceGraphic" in2="a" operator="in"/>
+        </filter>
+      </defs>
+
+      <!-- cielo lavado -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <path d="M-20 -20 H410 V220 C330 260 250 200 170 240 C100 270 40 230 -20 260Z" fill="#BFDCD8"/>
+        <path d="M200 -20 H410 V120 C360 150 300 110 240 130 C210 90 220 40 200 -20Z" fill="#A9CBE0"/>
+        <path d="M-20 290 C30 270 70 300 110 292 C130 318 90 346 40 352 C10 356 -10 350 -20 360Z" fill="#D7E8DF"/>
+      </g>
+
+      <!-- copa: manchas de hojas detrás de todo -->
+      <g id="hojas" filter="url(#acuarela)" style="mix-blend-mode:multiply"></g>
+
+      <!-- tronco y ramas -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <path d="M146 1480 C158 1380 166 1250 170 1100 C172 950 176 700 180 520 C182 420 186 340 188 270 L206 270 C208 340 210 420 213 520 C217 700 221 950 224 1100 C228 1250 236 1380 248 1480Z" fill="#A07454"/>
+        <path d="M150 1480 C110 1490 80 1500 50 1512 L120 1500 C130 1496 142 1492 156 1490Z M244 1480 C280 1492 320 1500 350 1514 L280 1500 C266 1494 254 1490 238 1488Z" fill="#8A6A4F"/>
+        <path d="M200 300 C240 280 290 250 346 226 L348 236 C296 258 246 290 206 316Z" fill="#9C7A5B"/>
+        <path d="M180 786 C150 770 110 746 66 722 L62 730 C104 756 146 782 178 800Z" fill="#9C7A5B"/>
+        
+      </g>
+      <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-linecap="round">
+        <path d="M146 1480 C158 1380 166 1250 170 1100 C172 950 176 700 180 520 C182 420 186 340 188 270" stroke-width="1.6"/>
+        <path d="M248 1480 C236 1380 228 1250 224 1100 C221 950 217 700 213 520 C210 420 208 340 206 270" stroke-width="1.6"/>
+        <path d="M186 1300 c2 -40 -2 -80 2 -120 M204 1240 c2 -30 0 -60 3 -90 M190 680 c1 -30 -1 -60 1 -90 M200 420 c1 -20 0 -40 1 -60" stroke-width=".9" opacity=".7"/>
+        <path d="M150 1480 C110 1490 80 1500 50 1512 M244 1480 C280 1492 320 1500 350 1514 M168 1484 c-10 10 -26 20 -40 30 M228 1486 c10 10 22 18 36 26" stroke-width="1.4"/>
+        <path d="M200 300 C240 280 290 250 346 226 M206 316 C246 290 296 258 348 236" stroke-width="1.3"/>
+        <path d="M180 786 C150 770 110 746 66 722 M178 800 C146 782 104 756 62 730" stroke-width="1.3"/>
+        
+      </g>
+
+      <!-- EL MIRADOR, todavía a lápiz -->
+      <g filter="url(#lapiz)" fill="none" stroke="#7E7E7A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M96 250 H294 M96 262 H294 M100 250 v12 M130 250 v12 M160 250 v12 M230 250 v12 M260 250 v12 M290 250 v12"/>
+        <path d="M100 250 V222 H290 V250 M100 236 H290 M130 222 v28 M160 222 v28 M230 222 v28 M260 222 v28" stroke-dasharray="5 4"/>
+        <path d="M150 222 V172 H240 V222 M144 176 L195 126 L246 176 M195 126 V100 l22 8 -22 8"/>
+        <circle cx="195" cy="196" r="12"/>
+        <path d="M232 160 l28 -14 M236 168 l-4 -10 M258 152 l-2 -10" />
+        <path d="M120 262 L160 300 M270 262 L232 300" stroke-dasharray="3 4"/>
+      </g>
+      <g fill="#5F5E5A">
+        <text x="30" y="148" class="anota" font-size="17">El mirador</text>
+        <text x="30" y="168" class="anota" font-size="14">se construye cuando</text>
+        <text x="30" y="185" class="anota" font-size="14">el cesto llegue arriba</text>
+      </g>
+
+      <!-- POLEA Y CESTO -->
+      <g filter="url(#tinta)">
+        <circle cx="318" cy="242" r="10" fill="#C49A6C" stroke="#2F2A2E" stroke-width="1.4"/>
+        <circle cx="318" cy="242" r="2.4" fill="#2F2A2E"/>
+        <path d="M318 232 V226" stroke="#2F2A2E" stroke-width="2"/>
+        <path d="M328 242 L336 521" stroke="#6E5440" stroke-width="1.6"/>
+      </g>
+      <g id="marcas" fill="#2F2A2E"></g>
+      <path id="cuerda" d="M308 242 V360" stroke="#6E5440" stroke-width="1.6" filter="url(#tinta)"/>
+      <g id="cesto">
+        <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+          <path d="M290 0 H326 L321 26 H295Z" fill="#C9A46A"/>
+        </g>
+        <g id="lira" transform="translate(296 -22)">
+          <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+            <path d="M4 24 C0 12 6 2 14 2 C22 2 28 12 24 24Z" fill="#A49A94"/>
+            <ellipse cx="14" cy="18" rx="6" ry="7" fill="#F1E6D6"/>
+            <circle cx="5" cy="4" r="4.5" fill="#C9AFA6"/><circle cx="23" cy="4" r="4.5" fill="#C9AFA6"/>
+            <path d="M24 20 C34 18 36 6 32 -2 C38 4 40 16 30 24Z" fill="#A49A94"/>
+            <path d="M32 -2 C34 -6 38 -4 38 0 C38 4 34 6 32 4Z" fill="#2F2A2E" opacity=".75"/>
+          </g>
+          <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1.1" stroke-linecap="round">
+            <path d="M4 24 C0 12 6 2 14 2 C22 2 28 12 24 24"/>
+            <circle cx="5" cy="4" r="4.5"/><circle cx="23" cy="4" r="4.5"/>
+            <path d="M24 20 C34 18 36 6 32 -2"/>
+          </g>
+          <path d="M6 9 C9 7 12 9 14 10 C16 9 19 7 22 9 C21 12 17 12 14 11 C11 12 7 12 6 9Z" fill="#2F2A2E"/>
+          <circle cx="10" cy="9.6" r="1.3" fill="#F2F3EB"/><circle cx="18" cy="9.6" r="1.3" fill="#F2F3EB"/>
+          <circle cx="14" cy="13.5" r="1.1" fill="#B7392F"/>
+          <circle cx="8" cy="15" r="1.8" fill="#E7A39A" opacity=".7"/><circle cx="20" cy="15" r="1.8" fill="#E7A39A" opacity=".7"/>
+        </g>
+        <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1.3" stroke-linecap="round">
+          <path d="M290 0 H326 L321 26 H295Z"/>
+          <path d="M292 8 H324 M293 16 H323 M299 0 l-1 26 M308 0 v26 M317 0 l1 26" stroke-width=".7" opacity=".7"/>
+          <path d="M290 0 C296 -16 320 -16 326 0" stroke-width="1.4"/>
+        </g>
+      </g>
+
+      <!-- PISO 3, en obras -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <!-- tablas del suelo -->
+        <g id="tablas3"></g>
+        <!-- cabaña a medio hacer -->
+        <path d="M66 470 H176 V520 H66Z" fill="#D8A659"/>
+        <path d="M66 446 H128 V470 H66Z" fill="#CF9A4E"/>
+        <path d="M150 494 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" fill="#7DB6D6"/>
+        <!-- banquito de lectura -->
+        <path d="M232 500 H284 V508 H232Z" fill="#B7392F"/>
+        <path d="M244 492 h14 v8 h-14z M260 494 h12 v6 h-12z" fill="#3F7FBF"/>
+      </g>
+      <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M66 520 V446 H128 M66 470 H176 V520 M66 482 H176 M66 494 H138 M66 506 H176 M66 458 H128"/>
+        <circle cx="150" cy="494" r="12"/><path d="M150 482 v24 M138 494 h24" stroke-width=".9"/>
+        <path d="M60 452 L121 398 L182 452 M121 398 V470" stroke-width="1.6"/>
+        <path d="M232 500 H284 M236 500 v20 M280 500 v20 M244 492 h14 v8 M260 494 h12 v6"/>
+        <path d="M196 494 H340 M196 506 H340 M204 494 v26 M236 494 v-0 M300 494 v26 M340 494 v26"/>
+      </g>
+      <!-- lo que falta, a lápiz -->
+      <g filter="url(#lapiz)" fill="none" stroke="#7E7E7A" stroke-width="1.1" stroke-dasharray="4 3">
+        <path d="M128 446 H176 V470 M128 458 H176"/>
+        <path d="M66 452 L121 404 L176 452" />
+      </g>
+      <!-- trozo de tejado que trae la carrera de hoy -->
+      <g id="tejado" class="pieza-nueva">
+        <g filter="url(#acuarela)" style="mix-blend-mode:multiply"><path d="M58 452 L121 397 L140 414 L78 468Z" fill="#6F9A8C"/></g>
+        <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1.1"><path d="M58 452 L121 397 L140 414 L78 468Z M70 440 l20 18 M84 428 l20 18 M98 416 l20 18 M110 406 l20 17"/></g>
+      </g>
+      <!-- columpio doble colgado del piso 3 -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <path d="M246 600 H322 V608 H246Z" fill="#C49A6C"/>
+        <path d="M252 590 c0-6 14-6 14 0 v10 h-14z" fill="#D98F96"/>
+        <path d="M300 590 c0-6 14-6 14 0 v10 h-14z" fill="#8FB57A"/>
+      </g>
+      <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1.2" stroke-linecap="round">
+        <path d="M252 534 L250 600 M316 534 L318 600"/>
+        <path d="M246 600 H322 V608 H246Z"/>
+        <path d="M252 590 c0-6 14-6 14 0 M300 590 c0-6 14-6 14 0"/>
+      </g>
+
+      <!-- PISO 2 -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <g id="tablas2"></g>
+        <path d="M214 740 H322 V820 H214Z" fill="#B9CFA0"/>
+        <path d="M206 744 L268 692 L330 744Z" fill="#3F7FBF"/>
+        <path d="M238 820 V786 c0-14 22-14 22 0 V820Z" fill="#B7392F"/>
+        <path d="M280 760 h28 v24 h-28z" fill="#7DB6D6"/>
+        <path d="M276 790 h36 v10 h-36z" fill="#B7392F"/>
+        <path d="M92 712 h26 v30 h-26z" fill="#C49A6C"/>
+        <path d="M88 714 L105 698 L122 714Z" fill="#B7392F"/>
+      </g>
+      <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M214 820 V740 H322 V820 M206 744 L268 692 L330 744"/>
+        <path d="M214 756 H322 M214 772 h18 M214 804 h18 M300 804 h22" stroke-width=".7" opacity=".6"/>
+        <path d="M238 820 V786 c0-14 22-14 22 0 V820"/><circle cx="255" cy="804" r="1.4" fill="#2F2A2E"/>
+        <path d="M280 760 h28 v24 h-28z M294 760 v24 M280 772 h28"/>
+        <path d="M276 790 h36 v10 h-36z"/>
+        <path d="M282 790 c-2 -6 2 -10 0 -14 M292 790 c0 -6 4 -8 2 -12 M302 790 c-1 -5 3 -8 1 -12" stroke="#3E6B3A"/>
+        <path d="M300 692 v-18 h10 v24" />
+        <path d="M92 712 h26 v30 h-26z M88 714 L105 698 L122 714"/><circle cx="105" cy="726" r="4.4" fill="#2F2A2E"/>
+        <path d="M105 742 v30" />
+        <path d="M70 806 H180 M70 806 v14 M100 806 v14 M130 806 v14 M160 806 v14"/>
+        <path d="M188 760 C196 768 204 768 214 756" stroke-width=".9"/>
+      </g>
+      <!-- banderines -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <path d="M190 761 l4 10 l5 -8Z" fill="#B7392F"/><path d="M199 765 l3 10 l5 -9Z" fill="#EBC94A"/><path d="M207 763 l3 10 l5 -10Z" fill="#3F7FBF"/>
+      </g>
+      <!-- herrerillo -->
+      <g transform="translate(110 742)">
+        <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+          <ellipse cx="12" cy="10" rx="10" ry="8" fill="#EBC94A"/>
+          <path d="M4 8 C2 2 8 -4 14 -2 C10 0 8 4 10 8Z" fill="#3F7FBF"/>
+          <circle cx="16" cy="2" r="6" fill="#F2F3EB"/>
+          <path d="M12 -2 C14 -6 20 -6 22 -2Z" fill="#3F7FBF"/>
+          <path d="M2 10 L-8 6 L-6 12Z" fill="#3F7FBF"/>
+        </g>
+        <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1" stroke-linecap="round">
+          <ellipse cx="12" cy="10" rx="10" ry="8"/><circle cx="16" cy="2" r="6"/>
+          <path d="M14 2 h6" stroke-width="1.6"/><path d="M22 2 l3 1 -3 1" fill="#2F2A2E"/>
+          <path d="M10 18 v4 M14 18 v4"/>
+        </g>
+        <circle cx="18" cy="1" r="1.2" fill="#2F2A2E"/>
+      </g>
+
+      <!-- búho chico en el hueco del tronco -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <ellipse cx="197" cy="962" rx="15" ry="22" fill="#4A3A34"/>
+        <ellipse cx="197" cy="966" rx="10" ry="14" fill="#B49A78"/>
+      </g>
+      <g filter="url(#tinta)">
+        <ellipse cx="197" cy="962" rx="15" ry="22" fill="none" stroke="#2F2A2E" stroke-width="1.3"/>
+        <path d="M189 954 l-3 -6 M205 954 l3 -6" stroke="#2F2A2E" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="192" cy="960" r="4" fill="#EBC94A" stroke="#2F2A2E" stroke-width="1"/><circle cx="202" cy="960" r="4" fill="#EBC94A" stroke="#2F2A2E" stroke-width="1"/>
+        <circle cx="192" cy="960" r="1.6" fill="#2F2A2E"/><circle cx="202" cy="960" r="1.6" fill="#2F2A2E"/>
+        <path d="M197 964 l-2 3 h4z" fill="#2F2A2E"/>
+      </g>
+
+      <!-- PISO 1 -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <g id="tablas1"></g>
+        <path d="M78 1040 H170 V1120 H78Z" fill="#E7C37A"/>
+        <path d="M70 1044 L124 996 L178 1044Z" fill="#B7392F"/>
+        <path d="M102 1120 V1082 c0-12 20-12 20 0 V1120Z" fill="#3F7FBF"/>
+        <circle cx="150" cy="1066" r="10" fill="#EBC94A"/>
+        <path d="M214 1062 C240 1094 280 1094 304 1062 C280 1084 240 1084 214 1062Z" fill="#D98F96"/>
+      </g>
+      <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M78 1120 V1040 H170 V1120 M70 1044 L124 996 L178 1044"/>
+        <path d="M102 1120 V1082 c0-12 20-12 20 0 V1120"/>
+        <circle cx="150" cy="1066" r="10"/><path d="M150 1056 v20 M140 1066 h20" stroke-width=".8"/>
+        <path d="M78 1060 h24 M78 1080 h24 M78 1100 h24 M126 1090 H170 M126 1106 H170" stroke-width=".7" opacity=".6"/>
+        <path d="M214 1062 C240 1094 280 1094 304 1062 M214 1062 C240 1084 280 1084 304 1062"/>
+        <path d="M304 1062 V1120 M310 1062 V1120"/>
+        <path d="M282 1134 V1462 M300 1134 V1462 M282 1160 h18 M282 1190 h18 M282 1220 h18 M282 1250 h18 M282 1280 h18 M282 1310 h18 M282 1340 h18 M282 1370 h18 M282 1400 h18 M282 1430 h18" stroke="#6E5440"/>
+      </g>
+      <!-- farol -->
+      <g filter="url(#tinta)">
+        <path d="M60 1044 v14" stroke="#2F2A2E" stroke-width="1"/>
+        <path d="M54 1058 h12 l-2 14 h-8z" fill="#EBC94A" stroke="#2F2A2E" stroke-width="1"/>
+      </g>
+
+      <!-- suelo, raíces, erizo y setas -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <path d="M-20 1470 C40 1456 100 1472 160 1466 C220 1460 280 1474 410 1462 V1580 H-20Z" fill="#9DB872"/>
+        <path d="M-20 1510 C60 1500 140 1516 220 1508 C300 1500 360 1514 410 1506 V1580 H-20Z" fill="#7FA65A"/>
+        <path d="M62 1488 C62 1470 100 1466 112 1486Z" fill="#7C5A3E"/>
+        <path d="M108 1478 c0 -8 8 -10 12 -4 c3 4 -2 8 -6 8z" fill="#E8D2B6"/>
+        <path d="M330 1470 c0-10 18-10 18 0z" fill="#B7392F"/><path d="M336 1470 h6 v10 h-6z" fill="#F2F3EB"/>
+        <path d="M350 1478 c0-7 12-7 12 0z" fill="#B7392F"/><path d="M354 1478 h4 v8 h-4z" fill="#F2F3EB"/>
+      </g>
+      <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1.2" stroke-linecap="round">
+        <path d="M62 1488 C62 1470 100 1466 112 1486 M70 1476 l-4 -6 M78 1470 l-2 -7 M88 1468 l0 -7 M98 1470 l2 -6 M106 1476 l4 -5"/>
+        <circle cx="115" cy="1478" r=".9" fill="#2F2A2E"/>
+        <path d="M330 1470 c0-10 18-10 18 0z M336 1470 v10 M342 1470 v10 M350 1478 c0-7 12-7 12 0z"/>
+      </g>
+
+
+      <!-- puerta de abajo, en el tronco -->
+      <g filter="url(#acuarela)" style="mix-blend-mode:multiply">
+        <path d="M182 1470 V1424 c0-20 32-20 32 0 V1470Z" fill="#B7392F"/>
+        <path d="M150 1300 h30 v26 h-30z" fill="#E7C37A"/>
+        <path d="M232 1250 c6 -10 18 -10 22 0 c4 8 -4 14 -12 12" fill="#D98F96"/>
+      </g>
+      <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width="1.3" stroke-linecap="round">
+        <path d="M182 1470 V1424 c0-20 32-20 32 0 V1470 M198 1408 v62"/><circle cx="206" cy="1446" r="1.6" fill="#2F2A2E"/>
+        <path d="M176 1472 h44"/>
+        <path d="M150 1300 h30 v26 h-30z M150 1300 l15 10 l15 -10"/><path d="M165 1326 v28" />
+        <path d="M232 1250 c6 -10 18 -10 22 0 c4 8 -4 14 -12 12 c-4 -1 -6 -6 -2 -8 M230 1262 c8 2 20 2 30 0 l4 -6 M262 1256 l2 -6 M266 1256 l4 -5"/>
+      </g>
+      <g class="anota" font-size="14" fill="#4F4850">
+        <text x="40" y="1290">buzón: aquí llegan</text>
+        <text x="40" y="1306">las carreras</text>
+        <text x="236" y="1290">caracol, de paso</text>
+      </g>
+      <!-- carteles de piso -->
+      <g class="anota" font-size="15" fill="#2F2A2E">
+        <text x="20" y="560">Piso 3</text>
+        <text x="20" y="860">Piso 2</text>
+        <text x="20" y="1160">Piso 1</text>
+      </g>
+
+      <!-- notas de la semana -->
+      <g class="anota" font-size="15" fill="#2F2A2E" id="notas">
+        <text x="20" y="588">lunes, Mei: 3,1 km,</text>
+        <text x="20" y="606">una tabla</text>
+        <text x="222" y="436">martes, Cristina:</text>
+        <text x="222" y="454">5,4 km, la ventanita</text>
+        <text x="200" y="642">jueves, las dos: el</text>
+        <text x="200" y="660">columpio doble</text>
+        <text x="20" y="676" font-size="14" fill="#4F4850">herrerillo: vino al</text>
+        <text x="20" y="692" font-size="14" fill="#4F4850">ponerle su casita</text>
+        <text x="228" y="950" font-size="14" fill="#4F4850">búho chico,</text>
+        <text x="228" y="966" font-size="14" fill="#4F4850">vecino del tronco</text>
+        <text x="136" y="1450" font-size="14" fill="#4F4850">erizo, bajo las raíces</text>
+      </g>
+      <g filter="url(#tinta)" fill="none" stroke="#2F2A2E" stroke-width=".9" stroke-linecap="round">
+        <path d="M60 574 C70 560 90 548 112 534"/>
+        <path d="M232 462 C210 470 186 480 164 490"/>
+        <path d="M262 628 C266 620 272 614 280 608"/>
+        <path d="M64 698 C78 710 90 722 104 736"/>
+        <path d="M226 946 C220 950 216 954 212 958"/>
+        <path d="M134 1446 C122 1456 116 1466 112 1474"/>
+      </g>
+      <g id="notaHoy" class="pieza-nueva">
+        <text x="20" y="352" class="anota" font-size="15" fill="#B7392F">hoy, Cristina: 4,2 km,</text>
+        <text x="20" y="370" class="anota" font-size="15" fill="#B7392F">un trozo de tejado</text>
+        <path d="M60 376 C66 394 74 410 86 428" fill="none" stroke="#B7392F" stroke-width=".9" filter="url(#tinta)"/>
+      </g>
+    </svg>
+  </main>
+
+  <div class="pie">
+    <button class="nota" id="nota" type="button">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <path d="M6 14 h32 v22 h-32z" fill="#E8D2B6" stroke="#2F2A2E" stroke-width="1.3"/>
+        <path d="M6 14 l16 12 l16 -12" fill="none" stroke="#2F2A2E" stroke-width="1.3"/>
+        <circle cx="33" cy="14" r="6" fill="#B7392F" opacity=".85"/>
+        <path d="M31 12 c0 -4 6 -4 4 1" stroke="#F2F3EB" stroke-width="1.2" fill="none"/>
+      </svg>
+      <span><b>Cristina ha vuelto de correr</b><small>Toca para subir su pieza al árbol</small></span>
+    </button>
+    <button class="correr" type="button">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 20 c0-4 3-6 6-6 l3-6 c1-2 4-2 5 0 l2 4 c1 2 3 3 5 3 c2 0 3 2 3 4 v3 h-24z" fill="#F2F3EB"/><path d="M4 23 h24" stroke="#EBC94A" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Salir a correr
+    </button>
+  </div>
+
+  <div class="velo" id="velo"></div>
+  <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hojaT" aria-hidden="true">
+    <h3 id="hojaT">Cristina ha corrido 4,2 km</h3>
+    <p>Lira ha tirado de la cuerda y el cesto sube un poco más.</p>
+    <ul class="lista">
+      <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 12 C6 21 11 27 15 28 C19 27 24 21 23 12Z" fill="#C49A6C"/><path d="M5 11 C6 5 24 5 25 11 C20 14 10 14 5 11Z" fill="#7C5A3E"/></svg><span><strong>+62 bellotas</strong> (42 por los km y 20 por salir)</span></li>
+      <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22 L15 6 L22 14 L10 28Z" fill="#6F9A8C" stroke="#2F2A2E" stroke-width="1"/></svg><span><strong>un trozo de tejado</strong> para el piso 3</span></li>
+      <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 10 H22 L20 24 H10Z" fill="#C9A46A" stroke="#2F2A2E" stroke-width="1"/><path d="M8 10 c3 -8 11 -8 14 0" fill="none" stroke="#2F2A2E" stroke-width="1"/></svg><span><strong>27,2 de 40 km</strong>: el cesto ya pasa de la mitad</span></li>
+    </ul>
+    <button class="vale" id="vale" type="button">Ver el árbol</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  let semilla = 7;
+  const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+
+  /* manchas de hojas */
+  const verdes = ['#8DB060', '#6E9A48', '#A3B85C', '#5E8E45', '#B2C97A'];
+  const copas = [[40, 330, 60, 9], [350, 300, 50, 8], [30, 640, 46, 7], [360, 640, 50, 8], [30, 900, 40, 6], [362, 900, 44, 7], [210, 250, 70, 6], [70, 280, 40, 5], [350, 1180, 40, 6], [30, 1240, 36, 5]];
+  let h = '';
+  copas.forEach(([cx, cy, r, n]) => {
+    for (let i = 0; i < n; i++) {
+      const a = azar() * Math.PI * 2, d = azar() * r;
+      const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * .7, rr = 14 + azar() * 16;
+      h += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rr.toFixed(1)}" ry="${(rr * .8).toFixed(1)}" fill="${verdes[Math.floor(azar() * verdes.length)]}" opacity=".85"/>`;
+    }
+  });
+  $('hojas').innerHTML = h;
+
+  /* tablas de cada piso */
+  const tablas = (id, y, x0, x1, nueva) => {
+    let s = '', i = 0;
+    for (let x = x0; x < x1; x += 26, i++) {
+      const tono = ['#C49A6C', '#B88E60', '#CDA577'][i % 3];
+      s += `<rect x="${x}" y="${y}" width="25" height="14" fill="${i === nueva ? '#D9A55E' : tono}"/>`;
+    }
+    $(id).innerHTML = s;
+    /* tinta de las tablas */
+    let t = `<path d="M${x0} ${y} H${x1} M${x0} ${y + 14} H${x1}`;
+    for (let x = x0; x <= x1; x += 26) t += ` M${x} ${y} v14`;
+    t += `" fill="none" stroke="#2F2A2E" stroke-width="1.2" stroke-linecap="round"/>`;
+    $(id).closest('svg').insertAdjacentHTML('beforeend', '');
+    return t;
+  };
+  const tinta = [tablas('tablas3', 520, 50, 340, 2), tablas('tablas2', 820, 60, 330), tablas('tablas1', 1120, 70, 320)].join('');
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('filter', 'url(#tinta)');
+  g.innerHTML = tinta + `<path d="M180 534 L140 560 M214 534 L250 556 M182 834 L150 856 M214 834 L244 856 M184 1134 L150 1156 M214 1134 L246 1156" stroke="#2F2A2E" stroke-width="1.6" fill="none"/>`;
+  $('notas').before(g);
+
+  /* cesto: 0 km en el piso 3 (y 520), 40 km bajo la polea (y 262) */
+  const Y0 = 520, Y40 = 262;
+  const yCesto = km => Y0 - (Y0 - Y40) * Math.min(km, 40) / 40;
+  [10, 20, 30, 40].forEach(k => {
+    const y = yCesto(k);
+    const x = 328 + (336 - 328) * (y - 242) / (521 - 242);
+    $('marcas').insertAdjacentHTML('beforeend', `<path d="M${x - 3} ${y} h6" stroke="#2F2A2E" stroke-width="1.2"/><text x="${x + 6}" y="${y + 5}" class="anota" font-size="14">${k} km</text>`);
+  });
+  let km = 23, bellotas = 240;
+  function ponerCesto(k) {
+    const y = yCesto(k) - 26;
+    $('cesto').style.transform = `translateY(${y}px)`;
+    $('cuerda').setAttribute('d', `M308 242 V${(y - 12).toFixed(1)}`);
+  }
+  ponerCesto(km);
+
+  /* arrancar mirando al piso en obras */
+  const mundo = $('mundo');
+  const escala = () => mundo.clientWidth / 390;
+  requestAnimationFrame(() => { mundo.style.scrollBehavior = 'auto'; mundo.scrollTop = 110 * escala(); mundo.style.scrollBehavior = ''; });
+
+  /* Lira se balancea un poco en el cesto */
+  if (!reduce) $('lira').animate([{transform:'translate(296px,-22px) rotate(0deg)'},{transform:'translate(296px,-23px) rotate(-3deg)'},{transform:'translate(296px,-22px) rotate(0deg)'}], {duration:3200, iterations:Infinity, easing:'ease-in-out'});
+
+  /* hoja y simulación */
+  let vuelta = null;
+  const abrir = () => { vuelta = $('nota'); $('hoja').classList.add('on'); $('velo').classList.add('on'); $('hoja').setAttribute('aria-hidden', 'false'); setTimeout(() => $("vale").focus({preventScroll:true}), reduce ? 0 : 220); };
+  const cerrar = () => { $('hoja').classList.remove('on'); $('velo').classList.remove('on'); $('hoja').setAttribute('aria-hidden', 'true'); };
+  $('nota').addEventListener('click', abrir);
+  $('velo').addEventListener('click', () => { cerrar(); vuelta && vuelta.focus({preventScroll:true}); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('hoja').classList.contains('on')) { cerrar(); vuelta && vuelta.focus({preventScroll:true}); } });
+
+  function contar(desde, hasta) {
+    $('bote').setAttribute('aria-label', `${hasta} bellotas en el bote común`);
+    if (reduce) { $('bellotas').textContent = hasta; return; }
+    const t0 = performance.now(), d = 1200;
+    const f = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 4); $('bellotas').textContent = Math.round(desde + (hasta - desde) * e); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+
+  $('vale').addEventListener('click', () => {
+    cerrar();
+    $('nota').hidden = true;
+    mundo.scrollTo({top: 200 * escala(), behavior: reduce ? 'auto' : 'smooth'});
+    setTimeout(() => {
+      km = 27.2;
+      ponerCesto(km);
+      contar(bellotas, bellotas + 62); bellotas += 62;
+      ['tejado', 'notaHoy'].forEach((id, i) => {
+        const el = $(id);
+        if (reduce) { el.style.opacity = 1; return; }
+        el.animate([{opacity:0, filter:'blur(3px)'},{opacity:1, filter:'blur(0)'}], {duration:1400, delay:500 + i * 500, easing:'cubic-bezier(.22,1,.36,1)', fill:'forwards'});
+      });
+      document.querySelector('.sub').textContent = 'Piso 3, en obras: 27,2 de 40 km';
+      document.querySelector('.correr').focus({preventScroll:true});
+    }, reduce ? 0 : 450);
+  });
+})();
+</script>
+</body>
+</html>

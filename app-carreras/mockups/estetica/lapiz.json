@@ -1,0 +1,85 @@
+{
+  "archivo": "lapiz.html",
+  "titulo": "Lápiz de colores: la posada de zapatillas",
+  "estetica": "Álbum ilustrado a lápiz de colores al atardecer: contorno granate que tiembla como un trazo a mano, rellenos rayados en diagonal con el diente del papel asomando y un grano cálido por encima. Lo que aún no es vuestro está solo en boceto, a grafito y sin color (la habitación cerrada, el hueco de la lámpara, el tramo de barra que falta), y al conseguirlo se colorea. La interfaz es de papel: notas con cinta, bordes dibujados y un garabato amarillo que marca la pestaña activa.",
+  "paleta": {
+    "tinta_granate": "#3A1F2B",
+    "tinta_suave": "#5B3A45",
+    "grafito_boceto": "#8E7B80",
+    "cielo_alto": "#EE9886",
+    "cielo_medio": "#F5AE8C",
+    "horizonte": "#FBD49E",
+    "colina": "#E59C8E",
+    "prado": "#86B867",
+    "musgo": "#2F5A43",
+    "crema": "#FFF4E2",
+    "papel": "#FBF0DC",
+    "mei_menta": "#8FD0B0",
+    "mei_texto": "#1F6B4E",
+    "cristina_lavanda": "#BBA8E6",
+    "cristina_texto": "#5A43A3",
+    "cereza": "#E2475C",
+    "oro_moneda": "#F2B33D",
+    "sol_boton": "#FFD45C"
+  },
+  "tipografias": {
+    "display": "Grandstander 700/800: rotulación infantil gruesa y algo torcida, como letra de álbum pintada a mano; números de monedas y km, botones y títulos.",
+    "texto": "Mali 500/600/700: letra escolar redondeada pero con trazo de lápiz, muy legible a 12,5-15 px; avisos, pestañas y la hoja."
+  },
+  "inspiracion": [
+    {
+      "referencia": "«El par: posada de zapatillas» (propuestas/juego-ar/1.html), la propuesta que más le gustó a Cristina",
+      "url": "app-carreras/mockups/propuestas/juego-ar/1.html",
+      "que_tomo": "Las zapatillas de lona menta y lavanda, el contorno granate, el atardecer coral, el girasol de Cristina, la moneda y los iconos dibujados. Lo llevo más lejos: torres en corte con tres pisos, trazo tembloroso real (desplazamiento SVG), diente de papel y rellenos rayados."
+    },
+    {
+      "referencia": "Álbumes ilustrados a lápiz de colores (tradición de libro infantil europeo: rayado visible, papel que asoma, contorno vivo)",
+      "url": "",
+      "que_tomo": "El rayado diagonal como sombreado, el blanco del papel entre trazos y la idea de que lo inacabado se queda en boceto a grafito."
+    },
+    {
+      "referencia": "Animal Restaurant (capturas en inspiracion/animal-restaurant/)",
+      "url": "inspiracion/animal-restaurant/",
+      "que_tomo": "Solo la lógica de juego que fija el brief: el cliente pide algo en un bocadillo y, si lo tiene, se pone contento y paga más. Nada de su estética."
+    },
+    {
+      "referencia": "«La vieja que vivía en un zapato» (rima infantil y sus ilustraciones clásicas)",
+      "url": "",
+      "que_tomo": "El zapato-casa alto como torre con pisos y ventanas, que justifica estirar la caña de la zapatilla para que quepan tres habitaciones."
+    }
+  ],
+  "skills": [
+    {
+      "skill": "impeccable (SKILL.md + reference/craft-floor.md)",
+      "uso": "Manda el brief: se conserva el mundo de «El par» en lugar de redirigirlo. Del craft-floor: quité la sombra dura desplazada del botón principal (era un disfraz neobrutalista) y la cambié por sombra con desenfoque; tematicé selección, foco (discontinuo granate, como un trazo) y numerales tabulares; un solo momento de movimiento con autoría (la lámpara que se colorea de abajo arriba), el resto es ambiente suave; iconos todos dibujados con el mismo trazo; contraste AA en todo el texto (granate sobre crema/amarillo/lavanda claro). Una ronda de revisión, una de arreglos y una de confirmación."
+    },
+    {
+      "skill": "ui-ux-pro-max (scripts/search.py)",
+      "uso": "Búsqueda de estilo «cozy storybook hand-drawn» → «Anti-Polish / Raw Aesthetic»: tomé textura de papel, trazo a mano e imperfección intencionada, pero no su paleta gris. Búsqueda tipográfica: descarté Caveat+Quicksand y Fredoka+Nunito (vetadas) y la dupla Kalam+Patrick Hand porque Mali lee mejor a 12-13 px en móvil y mantiene continuidad con «El par». Reglas de prioridad 1-2: objetivos de 48 px o más, aria-label en todo lo gráfico, sin emojis como iconos."
+    },
+    {
+      "skill": "frontend-design",
+      "uso": "Gastar la audacia en un solo sitio: la idea de boceto contra coloreado como lenguaje de estado (cerrado, deseado, falta). Evité los tics que señala: nada de etiquetas en mayúsculas, ni flecha añadida al texto del botón, ni crema+serif+terracota; el aviso separa en dos líneas lo que el brief une con punto medio, sin cambiar las palabras."
+    },
+    {
+      "skill": "mobile-design (touch-psychology.md)",
+      "uso": "Zona del pulgar: «Salir a correr» y la barra de pestañas abajo; lo informativo (monedas, km) arriba. Erizo y bolsita con zonas táctiles invisibles mayores que el dibujo (76×82 y 60×52 px). Vibración breve al recoger y al colocar la lámpara. Botón secundario «Ahora no» separado y de menos peso."
+    },
+    {
+      "skill": "mobile-android-design",
+      "uso": "Estructura traducible a Compose: Scaffold con bottomBar de 4 destinos (NavigationBar con indicador propio, aquí el garabato), ModalBottomSheet para la petición del erizo, Canvas/vectores para la escena, sin 3D. Cada destino con icono y etiqueta, alturas ≥ 54-58 dp. Las texturas (temblor, grano) se harían con RenderEffect/shaders o con bitmaps de ruido precalculados."
+    }
+  ],
+  "decisiones": [
+    "Las zapatillas se miran de talón hacia fuera y puntera hacia dentro: las dos puertas, en la goma de la puntera, dan a un felpudo común donde espera el ratón con su maleta.",
+    "La zapatilla de Mei es más alta porque tiene un piso más, el cerrado, dibujado solo a grafito con candado. La de Cristina remata con su girasol.",
+    "Barra de habitación: 6,8 de 10 km, con lo corrido coloreado en menta (Mei) y lavanda (Cristina), y el tramo que falta rayado a grafito.",
+    "Interacción: erizo → hoja «Quiere una lámpara» → «Colocar lámpara · 60»; una moneda vuela del bote a la mesilla, el contador baja de 240 a 180, la lámpara se colorea sobre su boceto y se enciende, el bocadillo se va, salen corazones y suena un arpegio corto (WebAudio) con un «+» que flota. Bolsita de la liebre: +24 (240 → 264), con monedas que vuelan al contador.",
+    "Con prefers-reduced-motion todo es instantáneo y los corazones quedan quietos."
+  ],
+  "sin_resolver": [
+    "El temblor del trazo es un filtro SVG en vivo: en Compose habrá que precalcularlo o usar un shader para no gastar batería.",
+    "Las pestañas que no son Posada no hacen nada en el mockup.",
+    "El sonido depende de que el navegador permita audio tras el toque; no hay archivo de sonido propio."
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="detras">
+<rect x="2" y="34" width="21" height="25" rx="6" fill="#7FB06A" stroke="#4A2832"/>
+<rect x="3" y="43" width="13" height="13" rx="3" fill="#A9D08A" stroke="#4A2832"/>
+<rect x="7" y="43" width="5" height="6" rx="1" fill="#EBB574" stroke="#4A2832"/>
+</g>
+<g id="accesorio">
+<path d="M18 43Q12 42 12 54L17 55Q17 47 21 44Z" fill="#EBB574" stroke="#4A2832"/>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="prenda">
+<g transform="translate(21 0)">
+<rect x="-5" y="54" width="10" height="9" rx="3" fill="#FFF5E3" stroke="#4A2832"/>
+<rect x="-4" y="56" width="8" height="3" rx="0" fill="#6F9FCF" stroke="none"/>
+</g>
+<g transform="translate(35 0)">
+<rect x="-5" y="54" width="10" height="9" rx="3" fill="#FFF5E3" stroke="#4A2832"/>
+<rect x="-4" y="56" width="8" height="3" rx="0" fill="#6F9FCF" stroke="none"/>
+</g>
+</g>
+</svg>

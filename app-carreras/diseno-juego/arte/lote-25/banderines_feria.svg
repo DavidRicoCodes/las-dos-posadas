@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(208 178)">
+<path d="M0 0L17 12Q16 25 6 27Q0 23 0 0Z" fill="#EE6F87" stroke="#4A2832"/>
+<ellipse cx="5" cy="9" rx="2.35" ry="2.35" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="12" cy="14" rx="2.35" ry="2.35" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="6" cy="20" rx="2.35" ry="2.35" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="translate(223 211)">
+<path d="M0 0L17 12Q16 25 6 27Q0 23 0 0Z" fill="#FFF5E3" stroke="#4A2832"/>
+<ellipse cx="5" cy="9" rx="2.35" ry="2.35" fill="#EE6F87" stroke="none"/>
+<ellipse cx="12" cy="14" rx="2.35" ry="2.35" fill="#EE6F87" stroke="none"/>
+<ellipse cx="6" cy="20" rx="2.35" ry="2.35" fill="#EE6F87" stroke="none"/>
+</g>
+<g transform="translate(253 240)">
+<g transform="rotate(-21)">
+<path d="M0 0L17 12Q16 25 6 27Q0 23 0 0Z" fill="#EE6F87" stroke="#4A2832"/>
+<ellipse cx="5" cy="9" rx="2.35" ry="2.35" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="12" cy="14" rx="2.35" ry="2.35" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="6" cy="20" rx="2.35" ry="2.35" fill="#FFF5E3" stroke="none"/>
+</g>
+</g>
+<g transform="translate(275 257)">
+<path d="M0 0L17 12Q16 25 6 27Q0 23 0 0Z" fill="#FFF5E3" stroke="#4A2832"/>
+<ellipse cx="5" cy="9" rx="2.35" ry="2.35" fill="#EE6F87" stroke="none"/>
+<ellipse cx="12" cy="14" rx="2.35" ry="2.35" fill="#EE6F87" stroke="none"/>
+<ellipse cx="6" cy="20" rx="2.35" ry="2.35" fill="#EE6F87" stroke="none"/>
+</g>
+</g>
+</svg>

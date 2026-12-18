@@ -1,0 +1,79 @@
+{
+  "archivo": "cute.html",
+  "titulo": "Posadas de caramelo",
+  "estetica": "Cute de juego móvil de animalitos: chibis muy redondos con ojos de punto y coloretes, contorno marrón cacao grueso y suave, y rellenos planos en pasteles cálidos (menta, lavanda, melocotón, mantequilla). Las dos zapatillas son casas de muñecas cortadas con empapelados distintos en cada cuarto, bajo un arcoíris de caramelo y un sol con cara. La interfaz son paneles de crema con borde cacao y botones gorditos con labio que se hunden al pulsarlos.",
+  "paleta": {
+    "contorno_cacao": "#6B4636",
+    "texto": "#4E3226",
+    "texto_secundario": "#7A5544",
+    "crema_panel": "#FFF6E4",
+    "crema_bandeja": "#F8E7C6",
+    "miel_madera": "#F2BE78",
+    "miel_oscura": "#C98A4B",
+    "cielo_melocoton": "#FFD9C7",
+    "cielo_claro": "#FFF1DA",
+    "hierba": "#C3DE9C",
+    "menta_Mei": "#BDE7D2",
+    "menta_oscura": "#86C9AA",
+    "lavanda_Cristina": "#DACDF2",
+    "lavanda_oscura": "#AE99DC",
+    "colorete": "#F6A6A0",
+    "corazon": "#F07890",
+    "oro_moneda": "#FFD45E",
+    "boton_principal": "#FFB574"
+  },
+  "tipografias": [
+    "Mochiy Pop One (números, botones, títulos y rótulos de las suelas): redonda, gordita y de trazo único, con la misma pegada que los números de los juegos de Mei. Tiene tildes y no es de las vetadas.",
+    "Zen Maru Gothic 500/700 (texto y etiquetas): redondeada pero sobria y muy legible a 12-15 px. Calma a Mochiy y evita que todo grite."
+  ],
+  "inspiracion": [
+    {
+      "referencia": "Animal Restaurant (captura 07, pantalla de juego)",
+      "url": "https://play.google.com/store/apps/details?id=droidhang.twgame.restaurant",
+      "que_tomo": "La vista lateral de escenario, las pastillas del HUD con borde marrón, los bocadillos de pensamiento con el objeto deseado y el gesto de vaciar el tarro de un toque. Aquí son una bolsita de tela y una moneda propia con una hojita-corazón."
+    },
+    {
+      "referencia": "Animal Restaurant (captura 04, clientes que opinan)",
+      "url": "https://play.google.com/store/apps/details?id=droidhang.twgame.restaurant",
+      "que_tomo": "La reacción del cliente contento con corazones flotando. Lo traduzco en la liebre con su estantería y en el erizo cuando recibe la lámpara: los ojos de punto pasan a arquitos felices."
+    },
+    {
+      "referencia": "Cats & Soup (capturas 05 y 06, minihabitación)",
+      "url": "https://play.google.com/store/apps/details?id=com.hidea.cat",
+      "que_tomo": "La habitación como caja decorable de cada personaje, el marco de madera y crema alrededor y las pestañas inferiores redondeadas. Aquí cada cuarto lleva su empapelado (topos menta, estrellitas melocotón, rayas lavanda, corazones rosa)."
+    },
+    {
+      "referencia": "Cats & Soup (capturas 02 y 03, el bosque lleno)",
+      "url": "https://play.google.com/store/apps/details?id=com.hidea.cat",
+      "que_tomo": "La densidad de cositas diminutas (florecitas, destellos, lámparas pequeñas) que premian mirar de cerca, y los números siempre visibles arriba."
+    }
+  ],
+  "skills": [
+    {
+      "skill": "impeccable (SKILL.md + reference/craft-floor.md)",
+      "uso": "Ejecuté `impeccable context`, que cargó PRODUCT.md: Android, voz tierna y AA. Del craft-floor apliqué: sombras con desplazamiento y desenfoque (no halos), iconos dibujados con un mismo trazo y sin emoji, ::selection y foco tematizados con la paleta, contraste comprobado en crema y bandeja, y un único momento animado al cargar (el aviso). El labio duro de los botones va contra su regla de no usar sombras de bloque, pero lo justifica el brief («botones gorditos que se hunden»): «el brief manda»."
+    },
+    {
+      "skill": "frontend-design",
+      "uso": "Hice el plan de tokens antes de construir y lo revisé contra los rasgos de IA. Descarté crema, serif y terracota, y también tarjetas con sombra gris: el crema aquí es un panel de juego con borde cacao de 3 px. El momento memorable es la escena de casas de muñecas bajo el arcoíris y el resto es disciplinado. No hay versalitas, kickers ni flechas en botones."
+    },
+    {
+      "skill": "ui-ux-pro-max (scripts/search.py)",
+      "uso": "Busqué en style 'kawaii cute mobile game pastel'. Salió claymorphism, y de ahí tomé solo el estado pulsado con hundimiento (active translate), no el 3D de arcilla. En typography solo propuso Fredoka, Nunito y Varela, vetadas o muy vistas, así que elegí Mochiy Pop One y Zen Maru Gothic. En ux: active states (feedback inmediato al pulsar), reduced motion (media query y saltar el vuelo de monedas en JS) y 'Excessive Motion' (animar 1-2 elementos), por lo que el movimiento de reposo se limita a lo que invita a tocar (bocadillo, bolsita, corazones) y a una respiración lenta."
+    },
+    {
+      "skill": "mobile-design (SKILL.md, touch-psychology.md, platform-android.md)",
+      "uso": "Puse el CTA principal en la zona del pulgar, justo encima de la barra. Los objetivos táctiles son de 48 px o más: el erizo tiene una zona de 98×90 y la bolsita, de 64×62. Toda acción táctil tiene alternativa de teclado (Enter/Espacio), sin depender de gestos."
+    },
+    {
+      "skill": "mobile-android-design",
+      "uso": "La barra inferior tiene 4 destinos con etiqueta siempre visible y una píldora de indicador en la activa. La hoja inferior modal lleva velo, asa y esquinas superiores de unos 28 dp, y se cierra con Atrás/Escape devolviendo el foco. Todo se puede hacer en Compose: Canvas/ImageVector para las zapatillas con clipPath, animateFloatAsState para el hundimiento y Animatable para el vuelo de monedas."
+    }
+  ],
+  "por_que_no_es_copia": "No aparece ningún personaje, icono, logotipo ni pantalla de Animal Restaurant ni de Cats & Soup. No hay gatos camareros, pescado como moneda, cerdito de propinas, árbol-tronco ni bosque cenital. Todos los animales (gatita calicó, ardillita con lazo lavanda, erizo, liebre, ratoncito con maleta) son dibujos propios en SVG, y la moneda es una hojita-corazón acuñada que no existe en esos juegos. La vista es la de una zapatilla de lona en corte de casa de muñecas, una forma que ninguno de los dos usa. Su trazo ocre tembloroso se sustituye por un contorno cacao limpio y uniforme, y su paleta oliva y mostaza, por menta, lavanda, melocotón y mantequilla. De ellos solo se toman la sensación y la gramática de juego: bocadillos de deseo, recoger con un toque y paneles de crema.",
+  "interaccion": "Al tocar el erizo se abre la hoja «Quiere una lámpara» con el botón «Colocar lámpara (60 monedas)». Al aceptar: aparece la lámpara de seta con su halo, el bocadillo se convierte en corazones, el erizo pone ojos felices, las monedas bajan de 240 a 180 con un «−60», sale una burbuja «+» y suena un acorde de tres notas (WebAudio). Al tocar la bolsita de la liebre vuelan 6 monedas hasta el contador y suman 24. Con prefers-reduced-motion, todo cambia al instante sin vuelos ni movimiento de reposo.",
+  "pendiente": [
+    "Los 24 de propina de la liebre son una cifra mía: el brief no la fija y conviene igualarla en los 4 estilos.",
+    "La barra de progreso supone 10 km por habitación (6,8 hechos y faltan 3,2), también a igualar."
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<path d="M215 286L327 289L343 304L208 304Z" fill="#FFF5E3" stroke="#4A2832"/>
+<g transform="translate(208 0)">
+<path d="M5 289L25 289L22 304L11 313L0 304Z" fill="#FFB574" stroke="#4A2832"/>
+<path d="M3 303H19L11 310Z" fill="#C4874D" stroke="none"/>
+</g>
+<g transform="translate(230 0)">
+<path d="M5 289L25 289L22 304L11 313L0 304Z" fill="#FCE0B8" stroke="#4A2832"/>
+<path d="M3 303H19L11 310Z" fill="#C4874D" stroke="none"/>
+</g>
+<g transform="translate(252 0)">
+<path d="M5 289L25 289L22 304L11 313L0 304Z" fill="#FFB574" stroke="#4A2832"/>
+<path d="M3 303H19L11 310Z" fill="#C4874D" stroke="none"/>
+</g>
+<g transform="translate(274 0)">
+<path d="M5 289L25 289L22 304L11 313L0 304Z" fill="#FCE0B8" stroke="#4A2832"/>
+<path d="M3 303H19L11 310Z" fill="#C4874D" stroke="none"/>
+</g>
+<g transform="translate(296 0)">
+<path d="M5 289L25 289L22 304L11 313L0 304Z" fill="#FFB574" stroke="#4A2832"/>
+<path d="M3 303H19L11 310Z" fill="#C4874D" stroke="none"/>
+</g>
+<g transform="translate(318 0)">
+<path d="M5 289L25 289L22 304L11 313L0 304Z" fill="#FCE0B8" stroke="#4A2832"/>
+<path d="M3 303H19L11 310Z" fill="#C4874D" stroke="none"/>
+</g>
+<path d="M200 301L215 300L216 323H201Z" fill="#FCE0B8" stroke="#4A2832"/>
+<path d="M196 302L208 290L221 302Z" fill="#FFB574" stroke="#4A2832"/>
+</g>
+</svg>

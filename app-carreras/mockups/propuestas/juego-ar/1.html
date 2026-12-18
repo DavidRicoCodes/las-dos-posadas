@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El par · posada de zapatillas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#3A1F2B;
+  --tinta-suave:#5B3A45;
+  --cielo:#F59E86;
+  --prado:#7DB561;
+  --musgo:#2F5A43;
+  --musgo-osc:#24493A;
+  --crema:#FFF4E2;
+  --libro:#FFF3D6;
+  --mei:#8FD0B0;
+  --mei-texto:#1F6B4E;
+  --cri:#BBA8E6;
+  --cri-texto:#5A43A3;
+  --cereza:#E2475C;
+  --oro:#F2B33D;
+  --sol:#FFD45C;
+  --display:"Grandstander", "Mali", system-ui, sans-serif;
+  --texto:"Mali", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:var(--texto);
+  color:var(--tinta);
+  background:var(--musgo);
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--sol);color:var(--tinta)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:12px}
+
+.app{position:relative;height:100dvh;display:flex;flex-direction:column;overflow:clip}
+
+/* ---------- escena ---------- */
+.escena{
+  position:relative;flex:1;min-height:0;
+  background:linear-gradient(var(--cielo) 0 89%, var(--prado) 89% 100%);
+}
+.mundo{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.hud{
+  position:absolute;top:0;left:0;right:0;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:max(12px, env(safe-area-inset-top)) 14px 0;
+}
+.bote{
+  display:flex;align-items:center;gap:8px;
+  height:50px;padding:0 16px 0 8px;
+  background:var(--crema);border:2.5px solid var(--tinta);border-radius:26px;
+  box-shadow:0 5px 12px rgba(120,40,30,.28);
+}
+.bote svg{width:34px;height:34px;flex:none}
+.bote b{font-family:var(--display);font-weight:800;font-size:25px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bote span{font-size:13px;font-weight:600;color:var(--tinta-suave);line-height:1.05;max-width:52px}
+.bote.salta b{animation:salta .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes salta{40%{transform:scale(1.22)}100%{transform:scale(1)}}
+.hud-btns{display:flex;gap:10px}
+.redondo{
+  position:relative;width:50px;height:50px;border-radius:50%;
+  background:var(--crema);border:2.5px solid var(--tinta);
+  display:grid;place-items:center;padding:0;
+  box-shadow:0 5px 12px rgba(120,40,30,.28);
+}
+.redondo svg{width:28px;height:28px}
+.redondo .cuenta{
+  position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);
+  font-family:var(--display);font-weight:800;font-size:11.5px;line-height:1;
+  background:var(--tinta);color:var(--crema);padding:3px 6px 2px;border-radius:9px;white-space:nowrap;
+}
+
+.cordon{
+  position:absolute;z-index:2;left:50%;top:calc(max(12px, env(safe-area-inset-top)) + 62px);
+  transform:translateX(-50%);
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+  font-size:14px;font-weight:600;
+  background:rgba(255,244,226,.92);border:2px solid var(--tinta);border-radius:20px;
+  padding:5px 13px 5px 8px;
+}
+.cordon svg{width:22px;height:22px}
+.cordon b{font-family:var(--display);font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+
+/* animación ambiental */
+.humo circle{transform-box:fill-box;transform-origin:center;animation:humo 4.2s ease-out infinite;opacity:0}
+.humo circle:nth-child(2){animation-delay:1.4s}
+.humo circle:nth-child(3){animation-delay:2.8s}
+@keyframes humo{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.85}100%{opacity:0;transform:translate(-10px,-34px) scale(1.5)}}
+.cola{transform-box:fill-box;transform-origin:0% 60%;animation:cola 3.6s ease-in-out infinite}
+@keyframes cola{50%{transform:rotate(9deg)}}
+.brillo{animation:brillo 3s ease-in-out infinite}
+@keyframes brillo{0%,70%,100%{opacity:0}80%{opacity:1}}
+.badge-prop{transform-box:fill-box;transform-origin:center}
+.badge-prop.nuevo{animation:salta .6s cubic-bezier(.2,.9,.3,1.4)}
+
+#tarro{cursor:pointer;outline:none}
+#tarro:focus-visible .aro-foco{stroke:var(--sol);stroke-width:3}
+
+#ardilla{transition:transform 1.9s cubic-bezier(.45,.05,.4,1), opacity .35s ease}
+#ardilla .paso{animation:paso .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes paso{to{transform:translateY(-2.5px) rotate(-3deg)}}
+
+/* ---------- panel inferior ---------- */
+.panel{
+  position:relative;z-index:2;flex:none;
+  background:var(--musgo);color:var(--crema);
+  padding:4px 14px calc(14px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:10px;
+}
+.panel .borde{position:absolute;left:0;right:0;top:-13px;width:100%;height:14px;display:block}
+
+.aviso{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:54px;
+  padding:6px 12px 6px 7px;text-align:left;color:var(--tinta);
+  background:var(--cri);border:2.5px solid var(--tinta);border-radius:18px;
+  box-shadow:0 6px 14px rgba(10,30,20,.38);
+  transition:opacity .3s ease, transform .3s ease;
+}
+.aviso .ava{width:38px;height:38px;flex:none;border-radius:50%;background:#A08AD6;border:2px solid var(--tinta);display:grid;place-items:center}
+.aviso .ava svg{width:28px;height:28px}
+.aviso .txt{flex:1;min-width:0;line-height:1.2;font-size:15px;font-weight:700}
+.aviso .txt small{display:block;font-size:12.5px;font-weight:600;color:#3F2C5E}
+.aviso .ver{display:flex;align-items:center;gap:4px;font-family:var(--display);font-weight:800;font-size:15px;white-space:nowrap}
+.aviso .ver svg{width:18px;height:18px}
+.aviso.hecho{background:#3D6B52;color:var(--crema);border-color:#9CC79A;box-shadow:none;cursor:default}
+.aviso.hecho .txt small{color:#CFE3C8}
+.aviso.hecho .ava{background:var(--cri)}
+
+.libro{
+  background:var(--libro);color:var(--tinta);
+  border:2.5px solid var(--tinta);border-radius:16px;
+  padding:9px 12px 4px;
+  box-shadow:0 6px 14px rgba(10,30,20,.38);
+}
+.libro header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+.libro h2{margin:0;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.005em}
+.libro header span{font-size:13px;font-weight:600;color:var(--tinta-suave)}
+.libro ol{
+  list-style:none;margin:0;padding:0;
+  max-height:150px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#C9A98E transparent;
+}
+.libro li{
+  display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;
+  padding:5px 0;border-top:1.5px dashed #D9BFA3;
+}
+.libro li:first-child{border-top:0}
+.libro li.entra{animation:entra .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(-10px)}}
+.sello{width:40px;height:40px;border-radius:50%;border:2px solid var(--tinta);display:grid;place-items:center;overflow:hidden}
+.sello svg{width:34px;height:34px}
+.sello.mei{background:var(--mei)}
+.sello.cri{background:var(--cri)}
+.sello.lazo{background:linear-gradient(90deg,var(--mei) 0 50%,var(--cri) 50% 100%)}
+.libro .l1{font-size:14px;font-weight:600;line-height:1.25;white-space:nowrap}
+.libro .l2{font-size:13px;font-weight:500;line-height:1.2;color:var(--tinta-suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm-mei{color:var(--mei-texto);font-weight:700}
+.nm-cri{color:var(--cri-texto);font-weight:700}
+.lazo-tag{display:inline-flex;align-items:center;gap:2px;font-weight:700;color:#B02A40}
+.lazo-tag svg{width:16px;height:12px}
+.mas{display:flex;align-items:center;gap:3px;font-family:var(--display);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.mas svg{width:16px;height:16px}
+
+.acciones{display:grid;grid-template-columns:1fr 1.75fr;gap:10px}
+.btn{
+  min-height:58px;border-radius:20px;border:2.5px solid var(--tinta);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.005em;
+  transition:transform .12s ease;
+}
+.btn:active{transform:translateY(2px) scale(.98)}
+.btn svg{width:30px;height:30px;flex:none}
+.btn.pri{background:var(--sol);color:var(--tinta);font-size:20px;box-shadow:0 6px 14px rgba(10,30,20,.45)}
+.btn.sec{background:var(--musgo-osc);color:var(--crema);border-color:#9CC79A}
+
+/* ---------- hoja de llegada ---------- */
+.velo{position:absolute;inset:0;z-index:5;background:rgba(36,20,28,.32);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{
+  position:absolute;left:0;right:0;bottom:0;z-index:6;
+  background:var(--crema);color:var(--tinta);
+  border-top:2.5px solid var(--tinta);border-radius:28px 28px 0 0;
+  padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(105%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.85,.25,1), visibility 0s linear .5s;
+  box-shadow:0 -8px 24px rgba(40,10,20,.25);
+}
+.hoja.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.85,.25,1), visibility 0s}
+.hoja .asa{width:44px;height:5px;border-radius:3px;background:#D9BFA3;margin:0 auto 12px}
+.hoja .cabeza{display:flex;gap:14px;align-items:center}
+.hoja .retrato{width:86px;height:86px;flex:none;border-radius:50%;background:var(--cri);border:2.5px solid var(--tinta);display:grid;place-items:center}
+.hoja .retrato svg{width:70px;height:74px}
+.hoja h2{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.hoja p{margin:0;font-size:14.5px;line-height:1.4;font-weight:500}
+.hoja ul{list-style:none;margin:14px 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.hoja li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;font-size:14.5px;line-height:1.3}
+.hoja li svg{width:32px;height:32px}
+.hoja li b{font-family:var(--display);font-weight:800;font-size:17px}
+.hoja li small{display:block;font-size:12.5px;color:var(--tinta-suave);font-weight:500}
+.nota{
+  margin:0 0 14px;padding:9px 12px;border-radius:14px;
+  background:#E9E1FA;border:2px solid var(--cri-texto);
+  font-size:14.5px;font-weight:600;color:#3F2C5E;
+}
+.hoja .btn.pri{width:100%;box-shadow:none}
+
+.moneda-vuela{position:fixed;z-index:9;width:26px;height:26px;pointer-events:none}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-height:820px){
+  .libro ol{max-height:128px}
+  .libro li{padding:3px 0}
+  .btn{min-height:54px}
+  .aviso{min-height:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .humo circle{opacity:.6}
+}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <section class="escena" aria-label="La posada: las dos zapatillas">
+    <header class="hud">
+      <div class="bote" id="boteCaja" role="status" aria-live="polite" aria-label="240 monedas en el bote común">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moneda"/></svg>
+        <b id="boteNum">240</b><span>en el bote</span>
+      </div>
+      <div class="hud-btns">
+        <button class="redondo" aria-label="Libro de huéspedes: habéis conocido 9 de 36">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-libro"/></svg>
+          <span class="cuenta" aria-hidden="true">9/36</span>
+        </button>
+        <button class="redondo" aria-label="Tienda de muebles, plantas y ropita">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-tienda"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="cordon" id="cordon" aria-label="Cordón compartido: 23 de 40 kilómetros juntas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lazo"/></svg>
+      <span><b id="kmNum">23</b> de 40 km juntas</span>
+    </div>
+
+    <svg class="mundo" viewBox="0 0 390 480" preserveAspectRatio="xMidYMax meet" role="img"
+      aria-label="Dos zapatillas altas convertidas en posada, una cara a cara con la otra: la menta es la de Mei y la lavanda, la de Cristina. Un cordón las va uniendo como una escalera; Tula, la lirona, trepa por él. Arriba espera la terraza colgante, que se abre a los 40 km.">
+      <defs>
+        <!-- texturas -->
+        <pattern id="wpMei" width="8" height="8" patternUnits="userSpaceOnUse">
+          <rect width="8" height="8" fill="#DDF2E4"/><rect width="3" height="8" fill="#BFE3CB"/>
+        </pattern>
+        <pattern id="wpCri" width="10" height="10" patternUnits="userSpaceOnUse">
+          <rect width="10" height="10" fill="#ECE5FA"/><circle cx="2.5" cy="2.5" r="1.4" fill="#C6B4EE"/><circle cx="7.5" cy="7.5" r="1.4" fill="#F2A9B4"/>
+        </pattern>
+        <pattern id="cuadros" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#FFF4E6"/><rect width="3" height="6" fill="#F3A5AE" opacity=".7"/><rect width="6" height="3" fill="#F3A5AE" opacity=".7"/>
+        </pattern>
+        <clipPath id="clipRedonda"><circle cx="64" cy="100" r="28"/></clipPath>
+        <clipPath id="clipPunta"><path d="M90 220 V187 A21 21 0 0 1 132 187 V220 Z"/></clipPath>
+        <clipPath id="clipSuela"><path d="M7 236 H204 C211 238 212 258 206 266 C204 269 200 270 196 270 H16 C8 270 4 262 5 250 C5 242 6 237 7 236 Z"/></clipPath>
+        <filter id="grano" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 .23  0 0 0 0 .12  0 0 0 0 .17  1.3 0 0 0 -.6"/>
+        </filter>
+
+        <!-- ICONOS (trazo 2, tinta) -->
+        <symbol id="i-moneda" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" fill="#F2B33D" stroke="#3A1F2B" stroke-width="2"/>
+          <circle cx="12" cy="12" r="6.4" fill="none" stroke="#B9791F" stroke-width="1.5"/>
+          <path d="M9.2 14.6 C9 11 11.4 8.6 15 8.8 C15 12.2 12.8 14.6 9.2 14.6 Z M9.2 14.6 L12.4 11.6" fill="#FFE39A" stroke="#7A4A1A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-libro" viewBox="0 0 32 32">
+          <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M16 8 C12 5.5 7 5.5 4 7 V25 C7 23.6 12 23.6 16 26 Z" fill="#8FD0B0"/>
+            <path d="M16 8 C20 5.5 25 5.5 28 7 V25 C25 23.6 20 23.6 16 26 Z" fill="#BBA8E6"/>
+            <path d="M7.5 11.5 C9.5 11 11.5 11.2 13 12 M7.5 15.5 C9.5 15 11.5 15.2 13 16" fill="none" stroke-width="1.5"/>
+            <path d="M22 11.2 C23.4 9.6 25.6 10.6 24.6 12.6 C24 13.8 22 15 22 15 C22 15 20 13.8 19.4 12.6 C18.4 10.6 20.6 9.6 22 11.2 Z" fill="#E2475C" stroke-width="1.4"/>
+          </g>
+        </symbol>
+        <symbol id="i-tienda" viewBox="0 0 32 32">
+          <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M6 14 V27 H26 V14" fill="#FFF4E2"/>
+            <path d="M13 27 V20 H19 V27" fill="#E2475C"/>
+            <path d="M4 9 L7 5 H25 L28 9 V11.5 C28 13.4 25.5 13.4 25 11.5 C24.5 13.4 21.5 13.4 21 11.5 C20.5 13.4 17.5 13.4 17 11.5 C16.5 13.4 13.5 13.4 13 11.5 C12.5 13.4 9.5 13.4 9 11.5 C8.5 13.4 5.5 13.4 4 11.5 Z" fill="#F2B33D"/>
+            <path d="M11 5 L9.5 11 M16 5 V11.5 M21 5 L22.5 11" fill="none" stroke-width="1.5"/>
+          </g>
+        </symbol>
+        <symbol id="i-lazo" viewBox="0 0 24 24">
+          <g stroke="#3A1F2B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M12 12 C8 6 2.5 7 3 11 C3.4 14.6 8 15 12 12 Z" fill="#E2475C"/>
+            <path d="M12 12 C16 6 21.5 7 21 11 C20.6 14.6 16 15 12 12 Z" fill="#E2475C"/>
+            <path d="M11 12.5 L7 20 M13 12.5 L17 20" fill="none" stroke-width="2.4"/>
+            <path d="M11 12.5 L7 20 M13 12.5 L17 20" fill="none" stroke="#FFF8EE" stroke-width="1"/>
+            <circle cx="12" cy="12" r="2.2" fill="#E2475C"/>
+          </g>
+        </symbol>
+        <symbol id="i-zapa" viewBox="0 0 32 32">
+          <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M5 23 C4 17 4 11 6 7 C8 8 11 8 13 6.5 L16 9 L19 17 C23 18 27 19 28 22 V23 Z" fill="#BBA8E6"/>
+            <path d="M4 23 H28.5 C29 25 28.5 26.5 27 27 H5 C3.6 26.6 3.4 24.6 4 23 Z" fill="#FFF4E6"/>
+            <path d="M14.4 10 L12 11.4 M15.6 13 L13 14.4 M16.8 16 L14.2 17.4" fill="none" stroke-width="1.6"/>
+            <circle cx="9" cy="14.5" r="2.6" fill="#FFF4E6" stroke-width="1.5"/>
+          </g>
+        </symbol>
+        <symbol id="i-zapa-sol" viewBox="0 0 32 32">
+          <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M5 23 C4 17 4 11 6 7 C8 8 11 8 13 6.5 L16 9 L19 17 C23 18 27 19 28 22 V23 Z" fill="#8FD0B0"/>
+            <path d="M4 23 H28.5 C29 25 28.5 26.5 27 27 H5 C3.6 26.6 3.4 24.6 4 23 Z" fill="#FFF4E6"/>
+            <path d="M14.4 10 L12 11.4 M15.6 13 L13 14.4 M16.8 16 L14.2 17.4" fill="none" stroke-width="1.6"/>
+            <circle cx="9" cy="14.5" r="2.6" fill="#FFF4E6" stroke-width="1.5"/>
+            <path d="M1 12 H4 M0.5 16 H3.4 M1.5 20 H3.6" fill="none" stroke-width="1.6"/>
+          </g>
+        </symbol>
+        <symbol id="i-sillon" viewBox="0 0 32 32">
+          <g stroke="#FFF4E2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+            <path d="M8 17 V11 C8 7.5 10.5 6 16 6 C21.5 6 24 7.5 24 11 V17"/>
+            <path d="M5 15 C5 13 8 13 8 15 V19 H24 V15 C24 13 27 13 27 15 V23 H5 Z" fill="#E2475C" stroke="#FFF4E2"/>
+            <path d="M8 23 V26 M24 23 V26"/>
+          </g>
+        </symbol>
+        <symbol id="i-flecha" viewBox="0 0 20 20">
+          <path d="M4 10 H15 M10.5 5 L15.5 10 L10.5 15" fill="none" stroke="#3A1F2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-deseo" viewBox="0 0 32 32">
+          <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M6 9 H26 V25 H6 Z" fill="url(#cuadros)"/>
+            <path d="M6 9 C10 12 22 12 26 9" fill="none"/>
+            <path d="M8 25 V28 M12 25 V28 M16 25 V28 M20 25 V28 M24 25 V28" stroke-width="1.5"/>
+          </g>
+        </symbol>
+
+        <!-- HUÉSPEDES -->
+        <symbol id="g-erizo" viewBox="0 0 64 48">
+          <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M6 41 L4 34 L9 31 L6 24 L13 23 L12 16 L19 17 L20 10 L27 13 L30 6 L35 12 L40 7 L42 14 L48 12 L47 19 L50 22 L46 41 Z" fill="#7A5040"/>
+            <path d="M14 30 L18 27 M24 22 L27 19 M34 20 L36 16" stroke="#B98A6E" stroke-width="1.4" fill="none"/>
+            <path d="M40 22 C48 23 55 30 60 36 C58 40 50 42 42 41 C40 35 39 28 40 22 Z" fill="#EBC9A2"/>
+            <circle cx="44" cy="24" r="3" fill="#EBC9A2"/>
+            <circle cx="60" cy="36" r="2.4" fill="#3A1F2B" stroke="none"/>
+            <path d="M46.5 31 q2.5 2.2 5 0" fill="none"/>
+            <circle cx="50.5" cy="36" r="2.3" fill="#F08F86" stroke="none"/>
+            <ellipse cx="30" cy="42" rx="5" ry="2.4" fill="#EBC9A2"/>
+            <path d="M20 4 L31 0 C33 2 33 6 30 8 Z" fill="#E2475C" stroke-width="1.6"/>
+            <circle cx="19" cy="5" r="2.6" fill="#FFF4E6" stroke-width="1.4"/>
+          </g>
+        </symbol>
+        <symbol id="g-liebre" viewBox="0 0 48 64">
+          <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="21" cy="11" rx="3.6" ry="10" transform="rotate(-10 21 11)" fill="#C9925E"/>
+            <ellipse cx="30" cy="10" rx="3.6" ry="10" transform="rotate(10 30 10)" fill="#C9925E"/>
+            <path d="M18.2 2.4 C19 -0.4 22 -0.2 22.4 2.2 C21 3.2 19.4 3.2 18.2 2.4 Z" fill="#3A1F2B" stroke-width="1"/>
+            <path d="M29.2 1.6 C30.6 -0.8 33.4 0.2 33 2.6 C31.6 3.2 30.2 2.8 29.2 1.6 Z" fill="#3A1F2B" stroke-width="1"/>
+            <path d="M10 60 C5 50 7 34 17 29 C27 25 37 32 37 46 C37 54 33 60 27 60 Z" fill="#C9925E"/>
+            <ellipse cx="21" cy="47" rx="7" ry="9" fill="#F3E2C8" stroke="none"/>
+            <ellipse cx="27" cy="23" rx="10.5" ry="9" fill="#C9925E"/>
+            <circle cx="31" cy="21" r="1.8" fill="#3A1F2B" stroke="none"/>
+            <circle cx="36.6" cy="25" r="1.6" fill="#E2707A" stroke="none"/>
+            <circle cx="30" cy="26.5" r="2" fill="#F08F86" stroke="none" opacity=".8"/>
+            <path d="M27 40 L40 35 L44 46 L31 51 Z" fill="#E2475C"/>
+            <path d="M35.5 37.6 L38 48.6" fill="none" stroke-width="1.4"/>
+            <ellipse cx="30" cy="44" rx="3.4" ry="2.6" fill="#C9925E"/>
+            <ellipse cx="24" cy="60" rx="9" ry="3" fill="#C9925E"/>
+          </g>
+        </symbol>
+        <symbol id="g-ratonas" viewBox="0 0 64 46">
+          <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M11 38 C4 40 1 34 5 31" fill="none" stroke-width="1.8"/>
+            <path d="M53 38 C60 40 63 34 59 31" fill="none" stroke-width="1.8"/>
+            <circle cx="12.5" cy="11" r="5.5" fill="#F2B8B5"/><circle cx="27.5" cy="11" r="5.5" fill="#F2B8B5"/>
+            <circle cx="36.5" cy="11" r="5.5" fill="#F2B8B5"/><circle cx="51.5" cy="11" r="5.5" fill="#F2B8B5"/>
+            <ellipse cx="20" cy="32" rx="10" ry="11" fill="#C98B5E"/>
+            <ellipse cx="44" cy="32" rx="10" ry="11" fill="#C98B5E"/>
+            <ellipse cx="20" cy="35" rx="6" ry="7" fill="#F5E6D3" stroke="none"/>
+            <ellipse cx="44" cy="35" rx="6" ry="7" fill="#F5E6D3" stroke="none"/>
+            <circle cx="20" cy="17" r="8" fill="#C98B5E"/>
+            <circle cx="44" cy="17" r="8" fill="#C98B5E"/>
+            <circle cx="17.4" cy="16.4" r="1.5" fill="#3A1F2B" stroke="none"/><circle cx="22.6" cy="16.4" r="1.5" fill="#3A1F2B" stroke="none"/>
+            <circle cx="41.4" cy="16.4" r="1.5" fill="#3A1F2B" stroke="none"/><circle cx="46.6" cy="16.4" r="1.5" fill="#3A1F2B" stroke="none"/>
+            <circle cx="20" cy="20" r="1.5" fill="#E2707A" stroke="none"/><circle cx="44" cy="20" r="1.5" fill="#E2707A" stroke="none"/>
+            <path d="M28 31 C30 29 34 29 36 31" fill="none" stroke-width="3.6"/>
+            <path d="M28 31 C30 29 34 29 36 31" fill="none" stroke="#C98B5E" stroke-width="1.6"/>
+            <path d="M48 6 C46 2 42 3 43 6.5 C46 6.8 47 6.6 48 6 Z M48 6 C50 2 54 3 53 6.5 C50 6.8 49 6.6 48 6 Z" fill="#E2475C" stroke-width="1.4"/>
+            <path d="M12 25 C16 27.5 24 27.5 28 25 L28.4 28 C24 30.4 16 30.4 11.6 28 Z" fill="#8FD0B0" stroke-width="1.5"/>
+          </g>
+        </symbol>
+        <symbol id="g-ardilla" viewBox="0 0 56 60">
+          <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M33 54 C50 56 58 41 52 27 C48 16 37 14 35 23 C43 23 47 30 44 38 C40 45 34 45 31 47 Z" fill="#D9652E"/>
+            <path d="M38 24 C44 26 46 31 44 36" fill="none" stroke="#F0A070" stroke-width="1.5"/>
+            <ellipse cx="25" cy="41" rx="11" ry="13" fill="#D9652E"/>
+            <ellipse cx="21" cy="43" rx="6" ry="9" fill="#F7E3C9" stroke="none"/>
+            <rect x="28" y="28" width="13" height="17" rx="4" fill="#3E7D5A"/>
+            <path d="M28 33 H41" fill="none" stroke-width="1.5"/>
+            <rect x="27" y="23" width="15" height="6" rx="3" fill="#F2B33D"/>
+            <path d="M15.5 13 L13.5 3.5 L20 10.5 Z" fill="#D9652E"/>
+            <path d="M23.5 12 L25.5 3.5 L28 12 Z" fill="#D9652E"/>
+            <circle cx="20" cy="20" r="9" fill="#D9652E"/>
+            <ellipse cx="14" cy="23" rx="4.5" ry="3.6" fill="#F7E3C9" stroke="none"/>
+            <circle cx="16.6" cy="18.6" r="1.7" fill="#3A1F2B" stroke="none"/>
+            <circle cx="11" cy="22" r="1.5" fill="#3A1F2B" stroke="none"/>
+            <circle cx="19" cy="23.5" r="2" fill="#F08F86" stroke="none" opacity=".85"/>
+            <g class="paso"><ellipse cx="19" cy="54" rx="4.6" ry="2.6" fill="#D9652E"/><ellipse cx="30" cy="54" rx="4.6" ry="2.6" fill="#D9652E"/></g>
+          </g>
+        </symbol>
+        <symbol id="g-tula" viewBox="0 0 56 52">
+          <g stroke="#3A1F2B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <g class="cola">
+              <path d="M29 40 C40 44 48 38 49 28" fill="none" stroke-width="5.4"/>
+              <path d="M29 40 C40 44 48 38 49 28" fill="none" stroke="#A3958C" stroke-width="2.8"/>
+              <path d="M45 31 C43.6 23 46.6 16.6 51 14 C54.6 18 54.4 26.6 49.4 31.6 Z" fill="#3A1F2B"/>
+              <path d="M50.6 16.6 C52.4 19 52.4 22 51.2 24" fill="none" stroke="#FFF4E6" stroke-width="1.4"/>
+            </g>
+            <path d="M13 27 C11 19 12 11 15 5" fill="none" stroke-width="4.8"/>
+            <path d="M13 27 C11 19 12 11 15 5" fill="none" stroke="#A3958C" stroke-width="2.8"/>
+            <path d="M27 27 C29 19 28 11 25 5" fill="none" stroke-width="4.8"/>
+            <path d="M27 27 C29 19 28 11 25 5" fill="none" stroke="#A3958C" stroke-width="2.8"/>
+            <circle cx="15" cy="4.4" r="2.7" fill="#F6EFE6"/><circle cx="25" cy="4.4" r="2.7" fill="#F6EFE6"/>
+            <ellipse cx="20" cy="35" rx="11" ry="12" fill="#A3958C"/>
+            <ellipse cx="20" cy="37" rx="6.5" ry="8.5" fill="#F6EFE6" stroke="none"/>
+            <ellipse cx="15" cy="47" rx="3.6" ry="2.3" fill="#F6EFE6"/><ellipse cx="25" cy="47" rx="3.6" ry="2.3" fill="#F6EFE6"/>
+            <circle cx="10.5" cy="11" r="5.6" fill="#A3958C"/><circle cx="29.5" cy="11" r="5.6" fill="#A3958C"/>
+            <circle cx="10.5" cy="11" r="3" fill="#F2B8B5" stroke="none"/><circle cx="29.5" cy="11" r="3" fill="#F2B8B5" stroke="none"/>
+            <ellipse cx="20" cy="19" rx="10" ry="8.6" fill="#A3958C"/>
+            <ellipse cx="20" cy="23" rx="5.2" ry="3.6" fill="#F6EFE6" stroke="none"/>
+            <path d="M9.6 14.6 C13 12.6 17.2 14.6 18 18.4 C16 20.4 11.6 19.4 9.6 14.6 Z" fill="#3A1F2B" stroke-width="1"/>
+            <path d="M30.4 14.6 C27 12.6 22.8 14.6 22 18.4 C24 20.4 28.4 19.4 30.4 14.6 Z" fill="#3A1F2B" stroke-width="1"/>
+            <circle cx="15.8" cy="16.6" r="1.05" fill="#FFF" stroke="none"/><circle cx="24.2" cy="16.6" r="1.05" fill="#FFF" stroke="none"/>
+            <circle cx="20" cy="21.4" r="1.6" fill="#E2707A" stroke="none"/>
+            <path d="M18.4 24 q1.6 1.3 3.2 0" fill="none" stroke-width="1.2"/>
+            <path d="M11.6 27 C16.6 30 23.4 30 28.4 27 L28.8 30.4 C23.4 33.4 16.6 33.4 11.2 30.4 Z" fill="#E2475C" stroke-width="1.5"/>
+            <path d="M24 31 L27.6 38 L23 37 Z" fill="#E2475C" stroke-width="1.5"/>
+          </g>
+        </symbol>
+
+        <!-- ZAPATILLA (coordenadas locales, puntera a la derecha) -->
+        <g id="casco" stroke="#3A1F2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <path class="tg" d="M98 66 L102 20 C103 9 115 2 128 5 C139 8 142 17 138 27 L125 88 Z"/>
+          <path d="M107 22 C110 14 120 10 130 12" fill="none" stroke-dasharray="3 4" stroke-width="1.4"/>
+          <path class="cv" d="M20 240 C10 192 8 122 19 58 C21 45 28 38 39 37 C59 45 84 46 103 35 L110 41 L151 165 C168 181 193 190 202 216 C206 227 205 235 201 240 Z"/>
+          <path d="M39 37 C59 45 84 46 103 35 C92 27 57 25 39 37 Z" fill="#6E3A45"/>
+          <path class="cvd" d="M103 35 L110 41 L151 165 L139 171 L96 45 Z"/>
+          <path class="st" d="M20 240 C10 192 8 122 19 58 L29 60 C19 122 20 190 30 240 Z"/>
+          <path d="M37 47 C58 55 84 56 104 45 M141 173 C161 186 186 194 196 212" fill="none" stroke-width="1.3" stroke-dasharray="3 4"/>
+          <path class="so" d="M145 205 C160 194 190 196 203 216 C206 226 206 234 203 240 L146 240 C141 228 141 214 145 205 Z"/>
+          <path d="M157 202 C161 214 161 230 159 240 M170 199 C174 212 174 230 172 240" fill="none" stroke-width="1.4"/>
+          <path class="so" d="M7 236 H204 C211 238 212 258 206 266 C204 269 200 270 196 270 H16 C8 270 4 262 5 250 C5 242 6 237 7 236 Z"/>
+          <rect class="st" x="0" y="245" width="215" height="7" stroke="none" clip-path="url(#clipSuela)"/>
+          <path d="M7 236 H204 C211 238 212 258 206 266 C204 269 200 270 196 270 H16 C8 270 4 262 5 250 C5 242 6 237 7 236 Z" fill="none"/>
+          <path d="M16 262 H200" fill="none" stroke-width="1.4"/>
+          <!-- parche del tobillo = ventana redonda -->
+          <circle class="so" cx="64" cy="100" r="35"/>
+          <circle cx="64" cy="100" r="31.5" fill="none" stroke-width="1.3" stroke-dasharray="3 4"/>
+          <circle cx="64" cy="100" r="28" fill="#FFE6A6"/>
+          <path d="M90 220 V187 A21 21 0 0 1 132 187 V220 Z" fill="#FFE6A6"/>
+          <!-- ojales -->
+          <g fill="#E9E2D3">
+            <circle cx="109.2" cy="53.9" r="4.6"/><circle cx="115.6" cy="73.8" r="4.6"/><circle cx="122" cy="93.6" r="4.6"/>
+            <circle cx="128.4" cy="113.4" r="4.6"/><circle cx="134.8" cy="133.3" r="4.6"/><circle cx="141.2" cy="153.1" r="4.6"/>
+          </g>
+          <g fill="#3A1F2B" stroke="none">
+            <circle cx="109.2" cy="53.9" r="1.9"/><circle cx="115.6" cy="73.8" r="1.9"/><circle cx="122" cy="93.6" r="1.9"/>
+            <circle cx="128.4" cy="113.4" r="1.9"/><circle cx="134.8" cy="133.3" r="1.9"/><circle cx="141.2" cy="153.1" r="1.9"/>
+          </g>
+          <!-- hiedra por el talón -->
+          <path d="M16 236 C12 210 14 190 12 170" fill="none" stroke="#3F7A44" stroke-width="1.8"/>
+          <g fill="#5E9B50" stroke-width="1.6">
+            <path d="M14 222 C8 220 6 214 9 212 C13 213 15 217 14 222 Z"/>
+            <path d="M13 200 C19 197 22 192 20 189 C16 190 13 195 13 200 Z"/>
+            <path d="M12 180 C6 178 5 172 8 170 C12 171 13 175 12 180 Z"/>
+          </g>
+        </g>
+        <!-- marcos encima del interior -->
+        <g id="marcos" stroke="#3A1F2B" stroke-linejoin="round" stroke-linecap="round" fill="none">
+          <circle cx="64" cy="100" r="28" stroke-width="2.6"/>
+          <path d="M37 100 H91" stroke-width="1.6"/>
+          <path d="M90 220 V187 A21 21 0 0 1 132 187 V220 Z" stroke-width="2.6"/>
+          <path d="M111 166 V220 M90 194 H132" stroke-width="1.6"/>
+          <rect x="85" y="219" width="52" height="6" rx="2.5" fill="#FFF4E6" stroke-width="2"/>
+        </g>
+        <!-- puerta -->
+        <g id="puerta" stroke="#3A1F2B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M24 236 V193 A17 17 0 0 1 58 193 V236 Z" fill="#FFE6A6"/>
+        </g>
+        <g id="hoja-puerta" stroke="#3A1F2B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M24 236 V193 A17 17 0 0 1 58 193 V236 Z" fill="#B95A40"/>
+          <path d="M35 178 V236 M47 178 V236" fill="none" stroke-width="1.3"/>
+          <circle cx="52" cy="214" r="2.2" fill="#F2B33D" stroke-width="1.4"/>
+        </g>
+        <g id="farol" stroke="#3A1F2B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M66 164 H74 V170" fill="none"/>
+          <circle cx="74" cy="180" r="9" fill="#FFE6A6" stroke="none" opacity=".55"/>
+          <path d="M69.5 171 H78.5 L77.5 185 H70.5 Z" fill="#FFE6A6"/>
+          <path d="M68.5 171 H79.5" />
+        </g>
+      </defs>
+
+      <style>
+        .zap-mei{--canvas:#8FD0B0;--canvas-d:#73BE98;--tongue:#7DC2A1}
+        .zap-cri{--canvas:#BBA8E6;--canvas-d:#A590DA;--tongue:#AE9AE0}
+        .cv{fill:var(--canvas)} .cvd{fill:var(--canvas-d)} .tg{fill:var(--tongue)}
+        .so{fill:#FFF4E6} .st{fill:#E2475C}
+      </style>
+
+      <!-- FONDO -->
+      <rect width="390" height="480" fill="#F59E86"/>
+      <circle cx="195" cy="154" r="66" fill="#FBB894"/>
+      <circle cx="195" cy="154" r="50" fill="#FFD9A0"/>
+      <g fill="#FFE9D6" stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round">
+        <path d="M28 150 C26 140 38 134 46 140 C50 130 66 130 70 140 C80 138 86 146 82 152 Z"/>
+        <path d="M300 128 C298 120 308 114 316 119 C320 110 336 110 340 119 C350 117 356 124 352 130 Z"/>
+      </g>
+      <path d="M0 322 C60 300 120 308 170 324 C220 300 300 294 390 316 V440 H0 Z" fill="#EC8E78"/>
+      <g stroke="#3A1F2B" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M163 330 V318" fill="none"/><circle cx="163" cy="312" r="9" fill="#C9686A"/>
+        <path d="M184 328 V312" fill="none"/><circle cx="184" cy="304" r="12" fill="#B95A63"/>
+        <path d="M226 326 V314" fill="none"/><circle cx="226" cy="307" r="10" fill="#C9686A"/>
+      </g>
+      <path d="M0 372 C80 350 140 360 200 376 C260 358 330 354 390 366 V440 H0 Z" fill="#D9776C"/>
+      <path d="M0 372 C80 350 140 360 200 376 C260 358 330 354 390 366" fill="none" stroke="#3A1F2B" stroke-width="1.8"/>
+
+      <!-- la terraza que aún no existe -->
+      <g aria-hidden="true">
+        <path d="M124 198 Q195 248 266 198" fill="none" stroke="#FFF4E2" stroke-width="2.4" stroke-dasharray="4 6" stroke-linecap="round"/>
+        <path d="M150 214 Q195 238 240 214" fill="none" stroke="#FFF4E2" stroke-width="1.6" stroke-dasharray="3 6" stroke-linecap="round"/>
+        <text x="195" y="174" text-anchor="middle" font-family="Grandstander" font-weight="800" font-size="14" fill="#3A1F2B">La terraza colgante</text>
+        <text x="195" y="190" text-anchor="middle" font-family="Mali" font-weight="600" font-size="11.5" fill="#3A1F2B">se abre a los 40 km</text>
+      </g>
+
+      <!-- CORDÓN COMPARTIDO -->
+      <g id="cordonLayer" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path id="laceGhost" stroke="#FFF4E2" stroke-opacity=".75" stroke-width="2.2" stroke-dasharray="2 6"/>
+        <path id="laceOut" stroke="#3A1F2B" stroke-width="6.6"/>
+        <path id="lace" stroke="#FFF8EE" stroke-width="3.8"/>
+      </g>
+
+      <!-- ZAPATILLA DE MEI -->
+      <g transform="translate(4 186) scale(.94)">
+        <use href="#casco" class="zap-mei"/>
+        <!-- chimenea -->
+        <g stroke="#3A1F2B" stroke-width="2.2" stroke-linejoin="round">
+          <rect x="52" y="10" width="10" height="32" fill="#6B5E66"/>
+          <rect x="48.5" y="5" width="17" height="7" rx="2" fill="#4F444B"/>
+        </g>
+        <!-- dormitorio: el erizo duerme -->
+        <g clip-path="url(#clipRedonda)">
+          <rect x="30" y="66" width="70" height="70" fill="url(#wpMei)"/>
+          <rect x="30" y="114" width="70" height="22" fill="#D49B6A"/>
+          <g stroke="#3A1F2B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M30 114 H100" fill="none"/>
+            <path d="M40 117 V97 C40 92 48 92 48 97 V117" fill="#B95A40"/>
+            <rect x="44" y="106" width="42" height="9" rx="3" fill="#FFF4E6"/>
+            <rect x="58" y="104" width="28" height="11" rx="3" fill="url(#cuadros)"/>
+            <path d="M46 115 V120 M84 115 V120" fill="none"/>
+            <path d="M80 70 V78" fill="none" stroke-width="1.4"/>
+            <circle cx="80" cy="86" r="8" fill="#FFF1B8" stroke="none" opacity=".8"/>
+            <path d="M74.5 85 H85.5 L83 78.5 H77 Z" fill="#E2475C"/>
+          </g>
+          <use href="#g-erizo" x="44" y="86" width="30" height="22.5"/>
+        </g>
+        <!-- salita: planta, mesita y taza -->
+        <g clip-path="url(#clipPunta)">
+          <rect x="88" y="164" width="46" height="58" fill="url(#wpMei)"/>
+          <rect x="88" y="208" width="46" height="14" fill="#D49B6A"/>
+          <g stroke="#3A1F2B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M88 208 H134" fill="none"/>
+            <path d="M96 200 C92 192 92 184 97 180 C99 186 99 194 98 200 Z M98 200 C99 190 104 184 108 184 C107 191 103 197 98 200 Z" fill="#5E9B50"/>
+            <path d="M94 200 H104 L102 210 H96 Z" fill="#E2475C"/>
+            <path d="M112 202 H130 M115 202 V212 M127 202 V212" fill="none" stroke-width="1.8"/>
+            <path d="M118 197 H124 V201 H118 Z" fill="#FFF4E6"/>
+            <path d="M124 198 C126.5 198 126.5 200.5 124 200.5" fill="none" stroke-width="1.2"/>
+          </g>
+        </g>
+        <use href="#marcos"/>
+        <use href="#puerta"/>
+        <use href="#hoja-puerta"/>
+        <use href="#farol"/>
+      </g>
+
+      <!-- ZAPATILLA DE CRISTINA (espejo) -->
+      <g transform="translate(386 186) scale(-.94 .94)">
+        <use href="#casco" class="zap-cri"/>
+        <!-- girasol que sale por el cuello -->
+        <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M62 40 C60 26 62 16 60 8" fill="none" stroke="#3F7A44" stroke-width="2.6"/>
+          <path d="M61 28 C68 22 74 24 74 26 C70 30 65 30 61 28 Z" fill="#5E9B50" stroke-width="1.6"/>
+          <g fill="#F2B33D" stroke-width="1.5">
+            <ellipse cx="60" cy="-3" rx="3.4" ry="6"/><ellipse cx="60" cy="13" rx="3.4" ry="6"/>
+            <ellipse cx="52" cy="5" rx="6" ry="3.4"/><ellipse cx="68" cy="5" rx="6" ry="3.4"/>
+            <ellipse cx="54.5" cy="-.5" rx="3.2" ry="5.4" transform="rotate(-45 54.5 -.5)"/>
+            <ellipse cx="65.5" cy="-.5" rx="3.2" ry="5.4" transform="rotate(45 65.5 -.5)"/>
+            <ellipse cx="54.5" cy="10.5" rx="3.2" ry="5.4" transform="rotate(45 54.5 10.5)"/>
+            <ellipse cx="65.5" cy="10.5" rx="3.2" ry="5.4" transform="rotate(-45 65.5 10.5)"/>
+          </g>
+          <circle cx="60" cy="5" r="5" fill="#7A4A2C"/>
+        </g>
+        <!-- dormitorio: la liebre lee -->
+        <g clip-path="url(#clipRedonda)">
+          <rect x="30" y="66" width="70" height="70" fill="url(#wpCri)"/>
+          <rect x="30" y="114" width="70" height="22" fill="#C99569"/>
+          <g stroke="#3A1F2B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M30 114 H100" fill="none"/>
+            <path d="M38 118 V100 C38 93 62 93 62 100 V118 Z" fill="#E2475C"/>
+            <rect x="72" y="80" width="14" height="11" fill="#8FD0B0"/>
+            <path d="M72 91 L78 85 L82 88 L86 84" fill="none" stroke-width="1.3"/>
+            <path d="M80 110 H88 L87 118 H81 Z" fill="#B95A40"/>
+            <path d="M84 110 C82 104 84 100 86 99 M84 110 C86 105 89 103 91 104" fill="none" stroke="#3F7A44"/>
+          </g>
+          <use href="#g-liebre" x="38" y="81" width="26" height="35"/>
+        </g>
+        <!-- salita: estante de recuerdos y tetera -->
+        <g clip-path="url(#clipPunta)">
+          <rect x="88" y="164" width="46" height="58" fill="url(#wpCri)"/>
+          <rect x="88" y="208" width="46" height="14" fill="#C99569"/>
+          <g stroke="#3A1F2B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M88 208 H134" fill="none"/>
+            <path d="M92 188 H130" fill="none" stroke-width="2"/>
+            <ellipse cx="98" cy="183" rx="3.4" ry="5" fill="#9A6A40"/>
+            <path d="M106 188 C106 182 112 182 112 188 Z" fill="#C98B5E"/>
+            <path d="M118 188 L121 181 L124 188 Z" fill="#F2B8B5"/>
+            <path d="M100 205 C100 198 112 198 112 205 Z" fill="#FFF4E6"/>
+            <path d="M112 201 L117 199" fill="none"/>
+            <path d="M98 205 H122" fill="none" stroke-width="1.8"/>
+            <circle id="criLuz" cx="125" cy="196" r="0" fill="#FFF1B8" stroke="none" opacity=".9"/>
+          </g>
+        </g>
+        <use href="#marcos"/>
+        <use href="#puerta"/>
+        <use id="criPuerta" href="#hoja-puerta" style="transform-box:fill-box;transform-origin:left center;transition:transform .5s ease"/>
+        <use href="#farol"/>
+      </g>
+
+      <!-- humo de la chimenea de Mei -->
+      <g class="humo" fill="#FFE9D6" stroke="#3A1F2B" stroke-width="1.4" aria-hidden="true">
+        <circle cx="57" cy="182" r="5"/><circle cx="57" cy="182" r="5"/><circle cx="57" cy="182" r="5"/>
+      </g>
+
+      <!-- deseo de la liebre: una mantita de cuadros -->
+      <g aria-hidden="true" stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round">
+        <path d="M352 232 C352 222 360 216 369 216 C378 216 385 222 385 231 C385 240 378 246 369 246 C366 246 364 245.5 362 244.5 L355 249 L357 242 C354 239.6 352 236 352 232 Z" fill="#FFF4E2"/>
+        <rect x="362" y="225" width="15" height="12" rx="1.5" fill="url(#cuadros)" stroke-width="1.5"/>
+      </g>
+
+      <!-- tablillas con los nombres -->
+      <g stroke="#3A1F2B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="translate(58 322)">
+          <path d="M-16 0 L-10 -9 L-4 0 M4 0 L10 -9 L16 0" fill="none" stroke-width="1.3"/>
+          <rect x="-24" y="0" width="48" height="19" rx="5" fill="#FFF4E6"/>
+          <text x="0" y="14.2" text-anchor="middle" font-family="Grandstander" font-weight="800" font-size="13" fill="#1F6B4E" stroke="none">Mei</text>
+        </g>
+        <g transform="translate(330 322)">
+          <path d="M-16 0 L-10 -9 L-4 0 M4 0 L10 -9 L16 0" fill="none" stroke-width="1.3"/>
+          <rect x="-32" y="0" width="64" height="19" rx="5" fill="#FFF4E6"/>
+          <text x="0" y="14.2" text-anchor="middle" font-family="Grandstander" font-weight="800" font-size="13" fill="#5A43A3" stroke="none">Cristina</text>
+        </g>
+      </g>
+
+      <!-- PRADO -->
+      <path d="M0 438 C90 428 300 430 390 440 V480 H0 Z" fill="#7DB561"/>
+      <path d="M0 438 C90 428 300 430 390 440" fill="none" stroke="#3A1F2B" stroke-width="1.8"/>
+      <g fill="#B9A592" stroke="#3A1F2B" stroke-width="1.6">
+        <ellipse cx="40" cy="446" rx="10" ry="3.6"/><ellipse cx="24" cy="460" rx="9" ry="3.4"/><ellipse cx="8" cy="474" rx="9" ry="3.4"/>
+        <ellipse cx="350" cy="446" rx="10" ry="3.6"/><ellipse cx="366" cy="460" rx="9" ry="3.4"/><ellipse cx="382" cy="474" rx="9" ry="3.4"/>
+      </g>
+      <g fill="none" stroke="#3F7A44" stroke-width="1.8" stroke-linecap="round">
+        <path d="M86 452 l3 -7 l3 7 M104 466 l2 -6 l3 6 M138 456 l3 -7 l3 7 M250 458 l3 -7 l3 7 M284 468 l2 -6 l3 6 M306 452 l3 -7 l3 7 M70 472 l2 -5 l2 5 M320 474 l2 -5 l2 5"/>
+      </g>
+      <g stroke="#3A1F2B" stroke-width="1.2">
+        <circle cx="120" cy="448" r="2.6" fill="#FFF4E6"/><circle cx="160" cy="470" r="2.6" fill="#F2B33D"/>
+        <circle cx="270" cy="446" r="2.6" fill="#FFF4E6"/><circle cx="232" cy="472" r="2.6" fill="#F2B8B5"/>
+        <circle cx="60" cy="462" r="2.4" fill="#F2B8B5"/><circle cx="332" cy="464" r="2.4" fill="#F2B33D"/>
+      </g>
+
+      <!-- la pareja del día de lazo, sentada en el cordón -->
+      <use href="#g-ratonas" x="170" y="300" width="50" height="36"/>
+
+      <!-- Tula, la lirona careta -->
+      <g id="tula"><use href="#g-tula" width="42" height="39"/></g>
+
+      <!-- tarro de propinas -->
+      <g id="tarro" role="button" tabindex="0" aria-label="Recoger 18 monedas de propina del tarro" transform="translate(195 450)">
+        <rect x="-30" y="-50" width="60" height="64" fill="transparent"/>
+        <ellipse cx="0" cy="13" rx="20" ry="4" fill="#3A1F2B" opacity=".18"/>
+        <g stroke="#3A1F2B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path class="aro-foco" d="M-14 -18 C-17 -6 -17 7 -12 13 H12 C17 7 17 -6 14 -18 Z" fill="#E3F3EE"/>
+          <g fill="#F2B33D" stroke-width="1.4">
+            <ellipse cx="-6" cy="8" rx="5.4" ry="2.6"/><ellipse cx="5" cy="9" rx="5.4" ry="2.6"/>
+            <ellipse cx="0" cy="4" rx="5.4" ry="2.6"/><ellipse cx="-4" cy="-1" rx="5.4" ry="2.6"/><ellipse cx="6" cy="1" rx="5.4" ry="2.6"/>
+          </g>
+          <path d="M-9 -12 C-11 -6 -11 0 -10 3" fill="none" stroke="#FFF" stroke-width="2" opacity=".9"/>
+          <rect x="-13" y="-25" width="26" height="7" rx="2.5" fill="#E2475C"/>
+          <path d="M-3 -18 L-6 -9 L0 -11 L6 -9 L3 -18" fill="#FFF4E6" stroke-width="1.4"/>
+        </g>
+        <path class="brillo" d="M10 -10 l1.6 -4 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 Z" fill="#FFF8EE" stroke="#3A1F2B" stroke-width="1"/>
+        <g id="badgeProp" class="badge-prop">
+          <circle cx="20" cy="-32" r="14" fill="#FFF4E2" stroke="#3A1F2B" stroke-width="2"/>
+          <text id="propNum" x="20" y="-27.6" text-anchor="middle" font-family="Grandstander" font-weight="800" font-size="12.5" fill="#3A1F2B">+18</text>
+        </g>
+      </g>
+
+      <!-- ardilla viajera (aparece al simular) -->
+      <g id="ardilla" style="transform:translate(430px,446px)" aria-hidden="true">
+        <use href="#g-ardilla" x="-18" y="-38" width="36" height="39"/>
+      </g>
+
+      <!-- grano de lápiz -->
+      <rect width="390" height="480" filter="url(#grano)" opacity=".42" style="mix-blend-mode:multiply" pointer-events="none"/>
+    </svg>
+  </section>
+
+  <section class="panel" aria-label="Lo último y acciones">
+    <svg class="borde" viewBox="0 0 390 14" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 V8 L6 3 L10 8 L16 1 L21 8 L28 4 L33 8 L40 0 L45 8 L52 3 L58 8 L64 2 L69 8 L77 4 L82 8 L89 1 L94 8 L101 3 L107 8 L113 0 L118 8 L126 4 L131 8 L138 2 L143 8 L150 3 L156 8 L162 0 L167 8 L175 4 L180 8 L187 1 L192 8 L199 3 L205 8 L211 0 L216 8 L224 4 L229 8 L236 2 L241 8 L248 3 L254 8 L260 1 L265 8 L273 4 L278 8 L285 0 L290 8 L297 3 L303 8 L309 2 L314 8 L322 4 L327 8 L334 1 L339 8 L346 3 L352 8 L358 0 L363 8 L371 4 L376 8 L383 2 L390 8 V14 Z" fill="#2F5A43"/>
+    </svg>
+
+    <button class="aviso" id="aviso">
+      <span class="ava"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-zapa"/></svg></span>
+      <span class="txt">Cristina ha corrido 4,2 km<small>Alguien la ha seguido a casa</small></span>
+      <span class="ver">Ver<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-flecha"/></svg></span>
+    </button>
+
+    <section class="libro" aria-labelledby="libroTit">
+      <header><h2 id="libroTit">Libro de huéspedes</h2><span>esta semana</span></header>
+      <ol id="registro">
+        <li>
+          <span class="sello lazo"><svg viewBox="0 0 64 46" aria-hidden="true"><use href="#g-ratonas"/></svg></span>
+          <span><span class="l1"><span class="lazo-tag"><svg viewBox="0 0 24 18" aria-hidden="true"><use href="#i-lazo"/></svg>Lazo</span> <span class="nm-mei">Mei</span> 2,0 + <span class="nm-cri">Cristina</span> 2,6</span><br><span class="l2">Jueves · llegó una pareja de ratonas</span></span>
+          <span class="mas">+86<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moneda"/></svg></span>
+        </li>
+        <li>
+          <span class="sello cri"><svg viewBox="0 0 48 64" aria-hidden="true"><use href="#g-liebre"/></svg></span>
+          <span><span class="l1"><span class="nm-cri">Cristina</span> · mar · 5,4 km</span><br><span class="l2">Llegó una liebre lectora</span></span>
+          <span class="mas">+74<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moneda"/></svg></span>
+        </li>
+        <li>
+          <span class="sello mei"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#g-erizo"/></svg></span>
+          <span><span class="l1"><span class="nm-mei">Mei</span> · lun · 3,1 km</span><br><span class="l2">Llegó un erizo dormilón</span></span>
+          <span class="mas">+51<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moneda"/></svg></span>
+        </li>
+      </ol>
+    </section>
+
+    <div class="acciones">
+      <button class="btn sec"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-sillon"/></svg>Decorar</button>
+      <button class="btn pri"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-zapa-sol"/></svg>Salir a correr</button>
+    </div>
+  </section>
+
+  <div class="velo" id="velo"></div>
+  <section class="hoja" id="hoja" role="dialog" aria-labelledby="hojaTit" aria-hidden="true">
+    <div class="asa"></div>
+    <div class="cabeza">
+      <span class="retrato"><svg viewBox="0 0 56 60" aria-hidden="true"><use href="#g-ardilla"/></svg></span>
+      <div>
+        <h2 id="hojaTit">Ha llegado una ardilla con mochila</h2>
+        <p>Ha seguido el rastro de los 4,2 km de Cristina. Se queda tres noches en su zapatilla y va dejando propinas en el tarro.</p>
+      </div>
+    </div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moneda"/></svg><span><b>+62 al bote</b><small>20 por salir y 42 por los kilómetros</small></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lazo"/></svg><span><b>27,2 de 40 km juntas</b><small>Tula sube un ojal más: faltan 12,8 para la terraza</small></span></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-deseo"/></svg><span><b>Le haría ilusión una mantita</b><small>Si se la ponéis en el cuarto, vuelve y trae un recuerdo</small></span></li>
+    </ul>
+    <p class="nota">Cristina: «Hoy con viento de cara, pero he llegado».</p>
+    <button class="btn pri" id="cerrarHoja">Volver a la posada</button>
+  </section>
+
+  <p class="sr" id="anuncio" aria-live="polite"></p>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+  const state = { bote: 240, km: 23, prop: 18, simulado: false };
+
+  /* ---- el cordón: escalera de ojales entre las dos zapatillas ---- */
+  const S = .94, TY = 186;
+  const ts = [.88, .72, .56, .40, .24, .08];          // de abajo arriba
+  const local = t => ({ x: 106 + 40 * t, y: 44 + 124 * t });
+  const mei = t => { const p = local(t); return { x: 4 + p.x * S, y: TY + p.y * S }; };
+  const cri = t => { const p = local(t); return { x: 386 - p.x * S, y: TY + p.y * S }; };
+  let d = '';
+  ts.forEach((t, i) => {
+    const desdeMei = i % 2 === 0;
+    const a = desdeMei ? mei(t) : cri(t);
+    const b = desdeMei ? cri(t) : mei(t);
+    if (i === 0) d += `M${a.x.toFixed(1)} ${a.y.toFixed(1)}`;
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 + 9;
+    d += ` Q${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    if (i < ts.length - 1) {
+      const n = desdeMei ? cri(ts[i + 1]) : mei(ts[i + 1]);
+      const off = desdeMei ? 8 : -8;
+      d += ` L${(b.x + off).toFixed(1)} ${b.y.toFixed(1)} L${(n.x + off).toFixed(1)} ${n.y.toFixed(1)} L${n.x.toFixed(1)} ${n.y.toFixed(1)}`;
+    } else {
+      d += ` Q${(b.x + 40).toFixed(1)} ${(b.y - 26).toFixed(1)} 195 222`;
+    }
+  });
+  const lace = $('#lace'), laceOut = $('#laceOut'), ghost = $('#laceGhost');
+  [lace, laceOut, ghost].forEach(p => p.setAttribute('d', d));
+  const L = lace.getTotalLength();
+  const tula = $('#tula');
+
+  function pintaCordon(km) {
+    const len = L * Math.min(km, 40) / 40;
+    [lace, laceOut].forEach(p => p.setAttribute('stroke-dasharray', `${len} ${L}`));
+    const pt = lace.getPointAtLength(len);
+    // Tula cuelga del cordón por las patitas (x 20, y 4.4 de su dibujo, escala 42/56)
+    tula.setAttribute('transform', `translate(${(pt.x - 15).toFixed(1)} ${(pt.y - 3.6).toFixed(1)})`);
+  }
+  pintaCordon(state.km);
+
+  const fmt = n => n.toLocaleString('es-ES', { maximumFractionDigits: 1, minimumFractionDigits: n % 1 ? 1 : 0 });
+  function pintaBote() {
+    $('#boteNum').textContent = Math.round(state.bote);
+    $('#boteCaja').setAttribute('aria-label', `${Math.round(state.bote)} monedas en el bote común`);
+  }
+  function pintaKm() {
+    $('#kmNum').textContent = fmt(state.km);
+    $('#cordon').setAttribute('aria-label', `Cordón compartido: ${fmt(state.km)} de 40 kilómetros juntas`);
+  }
+  function pintaProp() {
+    const b = $('#badgeProp');
+    b.style.display = state.prop > 0 ? '' : 'none';
+    $('#propNum').textContent = '+' + state.prop;
+    $('#tarro').setAttribute('aria-label', state.prop > 0
+      ? `Recoger ${state.prop} monedas de propina del tarro`
+      : 'Tarro de propinas: vacío, se irá llenando con los huéspedes');
+    b.classList.remove('nuevo'); void b.getBBox(); b.classList.add('nuevo');
+  }
+
+  function tween(from, to, ms, cb, done) {
+    if (reduce || ms === 0) { cb(to); done && done(); return; }
+    const t0 = performance.now();
+    let fin = false;
+    const cierra = () => { if (fin) return; fin = true; cb(to); done && done(); };
+    const step = now => {
+      if (fin) return;
+      const k = Math.min(1, (now - t0) / ms);
+      const e = 1 - Math.pow(1 - k, 3);
+      cb(from + (to - from) * e);
+      k < 1 ? requestAnimationFrame(step) : cierra();
+    };
+    requestAnimationFrame(step);
+    setTimeout(cierra, ms + 120);   // por si la pestaña no pinta fotogramas
+  }
+  function salta() { const c = $('#boteCaja'); c.classList.remove('salta'); void c.offsetWidth; c.classList.add('salta'); }
+  function sumaBote(n, ms = 900) {
+    const from = state.bote; state.bote += n;
+    const target = state.bote;
+    tween(from, target, ms, v => { $('#boteNum').textContent = Math.round(v); }, () => { pintaBote(); salta(); });
+  }
+
+  /* monedas que vuelan del tarro al bote */
+  function vuelanMonedas(n) {
+    if (reduce) return;
+    const a = $('#tarro').getBoundingClientRect();
+    const b = $('#boteCaja svg').getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const m = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      m.setAttribute('viewBox', '0 0 24 24'); m.classList.add('moneda-vuela');
+      m.innerHTML = '<use href="#i-moneda"/>';
+      document.body.appendChild(m);
+      const x0 = a.left + a.width / 2 - 13 + (Math.random() * 16 - 8), y0 = a.top + a.height * .45;
+      const x1 = b.left + b.width / 2 - 13, y1 = b.top + b.height / 2 - 13;
+      const mx = (x0 + x1) / 2 + 40, my = Math.min(y0, y1) - 30;
+      m.animate([
+        { transform: `translate(${x0}px,${y0}px) scale(.6)`, opacity: 0 },
+        { transform: `translate(${mx}px,${my}px) scale(1.1)`, opacity: 1, offset: .45 },
+        { transform: `translate(${x1}px,${y1}px) scale(.8)`, opacity: 1 }
+      ], { duration: 780, delay: i * 90, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' })
+        .onfinish = () => m.remove();
+    }
+  }
+
+  function recoger() {
+    if (state.prop <= 0) return;
+    const n = state.prop;
+    vuelanMonedas(Math.min(6, 3 + Math.floor(n / 6)));
+    state.prop = 0; pintaProp();
+    setTimeout(() => sumaBote(n, 500), reduce ? 0 : 700);
+    if (navigator.vibrate) navigator.vibrate(12);
+    $('#anuncio').textContent = `Has recogido ${n} monedas de propina.`;
+  }
+  const tarro = $('#tarro');
+  tarro.addEventListener('click', recoger);
+  tarro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); recoger(); } });
+
+  /* ---- simulación: Cristina ha corrido 4,2 km ---- */
+  const hoja = $('#hoja'), velo = $('#velo');
+  function abreHoja() {
+    hoja.classList.add('on'); velo.classList.add('on');
+    hoja.setAttribute('aria-hidden', 'false');
+    setTimeout(() => $('#cerrarHoja').focus({ preventScroll: true }), reduce ? 0 : 420);
+  }
+  function cierraHoja() {
+    hoja.classList.remove('on'); velo.classList.remove('on');
+    hoja.setAttribute('aria-hidden', 'true');
+    $('#tarro').focus({ preventScroll: true });
+  }
+  $('#cerrarHoja').addEventListener('click', cierraHoja);
+  velo.addEventListener('click', cierraHoja);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && hoja.classList.contains('on')) cierraHoja(); });
+
+  $('#aviso').addEventListener('click', () => {
+    if (state.simulado) return;
+    state.simulado = true;
+    const aviso = $('#aviso');
+    aviso.classList.add('hecho');
+    aviso.setAttribute('aria-disabled', 'true');
+    aviso.querySelector('.txt').innerHTML = 'La ardilla ya tiene cuarto<small>Mei, tu zapatilla tiene una habitación libre</small>';
+    aviso.querySelector('.ver').remove();
+
+    const ard = $('#ardilla'), puerta = $('#criPuerta');
+    const walk = reduce ? 0 : 1900;
+    // 1. la ardilla sube por las piedras hasta la puerta de Cristina
+    requestAnimationFrame(() => { ard.style.transform = 'translate(350px,410px)'; });
+    setTimeout(() => { puerta.style.transform = 'scaleX(.18)'; }, reduce ? 0 : walk - 500);
+    setTimeout(() => {
+      ard.style.opacity = '0';
+      setTimeout(() => { puerta.style.transform = ''; }, reduce ? 0 : 450);
+      $('#criLuz').setAttribute('r', '6');
+      // 2. el cordón sube 4,2 km y Tula trepa
+      tween(state.km, 27.2, 1500, v => pintaCordon(v), () => { state.km = 27.2; pintaKm(); });
+      // 3. el bote: 20 por salir + 42 por los km
+      sumaBote(62, 1100);
+      // 4. el libro de huéspedes
+      const li = document.createElement('li');
+      li.className = 'entra';
+      li.innerHTML = `<span class="sello cri"><svg viewBox="0 0 56 60" aria-hidden="true"><use href="#g-ardilla"/></svg></span>
+        <span><span class="l1"><span class="nm-cri">Cristina</span> · hoy · 4,2 km</span><br><span class="l2">Llegó una ardilla con mochila</span></span>
+        <span class="mas">+62<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moneda"/></svg></span>`;
+      const ol = $('#registro'); ol.prepend(li); ol.scrollTop = 0;
+      // 5. primera propina de la nueva huésped
+      setTimeout(() => { state.prop += 6; pintaProp(); }, reduce ? 0 : 1300);
+      $('#anuncio').textContent = 'Ha llegado una ardilla con mochila. Más 62 monedas al bote. Cordón: 27,2 de 40 kilómetros.';
+      setTimeout(abreHoja, reduce ? 0 : 1700);
+    }, walk);
+  });
+
+  pintaBote(); pintaKm();
+})();
+</script>
+</body>
+</html>

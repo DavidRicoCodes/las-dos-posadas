@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="piso_noche" width="98" height="64" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="98" height="64" rx="0" fill="#546D9A" stroke="none"/>
+<path d="M18.2 10.1L19.8 15.2L24.9 16.7L20.5 19.8L20.7 25.1L16.4 21.9L11.4 23.7L13.1 18.6L9.8 14.4L15.2 14.5Z" fill="#D4C6F0" stroke="none"/>
+<path d="M68.1 41.1L69.4 45.6L73.9 46.9L70.1 49.5L70.2 54.2L66.5 51.4L62.1 53.0L63.6 48.6L60.7 44.9L65.4 45.0Z" fill="#FCE0B8" stroke="none"/>
+<path d="M43 40L46 46L43 52L40 46ZM82 8L85 14L82 20L79 14Z" fill="#6F9FCF" stroke="none"/>
+<ellipse cx="28" cy="27" rx="1.6" ry="1.6" fill="#D4C6F0" stroke="none"/>
+<ellipse cx="56" cy="15" rx="2" ry="2" fill="#D4C6F0" stroke="none"/>
+</pattern>
+</svg>

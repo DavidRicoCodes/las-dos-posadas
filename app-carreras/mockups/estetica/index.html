@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las dos posadas: cuatro estilos</title>
+<meta name="claude:search" content="Comparativa de cuatro estilos visuales para la misma pantalla de un juego móvil cute de posadas de animalitos: lápiz de colores, acuarela, cute de app de animalitos e inspirado en juegos de isla. Cada estilo se puede tocar y marcar como favorito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --fondo: #191816; --panel: #23211e; --linea: #3a3631; --texto: #f1ece3; --tenue: #b8afa2; --acento: #f2b134; }
+  * { box-sizing: border-box; margin: 0; min-width: 0; }
+  body { background: var(--fondo); color: var(--texto); font: 16px/1.55 "Atkinson Hyperlegible", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  header { max-width: 1760px; margin: 0 auto; padding: 40px 20px 8px; }
+  h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.05; letter-spacing: -0.02em; }
+  header p { color: var(--tenue); max-width: 70ch; margin-top: 10px; }
+  .fila { max-width: 1760px; margin: 0 auto; padding: 20px; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  article { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+  .movil { width: 100%; aspect-ratio: 390 / 844; border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 0 0 5px #0d0c0b; position: relative; }
+  .movil iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; }
+  .vacio { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tenue); padding: 20px; text-align: center; }
+  .num { color: var(--acento); font-weight: 700; font-size: 14px; }
+  h2 { font-size: 22px; line-height: 1.1; }
+  .est { color: #ddd5c8; font-size: 15px; }
+  .paleta { display: flex; gap: 4px; flex-wrap: wrap; }
+  .paleta i { width: 20px; height: 20px; border-radius: 4px; border: 1px solid #0006; }
+  .tipos { color: var(--tenue); font-size: 14px; }
+  .acc { display: flex; gap: 8px; flex-wrap: wrap; }
+  .acc a, .acc button { font: inherit; font-weight: 700; font-size: 15px; color: var(--texto); background: transparent; border: 2px solid var(--linea); border-radius: 10px; padding: 10px 14px; min-height: 48px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+  .acc button[aria-pressed="true"] { border-color: var(--acento); color: var(--acento); }
+  .resumen { position: sticky; bottom: 0; background: #0f0e0dee; border-top: 1px solid var(--linea); padding: 14px 20px; text-align: center; font-weight: 700; }
+  .resumen b { color: var(--acento); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Las dos posadas, en cuatro estilos</h1>
+  <p>La misma pantalla y el mismo juego, dibujados de cuatro maneras. Toca el erizo que quiere una lámpara y las monedas de la liebre para verlas funcionar. Marca el estilo que más os guste.</p>
+</header>
+<main class="fila" id="fila"></main>
+<div class="resumen" id="resumen">Aún no has marcado ninguno.</div>
+<script>
+{
+  const ESTILOS = [
+    { id: 'lapiz', nombre: 'Lápiz de colores' },
+    { id: 'acuarela', nombre: 'Acuarela de cuaderno' },
+    { id: 'cute', nombre: 'Cute de app de animalitos' },
+    { id: 'isla', nombre: 'Inspirado en Animal Crossing' },
+  ];
+  let favs; try { favs = new Set(JSON.parse(localStorage.getItem('favs-estetica') || '[]')); } catch { favs = new Set(); }
+  const guarda = () => { try { localStorage.setItem('favs-estetica', JSON.stringify([...favs])); } catch {} };
+  const fila = document.getElementById('fila');
+  const resumen = () => {
+    const r = document.getElementById('resumen');
+    const t = ESTILOS.filter(e => favs.has(e.id)).map(e => e.nombre);
+    if (!t.length) { r.textContent = 'Aún no has marcado ninguno.'; return; }
+    r.textContent = 'Os gusta: '; const b = document.createElement('b'); b.textContent = t.join(' · '); r.append(b);
+  };
+  const escala = () => document.querySelectorAll('.movil iframe').forEach(f => { f.style.transform = `scale(${f.parentElement.clientWidth / 390})`; });
+  (async () => {
+    for (const [i, e] of ESTILOS.entries()) {
+      const a = document.createElement('article');
+      const num = document.createElement('span'); num.className = 'num'; num.textContent = 'Estilo ' + (i + 1);
+      const h = document.createElement('h2'); h.textContent = e.nombre;
+      const movil = document.createElement('div'); movil.className = 'movil';
+      a.append(num, h, movil);
+      let ficha = null;
+      try { const r = await fetch(e.id + '.json', { cache: 'no-store' }); if (r.ok) ficha = await r.json(); } catch {}
+      const hay = await fetch(e.id + '.html', { method: 'HEAD', cache: 'no-store' }).then(r => r.ok).catch(() => false);
+      if (hay) { const f = document.createElement('iframe'); f.src = e.id + '.html'; f.title = 'Mockup: ' + e.nombre; f.loading = 'lazy'; movil.append(f); }
+      else { const v = document.createElement('div'); v.className = 'vacio'; v.textContent = 'Este estilo aún se está dibujando.'; movil.append(v); }
+      if (ficha) {
+        if (ficha.titulo) h.textContent = ficha.titulo.toLowerCase().startsWith(e.nombre.toLowerCase()) ? ficha.titulo : e.nombre + ' · ' + ficha.titulo;
+        const p = document.createElement('p'); p.className = 'est'; p.textContent = ficha.estetica || ''; a.append(p);
+        const pal = document.createElement('div'); pal.className = 'paleta';
+        const lista = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
+        lista(ficha.paleta).map(c => typeof c === 'string' ? c : (c && (c.hex || c.color)) || '').filter(c => /^#[0-9a-f]{3,8}$/i.test(c)).forEach(c => { const x = document.createElement('i'); x.style.background = c; x.title = c; pal.append(x); }); a.append(pal);
+        const tipos = lista(ficha.tipografias).map(t => typeof t === 'string' ? t : (t && (t.familia || t.nombre || t.fuente)) || '').map(t => t.replace(/\s*[(:].*$/s, '').replace(/\s+\d{3}(\/\d{3})*$/, '')).filter(Boolean);
+        if (tipos.length) { const t = document.createElement('p'); t.className = 'tipos'; t.textContent = 'Tipografías: ' + tipos.join(' + '); a.append(t); }
+      }
+      const acc = document.createElement('div'); acc.className = 'acc';
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Me gusta este estilo'; b.setAttribute('aria-pressed', favs.has(e.id));
+      b.addEventListener('click', () => { favs.has(e.id) ? favs.delete(e.id) : favs.add(e.id); b.setAttribute('aria-pressed', favs.has(e.id)); guarda(); resumen(); });
+      const l = document.createElement('a'); l.href = e.id + '.html'; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Abrir a pantalla completa';
+      acc.append(b, l); a.append(acc);
+      fila.append(a);
+    }
+    escala(); resumen();
+    new ResizeObserver(escala).observe(fila);
+  })();
+}
+</script>
+</body>
+</html>

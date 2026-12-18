@@ -1,0 +1,82 @@
+[
+  {
+    "archivo": "1.html",
+    "titulo": "Turno de noche",
+    "en_una_frase": "Unos lirones trabajan de noche en sus tallercitos con los kilómetros que corréis, y por la mañana recogéis las bellotas que han hecho.",
+    "concepto": "Es la mecánica de Cats & Soup llevada a correr: animalitos que trabajan solos en sus puestitos, un mundo que produce mientras no miras y el gusto de tocar para recoger. Aquí los trabajadores son lirones caretos, que son nocturnos de verdad y tienen antifaz, cola con pincel y fama de dormilones. Viven en una casita encalada con tejado de esparto, metida en un muro de piedra seca, con la ventana de Mei y la de Cristina arriba. Vuestras carreras son su faena: cuando salís, se despiertan y trabajan toda la noche, y cuando no queda nada que hacer duermen hechos una bola, sin tristeza ni reproche. Es un mundo para mirar un ratito cada día y ver cómo se llena de cosas que habéis ganado corriendo.",
+    "jugabilidad": "Cada salida da 20 bellotas al momento, y cada km son 10 más que los lirones fabrican durante la noche en sus talleres (telar, velas y torno) y dejan en sus cestas para que las recojáis tocando. Si no corréis, no se pierde nada: los lirones se duermen. Las bellotas del bote común se gastan en tres cosas: muebles y plantas de la tienda, ropita del armario para los lirones y mejoras de taller. Una mejora no da más bellotas: hace una cosa nueva para la casa, como una manta tendida, velitas en las ventanas o macetas en la puerta. Los km de las dos ponen tablas en una pasarela sobre el agua, una por km, y con la tabla 40 se llega a la isleta del sauce, que tiene sitio para dos talleres nuevos. El día que corréis las dos hay verbena y llega un lirón de visita, que se queda a vivir si le compráis una camita y luego puede llevar un taller.",
+    "estetica": "Gouache nocturno: manchas opacas y mates con el borde temblón y grano de papel, en una noche azul tinta y tierra tostada iluminada solo por los farolillos albaricoque de cada taller. Letra Bellota, una sans con florituras cuyo nombre viene de lo que comen los lirones, y la interfaz también es de noche, sin paneles de madera ni crema.",
+    "como_funciona": [
+      "Correr → 20 bellotas nada más volver, y el lirón que dormía se despierta. Cada km son 10 bellotas que los talleres hacen esa noche y dejan en su cesta.",
+      "El progreso juntas → Pizca pone una tabla por km en la pasarela hacia la isleta (23 de 40) y cada diez tablas se enciende un farolillo. Con 40 se abre la isleta del sauce.",
+      "La casita y el claro → con las bellotas mejoráis talleres (cada nivel deja algo nuevo junto a la casa), compráis muebles y plantas y vestís a los lirones.",
+      "Corréis el mismo día → noche de verbena: llega un lirón de visita con su hatillo. Si le hacéis una camita, se queda a vivir.",
+      "Compartir → la carrera de la otra llega al diario de abajo y, al tocarla, se ve cómo despierta a los lirones y llena las cestas."
+    ],
+    "companera": "Pizca, una lirona careta con corona de margaritas rosas y menta (una por cada una) y un farolillo en un palo. Vive en la pasarela y pone una tabla por cada km que corréis, sumando los de las dos. Si no corréis, se sienta en la última tabla a mirar el agua. Nunca se pone triste.",
+    "inspiracion": [
+      {
+        "referencia": "Cats & Soup (HIDEA / NEOWIZ), ficha de Google Play y capturas",
+        "url": "https://play.google.com/store/apps/details?id=com.hidea.cat",
+        "que_tomo": "Que cada animalito trabaje solo en su puesto, el oro que se acumula y se recoge tocando, mejorar puestos, vestir a los trabajadores, coleccionar animalitos nuevos y ver el sitio llenarse."
+      },
+      {
+        "referencia": "Reseña de Cats & Soup en TapTap",
+        "url": "https://www.taptap.io/post/1721993",
+        "que_tomo": "Lo que engancha es que los gatos siguen trabajando aunque cierres el juego, y que con entrar unos minutos ya basta. También su crítica: las mejoras que son solo números. Por eso aquí cada mejora se ve en el mundo."
+      },
+      {
+        "referencia": "Análisis de la UI/UX de Cats & Soup (DEV Community)",
+        "url": "https://dev.to/jpdengler/exploring-the-charming-uiux-design-of-catssoup-3l9a",
+        "que_tomo": "Dejar siempre a la vista el dinero y lo que hay por recoger, y dar un pequeño premio animado a cada toque. Su HUD de madera no lo copio."
+      },
+      {
+        "referencia": "Reseñas de Cats & Soup en la App Store",
+        "url": "https://apps.apple.com/us/app/id1581431235",
+        "que_tomo": "Que lo que más gusta es mirar a los animalitos cocinar y descansar, ponerles nombre y vestirlos. Por eso cada lirón tiene nombre, una prenda y una postura de trabajo propia."
+      },
+      {
+        "referencia": "Lirón careto (Eliomys quercinus), ficha de la SECEM",
+        "url": "https://www.secem.es/sites/default/files/2023-04/86.Eliomys_quercinus_web.pdf",
+        "que_tomo": "El animal y su lógica de juego: es nocturno, tiene antifaz negro y cola con pincel, duerme mucho y vive en muros de piedra y huecos. Por eso trabajan de noche y duermen cuando no hay faena."
+      },
+      {
+        "referencia": "Kazuo Iwamura, la serie de los 14 ratones del bosque",
+        "url": "https://www.librarything.com/a/48299",
+        "que_tomo": "La ternura de una familia de roedores atareada en sus quehaceres de bosque, a escala diminuta, y la belleza de lo cotidiano. El dibujo no lo tomo."
+      }
+    ],
+    "paleta": ["#1C2B45", "#16233A", "#4B3B35", "#857A6E", "#D9D4C7", "#C49A55", "#F6A86E", "#FFD7A0", "#F2A3B3", "#9ED9B8", "#EE8A6B", "#F4EADB"],
+    "tipografias": ["Bellota", "Bellota Text"],
+    "por_que_no_es_ia": "Es de noche porque los lirones son nocturnos, no por estética: la noche es la mecánica misma (corréis de día, ellos trabajan de noche, recogéis al amanecer). Lo pinto como gouache con borde temblón y grano, no como vector plano. La moneda es una bellota y la letra se llama Bellota. La interfaz no tiene ni crema, ni serif, ni tarjetas blancas.",
+    "skills": [
+      {
+        "skill": "impeccable (SKILL.md, reference/craft-floor.md, reference/new-work.md)",
+        "uso": "Por new-work descarté la casa de muñecas en corte, que es la lectura literal del brief y ya la tiene «La casa abierta». También descarté el crema con lámpara, que es mi prior por defecto. El fondo oscuro lo fijé por la escena de uso: se abre después de correr por la tarde y por la noche. Por craft-floor tematicé la selección, el foco y el scrollbar con la paleta, y dejé un solo momento animado de autor: Pizca poniendo tablas. No ejecuté su CLI ni concept-seed, porque el brief prohíbe escribir en .impeccable."
+      },
+      {
+        "skill": "ui-ux-pro-max (scripts/search.py)",
+        "uso": "En tipografía para juegos el buscador propone Baloo 2 con Comic Neue y Fredoka con Nunito, justo las vetadas, así que las descarté y elegí Bellota. De sus pautas de UX apliqué prefers-reduced-motion (todo instantáneo), objetivos de 48 dp con 8 px de separación y animar como mucho uno o dos elementos a la vez."
+      },
+      {
+        "skill": "frontend-design",
+        "uso": "Saqué todo del mundo del lirón: muro de piedra seca, esparto, tomillo, bellotas. Evité el número grande con etiqueta pequeña y las etiquetas en mayúsculas, y usé una sola familia tipográfica en dos cortes."
+      },
+      {
+        "skill": "mobile-design (touch-psychology.md)",
+        "uso": "«Salir a correr» va abajo y en el centro, en la zona del pulgar, con Armario y Tienda a sus lados. El bote y la meta van arriba porque se miran, no se pulsan. Cada cosa del mundo que se puede tocar tiene alternativa de teclado y aria-label."
+      },
+      {
+        "skill": "mobile-android-design",
+        "uso": "Decidí que no pareciera Material, pero que se pudiera hacer en Compose: lirones y escena en Canvas/vectores, el grano como un bitmap de ruido superpuesto y las tablas como una lista indexada que se dibuja por profundidad."
+      }
+    ],
+    "que_tomamos_del_juego": [
+      "Se queda el corazón de Cats & Soup: animalitos que trabajan solos en sus puestitos, producción que sigue mientras no miras y tocar las cestas para recoger.",
+      "Se quedan mejorar puestos, vestir a cada trabajador con nombre propio y coleccionar animalitos que llegan, pero cada mejora se ve en la casa en vez de inflar un número.",
+      "Lo que alimenta la producción no es el tiempo sino vuestros km: sin carrera los lirones duermen felices y no se pierde nada, así que no hay obligación de volver cada hora.",
+      "Se quedan fuera los gatos, la sopa y la cocina, su bosque cenital verde oliva, su HUD de madera, su nombre y su arte.",
+      "También se quedan fuera los anuncios, las gemas de pago, los costes exponenciales y la carrera de números sin fin."
+    ]
+  }
+]

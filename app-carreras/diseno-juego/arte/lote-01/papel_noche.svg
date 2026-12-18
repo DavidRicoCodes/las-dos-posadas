@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_noche" width="156" height="132" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="156" height="132" rx="0" fill="#D1D5F2" stroke="none"/>
+<g opacity="0.66">
+<g transform="translate(37 34)">
+<path d="M5 -14C-16 -16 -18 12 0 14Q10 15 14 4C2 10 -7 -6 5 -14Z" fill="#FFF5E3" stroke="none"/>
+</g>
+<path d="M110.5 79.1L112.4 85.5L118.9 87.4L113.4 91.2L113.6 97.9L108.3 93.8L102.0 96.1L104.2 89.8L100.1 84.5L106.7 84.6Z" fill="#FFF5E3" stroke="none"/>
+<path d="M129.9 25.1L131.1 28.9L134.9 30.0L131.6 32.3L131.8 36.3L128.6 33.9L124.8 35.3L126.1 31.5L123.6 28.3L127.6 28.4Z" fill="#D4C6F0" stroke="none"/>
+<path d="M31.9 101.1L33.1 104.9L36.9 106.0L33.6 108.3L33.8 112.3L30.6 109.9L26.8 111.3L28.1 107.5L25.6 104.3L29.6 104.4Z" fill="#FFF5E3" stroke="none"/>
+<path d="M77.8 54.1L78.7 57.3L81.9 58.2L79.2 60.1L79.3 63.4L76.6 61.4L73.5 62.6L74.6 59.4L72.5 56.8L75.9 56.8Z" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="60" cy="20" rx="2" ry="2" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="127" cy="106" rx="2" ry="2" fill="#FFF5E3" stroke="none"/>
+</g>
+</pattern>
+</svg>

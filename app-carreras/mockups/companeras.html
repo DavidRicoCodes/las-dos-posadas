@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compañeras y nombres · mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bermellon: #c0321f; --tinta: #1d1915; --tinta-2: #2a231e; --pino: #2d6a46;
+    --oro: #e8a92b; --glicinia: #6a4c9c; --naipe: #f6f0e2; --naipe-tenue: #cfc6b3;
+    --display: "Dela Gothic One", system-ui, sans-serif; --ui: "Zen Maru Gothic", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--tinta); }
+  body { font-family: var(--ui); color: var(--naipe); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--oro); color: var(--tinta); }
+  :focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+  main { max-width: 440px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font: 400 30px/1.1 var(--display); letter-spacing: -0.01em; }
+  .intro { margin-top: 10px; font: 500 16px/1.5 var(--ui); color: var(--naipe-tenue); max-width: 36ch; }
+  h2 { font: 400 22px/1.15 var(--display); margin: 48px 0 6px; }
+  .sub { font: 500 15px/1.5 var(--ui); color: var(--naipe-tenue); }
+
+  .cartas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .carta {
+    position: relative; background: var(--naipe); color: var(--tinta);
+    border: 2.5px solid var(--tinta); border-radius: 8px; padding: 0 0 12px;
+    box-shadow: 0 10px 18px -10px rgba(0,0,0,.7);
+    transition: transform .25s cubic-bezier(.2,1.6,.4,1);
+    cursor: pointer; text-align: left; font: inherit;
+  }
+  .carta:hover { transform: translateY(-4px) rotate(-1deg); }
+  .carta[aria-pressed="true"] { transform: translateY(-6px); box-shadow: 0 0 0 4px var(--oro), 0 14px 22px -10px rgba(0,0,0,.8); }
+  .carta .lamina { display: block; aspect-ratio: 1 / 1.05; border-bottom: 2.5px solid var(--tinta); border-radius: 6px 6px 0 0; overflow: hidden; }
+  .carta .lamina svg { width: 100%; height: 100%; display: block; }
+  .carta h3 { font: 400 20px/1.1 var(--display); padding: 10px 12px 0; }
+  .carta p { font: 700 13px/1.4 var(--ui); padding: 4px 12px 0; }
+  .carta .sello { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 4px;
+    background: var(--bermellon); border: 2px solid var(--tinta); display: none; place-items: center; }
+  .carta[aria-pressed="true"] .sello { display: grid; }
+  .carta .sello svg { width: 18px; height: 18px; }
+
+  .bailar { transform-box: fill-box; transform-origin: 50% 100%; }
+  .carta:hover .bailar { animation: saltito .6s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes saltito { 30% { transform: translateY(-8px) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } 100% { transform: none; } }
+
+  .nombres { margin-top: 20px; display: grid; gap: 12px; }
+  .nombre {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+    background: var(--tinta-2); border: 2px solid #3b3129; border-radius: 8px; padding: 14px 16px;
+    cursor: pointer; text-align: left; color: var(--naipe); font: inherit;
+  }
+  .nombre strong { font: 400 21px/1.1 var(--display); display: block; }
+  .nombre span { font: 500 14px/1.45 var(--ui); color: var(--naipe-tenue); display: block; margin-top: 3px; }
+  .nombre .marca { width: 26px; height: 26px; border: 2px solid var(--naipe-tenue); border-radius: 4px; }
+  .nombre[aria-pressed="true"] { border-color: var(--oro); }
+  .nombre[aria-pressed="true"] .marca { background: var(--oro); border-color: var(--oro);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%231d1915' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+  .elegido { margin-top: 40px; padding: 16px; border: 2px dashed var(--naipe-tenue); border-radius: 8px; font: 700 15px/1.5 var(--ui); }
+  .elegido b { color: var(--oro); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Quién vive en el valle?</h1>
+  <p class="intro">Cuatro candidatas para la compañera de Mei y Cristina, y cinco nombres para la app. Toca para marcar tus favoritas.</p>
+
+  <h2>La compañera</h2>
+  <p class="sub">Revolotea por el valle, celebra cada carrera y lleva los regalos de una casita a la otra.</p>
+
+  <div class="cartas" id="cartas">
+    <!-- 1. Hadita de azahar -->
+    <button class="carta" type="button" aria-pressed="false" data-nombre="Azahar, la hadita">
+      <span class="sello" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#f6f0e2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="lamina"><svg viewBox="0 0 160 168" role="img" aria-label="Hadita con alas de pétalo de azahar">
+        <rect width="160" height="168" fill="#6a4c9c"/>
+        <circle cx="122" cy="38" r="22" fill="#e8a92b" stroke="#1d1915" stroke-width="2.5"/>
+        <rect x="-10" y="128" width="110" height="16" rx="8" fill="#f6f0e2" stroke="#1d1915" stroke-width="2.5"/>
+        <g class="bailar">
+          <!-- alas de pétalo -->
+          <g fill="#f6f0e2" stroke="#1d1915" stroke-width="2.5">
+            <path d="M74 82 C50 50 22 58 30 80 C36 96 60 94 74 86 Z"/>
+            <path d="M86 82 C110 50 138 58 130 80 C124 96 100 94 86 86 Z"/>
+            <path d="M74 92 C54 100 44 118 58 122 C70 124 76 108 76 96 Z"/>
+            <path d="M86 92 C106 100 116 118 102 122 C90 124 84 108 84 96 Z"/>
+          </g>
+          <path d="M44 72 C52 76 62 80 72 84 M116 72 C108 76 98 80 88 84" stroke="#1d1915" stroke-width="1.5" fill="none"/>
+          <!-- cuerpo de gota -->
+          <path d="M80 60 C98 60 102 92 80 110 C58 92 62 60 80 60 Z" fill="#f6f0e2" stroke="#1d1915" stroke-width="2.8"/>
+          <circle cx="74" cy="82" r="3" fill="#1d1915"/><circle cx="86" cy="82" r="3" fill="#1d1915"/>
+          <path d="M76 91 q4 4 8 0" fill="none" stroke="#1d1915" stroke-width="2" stroke-linecap="round"/>
+          <!-- corona de azahar -->
+          <g fill="#f6f0e2" stroke="#1d1915" stroke-width="1.8">
+            <circle cx="80" cy="50" r="6"/><circle cx="71" cy="55" r="5"/><circle cx="89" cy="55" r="5"/>
+          </g>
+          <circle cx="80" cy="50" r="2.5" fill="#e8a92b" stroke="#1d1915" stroke-width="1.2"/>
+        </g>
+      </svg></span>
+      <h3>Azahar</h3>
+      <p>Una hadita de flor de naranjo. Lo más fairycore, y la flor de Murcia.</p>
+    </button>
+
+    <!-- 2. Fresa con patas -->
+    <button class="carta" type="button" aria-pressed="false" data-nombre="Fresi, la fresa con patas">
+      <span class="sello" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#f6f0e2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="lamina"><svg viewBox="0 0 160 168" role="img" aria-label="Fresa con patitas y sombrero de hojas">
+        <rect width="160" height="168" fill="#2d6a46"/>
+        <path d="M0 132 C40 118 120 118 160 132 L160 168 L0 168 Z" fill="#1f4d33" stroke="#1d1915" stroke-width="2.5"/>
+        <g class="bailar">
+          <path d="M70 128 l-6 18 h-10 M90 128 l6 18 h10" fill="none" stroke="#1d1915" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M80 50 C112 50 124 76 112 104 C104 122 92 132 80 132 C68 132 56 122 48 104 C36 76 48 50 80 50 Z" fill="#c0321f" stroke="#1d1915" stroke-width="2.8"/>
+          <g fill="#f6f0e2" stroke="#1d1915" stroke-width="1"><ellipse cx="60" cy="74" rx="2.4" ry="3.4"/><ellipse cx="100" cy="74" rx="2.4" ry="3.4"/><ellipse cx="66" cy="106" rx="2.4" ry="3.4"/><ellipse cx="94" cy="106" rx="2.4" ry="3.4"/><ellipse cx="80" cy="118" rx="2.4" ry="3.4"/><ellipse cx="56" cy="92" rx="2.4" ry="3.4"/><ellipse cx="104" cy="92" rx="2.4" ry="3.4"/></g>
+          <circle cx="72" cy="86" r="3.4" fill="#1d1915"/><circle cx="88" cy="86" r="3.4" fill="#1d1915"/>
+          <path d="M75 96 q5 5 10 0" fill="none" stroke="#1d1915" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- sombrero de hojas -->
+          <path d="M80 54 L60 40 L72 56 L52 54 L74 62 L80 52 L86 62 L108 54 L88 56 L100 40 Z" fill="#2d6a46" stroke="#1d1915" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M80 52 C80 42 84 34 90 30" fill="none" stroke="#1d1915" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg></span>
+      <h3>Fresi</h3>
+      <p>Una fresa con patitas y sombrero de hojas. La más tontorrona y achuchable.</p>
+    </button>
+
+    <!-- 3. Abubilla -->
+    <button class="carta" type="button" aria-pressed="false" data-nombre="Bubi, la abubilla">
+      <span class="sello" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#f6f0e2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="lamina"><svg viewBox="0 0 160 168" role="img" aria-label="Abubilla redondita con la cresta abierta">
+        <rect width="160" height="168" fill="#c0321f"/>
+        <rect x="70" y="140" width="110" height="16" rx="8" fill="#e8a92b" stroke="#1d1915" stroke-width="2.5"/>
+        <path d="M20 138 C50 128 90 128 140 138" fill="none" stroke="#1d1915" stroke-width="4" stroke-linecap="round"/>
+        <g class="bailar">
+          <!-- cresta en abanico -->
+          <g fill="#e8a92b" stroke="#1d1915" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M72 62 L52 30 L66 58 Z"/><path d="M76 58 L66 22 L74 56 Z"/><path d="M80 56 L82 18 L84 56 Z"/><path d="M84 58 L98 24 L88 58 Z"/>
+          </g>
+          <path d="M52 30 l4 6 M66 22 l2 7 M82 18 l0 7 M98 24 l-3 7" stroke="#1d1915" stroke-width="4" stroke-linecap="round"/>
+          <!-- cuerpo -->
+          <path d="M48 96 C48 66 72 56 88 60 C110 64 122 84 118 104 C114 124 94 134 76 132 C58 130 48 116 48 96 Z" fill="#e8a92b" stroke="#1d1915" stroke-width="2.8"/>
+          <!-- ala a rayas -->
+          <path d="M80 96 C96 88 116 94 132 112 C118 124 96 126 84 116 Z" fill="#1d1915"/>
+          <path d="M94 100 l4 14 M106 102 l3 14 M118 106 l1 12" stroke="#f6f0e2" stroke-width="3.4" stroke-linecap="round"/>
+          <!-- pico largo -->
+          <path d="M52 86 C38 88 26 96 18 108" fill="none" stroke="#1d1915" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="64" cy="82" r="3.6" fill="#1d1915"/>
+          <path d="M70 130 l-2 12 M84 130 l0 12" stroke="#1d1915" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg></span>
+      <h3>Bubi</h3>
+      <p>Una abubilla, el pájaro de la huerta murciana. Animalito del bosque con cresta.</p>
+    </button>
+
+    <!-- 4. Caracol con casita -->
+    <button class="carta" type="button" aria-pressed="false" data-nombre="Casita, el caracol">
+      <span class="sello" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#f6f0e2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="lamina"><svg viewBox="0 0 160 168" role="img" aria-label="Caracol que lleva una casita de la huerta como concha">
+        <rect width="160" height="168" fill="#e8a92b"/>
+        <circle cx="34" cy="36" r="18" fill="#c0321f" stroke="#1d1915" stroke-width="2.5"/>
+        <path d="M0 134 C40 124 120 124 160 134 L160 168 L0 168 Z" fill="#2d6a46" stroke="#1d1915" stroke-width="2.5"/>
+        <g class="bailar">
+          <!-- cuerpo -->
+          <path d="M24 132 C22 118 32 112 44 114 L118 120 C128 122 132 128 128 134 Z" fill="#f6f0e2" stroke="#1d1915" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M34 116 C32 100 26 92 22 86 M42 115 C44 100 42 92 40 84" fill="none" stroke="#1d1915" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="22" cy="84" r="4" fill="#1d1915"/><circle cx="40" cy="82" r="4" fill="#1d1915"/>
+          <path d="M28 124 q4 3 8 0" fill="none" stroke="#1d1915" stroke-width="2" stroke-linecap="round"/>
+          <!-- la casita como concha -->
+          <rect x="62" y="80" width="54" height="40" fill="#f6f0e2" stroke="#1d1915" stroke-width="2.6"/>
+          <path d="M56 84 L89 46 L122 84 Z" fill="#c0321f" stroke="#1d1915" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="72" y="90" width="12" height="12" fill="#e8a92b" stroke="#1d1915" stroke-width="2"/>
+          <rect x="94" y="96" width="12" height="24" rx="6" fill="#1d1915"/>
+          <path d="M104 54 V40 h8 v24" fill="#f6f0e2" stroke="#1d1915" stroke-width="2.4"/>
+        </g>
+      </svg></span>
+      <h3>Casita</h3>
+      <p>Un caracol que lleva su casita a cuestas. Despacito pero siempre sale: la constancia.</p>
+    </button>
+  </div>
+
+  <h2>El nombre de la app</h2>
+  <p class="sub">Puedes marcar varios.</p>
+  <div class="nombres" id="nombres">
+    <button class="nombre" type="button" aria-pressed="false"><div><strong>Azahar</strong><span>La flor de Murcia. Corto, bonito y con olor a primavera.</span></div><i class="marca" aria-hidden="true"></i></button>
+    <button class="nombre" type="button" aria-pressed="false"><div><strong>Florecer</strong><span>Lo que le pasa al valle cada vez que salís a correr.</span></div><i class="marca" aria-hidden="true"></i></button>
+    <button class="nombre" type="button" aria-pressed="false"><div><strong>Kilómetros en flor</strong><span>Dice exactamente lo que hace la app.</span></div><i class="marca" aria-hidden="true"></i></button>
+    <button class="nombre" type="button" aria-pressed="false"><div><strong>La huerta de las dos</strong><span>Vuestro rincón compartido, de Madrid a Granada pasando por Murcia.</span></div><i class="marca" aria-hidden="true"></i></button>
+    <button class="nombre" type="button" aria-pressed="false"><div><strong>Baraja de la huerta</strong><span>Como el mundo visual: cada carrera, una carta.</span></div><i class="marca" aria-hidden="true"></i></button>
+  </div>
+
+  <p class="elegido" id="elegido" aria-live="polite">Aún no has marcado ninguna.</p>
+</main>
+<script>
+  const resumen = () => {
+    const c = [...document.querySelectorAll('.carta[aria-pressed="true"]')].map(b => b.dataset.nombre);
+    const n = [...document.querySelectorAll('.nombre[aria-pressed="true"] strong')].map(s => s.textContent);
+    const el = document.getElementById('elegido');
+    if (!c.length && !n.length) { el.textContent = 'Aún no has marcado ninguna.'; return; }
+    el.innerHTML = '';
+    if (c.length) { el.append('Compañera: '); const b = document.createElement('b'); b.textContent = c.join(', '); el.append(b, '. '); }
+    if (n.length) { el.append('Nombre: '); const b = document.createElement('b'); b.textContent = n.join(', '); el.append(b, '.'); }
+  };
+  document.querySelectorAll('.carta, .nombre').forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); resumen();
+  }));
+</script>
+</body>
+</html>

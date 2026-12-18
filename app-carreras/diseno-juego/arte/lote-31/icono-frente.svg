@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g id="icono">
+<path d="M32 63L33 39Q33 34 39 34L56 35L59 49Q61 52 72 54Q82 55 81 66Q79 72 73 72H39Q30 72 32 63Z" fill="#B5E3CC" stroke="#4A2832"/>
+<path d="M33 43L57 43L56 35L34 35Z" fill="#7FB06A" stroke="#4A2832"/>
+<path d="M32 63Q60 66 81 63Q82 73 71 73H39Q30 72 32 63Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M65 64Q66 54 75 55Q81 56 81 63Z" fill="#D4C6F0" stroke="#4A2832"/>
+<path d="M52 48L61 45M55 54L65 50" fill="none" stroke="#4A2832"/>
+<path d="M54 38C25 30 55 15 56 34C68 14 82 40 56 38Z" fill="#EE6F87" stroke="#4A2832"/>
+<ellipse cx="55" cy="36" rx="4" ry="4" fill="#EBB574" stroke="#4A2832"/>
+<rect x="38" y="48" width="10" height="10" rx="3" fill="#FCE0B8" stroke="#4A2832"/>
+</g>
+</svg>

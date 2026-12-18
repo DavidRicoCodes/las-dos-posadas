@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" preserveAspectRatio="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<pattern id="tablas" width="144" height="44" patternUnits="userSpaceOnUse" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="144" height="44" rx="0" fill="#EBB574" stroke="none" />
+<path d="M0 2H144V6Q61 4 0 6M0 24H144V27H0" fill="#C4874D" stroke="none" />
+<path d="M0 2Q57 3 144 2 M0 24Q80 23 144 24 M30 2L27 24 M107 24L110 44 M107 0V2" fill="none" stroke="#4A2832" />
+<path d="M47 13Q75 8 95 13Q67 11 47 13 M12 35Q37 31 68 35Q23 34 12 35" fill="#C4874D" stroke="none" />
+<ellipse cx="114" cy="15" rx="6" ry="1.6" fill="#C4874D" stroke="none"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="360" height="280" rx="0" fill="url(#tablas)" stroke="none" />
+</svg>

@@ -1,0 +1,31 @@
+package posadas.app.ui.tema
+
+import androidx.compose.ui.graphics.Color
+
+// Único sitio con hex. Ver ESTILO.md §2.
+val Linea = Color(0xFF4A2832)
+val Texto = Color(0xFF3A1F2B)
+val TextoSuave = Color(0xFF6E4A50)
+val Grafito = Color(0xFF9A878B)
+val Papel = Color(0xFFFFF5E3)
+val Bandeja = Color(0xFFF6E3C3)
+val Miel = Color(0xFFEBB574)
+val MielSombra = Color(0xFFC4874D)
+val CieloAlto = Color(0xFFF7B9A1)
+val CieloBajo = Color(0xFFFCE0B8)
+val Hierba = Color(0xFFA9D08A)
+val HierbaSombra = Color(0xFF7FB06A)
+val Mei = Color(0xFFB5E3CC)
+val MeiSombra = Color(0xFF7FC4A3)
+val MeiTexto = Color(0xFF1F6B4E)
+val Cristina = Color(0xFFD4C6F0)
+val CristinaSombra = Color(0xFFA894D8)
+val CristinaTexto = Color(0xFF5A43A3)
+val Moneda = Color(0xFFFFD25A)
+val MonedaCanto = Color(0xFFE0A23A)
+val Corazon = Color(0xFFEE6F87)
+val Colorete = Color(0xFFF4A3A0)
+val Lengua = Color(0xFFEE8A9A)
+val Melocoton = Color(0xFFFFB574)
+val MelocotonSombra = Color(0xFFD9803F)
+val Cereza = Color(0xFFB4475A)

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_bellotas" patternUnits="userSpaceOnUse" width="136" height="128">
+<rect x="0" y="0" width="136" height="128" rx="0" fill="#E8EBCB" stroke="none"/>
+<g opacity="0.42">
+<g transform="translate(34 32)">
+<g transform="rotate(22)">
+<path d="M-11 -3Q0 -25 11 -3Z" fill="#C4874D" stroke="none"/>
+<path d="M-10 -2H10Q10 10 0 16Q-11 8 -10 -2" fill="#EBB574" stroke="none"/>
+</g>
+</g>
+<g transform="translate(102 96)">
+<g transform="rotate(-19)">
+<path d="M0 21Q-9 16 -6 10Q-20 1 -10 -3Q-16 -12 -6 -11Q0 -29 6 -11Q16 -12 10 -3Q20 2 6 10Z" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+</g>
+</pattern>
+</svg>

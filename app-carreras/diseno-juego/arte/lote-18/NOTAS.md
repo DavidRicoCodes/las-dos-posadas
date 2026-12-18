@@ -1,0 +1,3 @@
+# Notas de edición
+
+La paleta se extrajo de los SVG de los lotes 0 a 17, incluidas las maquetas. No incluye los colores que introduce el renderizado por suavizado de contornos. Los pelajes configurables se recogen por separado. La luz desde la izquierda es la convención propuesta para lo siguiente, no una garantía de que cada dibujo anterior la aplique por igual. Las propuestas de contrato están en PROPUESTAS.md. El contrato original sigue intacto.

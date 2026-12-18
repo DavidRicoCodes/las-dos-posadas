@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g id="icono">
+<g transform="translate(6 5)">
+<path d="M8 6L28 5Q27 11 32 14L33 30Q33 36 27 36H9Q3 36 3 31L4 14Q9 11 8 6Z" fill="#F6E3C3" stroke="#4A2832"/>
+<rect x="5" y="2" width="26" height="7" rx="2" fill="#C4874D" stroke="#4A2832"/>
+</g>
+<g transform="translate(24 28)">
+<path d="M0 4C-10 -2 -3 -7 0 -3C4 -7 9 -2 0 4" fill="#C4874D" stroke="none"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La posada · acuarela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cedarville+Cursive&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F3F2EA;
+  --papel-claro:#FAF9F3;
+  --tinta:#33292B;
+  --tinta-suave:#5B5052;
+  --grafito:#8A8885;
+  --verde-savia:#3F6E3E;
+  --verde-hondo:#2C5230;
+  --cobalto:#3F72B5;
+  --rosa:#C9566A;
+  --ocre:#D9A441;
+  --mano:"Cedarville Cursive", cursive;
+  --fell:"IM Fell English", Georgia, serif;
+  --texto:"Alegreya Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--texto);
+  color:var(--tinta);
+  background:var(--papel);
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:#F0D88E;color:var(--tinta)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2.5px solid var(--cobalto);outline-offset:3px;border-radius:8px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+.app{position:relative;height:100%;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:var(--papel)}
+
+/* ---------- cabecera ---------- */
+.cabecera{position:relative;z-index:2;padding:10px 18px 4px}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+h1{font-family:var(--fell);font-weight:400;font-size:31px;line-height:1;letter-spacing:-.01em}
+.monedero{display:flex;align-items:center;gap:6px;min-height:48px;padding-right:2px}
+.monedero svg{width:34px;height:34px;flex:none;transform-origin:50% 50%}
+.monedero span{font-family:var(--fell);font-size:29px;line-height:1;font-variant-numeric:lining-nums tabular-nums;min-width:3ch;text-align:right}
+.monedero.late svg{animation:late .55s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes late{40%{transform:scale(1.22) rotate(-8deg)}100%{transform:none}}
+.progreso{margin-top:2px}
+.progreso p{font-size:15.5px;line-height:1.3;color:var(--tinta-suave)}
+.progreso b{color:var(--tinta);font-weight:700}
+.barra-km{display:flex;align-items:center;gap:8px;margin-top:3px}
+.barra-km svg.pista{flex:1;height:18px;display:block}
+.barra-km svg.puertita{width:20px;height:22px;flex:none}
+
+/* ---------- escena ---------- */
+.escena-caja{position:relative;flex:1;min-height:0}
+.escena{display:block;width:100%;height:100%}
+.escena .l{filter:url(#lavado);mix-blend-mode:multiply}
+.escena .lc{filter:url(#lavadoChico);mix-blend-mode:multiply}
+.escena .t{filter:url(#tinta);fill:none;stroke:var(--tinta);stroke-linecap:round;stroke-linejoin:round}
+.escena .lp{filter:url(#lapiz);fill:none;stroke:#7C7A77;stroke-linecap:round;stroke-linejoin:round}
+.mano{font-family:var(--mano);fill:var(--tinta)}
+.tocable{cursor:pointer;outline:none}
+.tocable .aro{opacity:0;transition:opacity .2s}
+.tocable:focus-visible .aro{opacity:1}
+.flota{transform-box:fill-box;transform-origin:50% 100%}
+.corazon-sube{animation:sube 3.6s ease-out infinite;opacity:0}
+.corazon-sube:nth-of-type(2){animation-delay:1.2s}
+.corazon-sube:nth-of-type(3){animation-delay:2.4s}
+@keyframes sube{0%{opacity:0;transform:translate(0,8px) scale(.6)}18%{opacity:1}100%{opacity:0;transform:translate(4px,-30px) scale(1)}}
+.mece{animation:mece 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes mece{50%{transform:translateY(-2.5px) rotate(-1.5deg)}}
+.brilla{animation:brilla 2.8s ease-in-out infinite}
+@keyframes brilla{0%,62%,100%{opacity:0}76%{opacity:1}}
+#lampara,#luz,#corazonesBocadillo{opacity:0}
+#rodeo{stroke-dasharray:240;stroke-dashoffset:240}
+
+/* ---------- pie ---------- */
+.pie{position:relative;z-index:2;padding:4px 14px 8px;padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.aviso{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:6px 12px 6px 6px;text-align:left;
+  background:var(--papel-claro);border-radius:3px 7px 4px 6px;
+  box-shadow:0 1px 1.5px rgba(51,41,43,.14),0 4px 10px -4px rgba(51,41,43,.22)}
+.aviso .vineta{width:46px;height:46px;flex:none}
+.aviso b{display:block;font-size:16px;font-weight:700;line-height:1.2}
+.aviso small{display:block;font-size:14.5px;line-height:1.25;color:var(--tinta-suave)}
+.aviso .clip{position:absolute;right:14px;top:-9px;width:14px;height:30px}
+.aviso:active{transform:translateY(1px)}
+
+.correr{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;
+  font-family:var(--fell);font-size:23px;color:#F8F6EE;letter-spacing:.005em}
+.correr .mancha{position:absolute;inset:-3px -2px;width:calc(100% + 4px);height:calc(100% + 6px);z-index:-1}
+.correr svg.icono{width:30px;height:30px}
+.correr:active{transform:translateY(1px) scale(.995)}
+.correr:focus-visible{border-radius:14px}
+
+.barra{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding-top:6px}
+.barra::before{content:"";position:absolute;left:4px;right:4px;top:0;height:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 370 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.4 C70 2 140 4.6 200 3 S320 2 369 3.6' stroke='%2333292B' stroke-width='1.1' fill='none' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.barra button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;font-size:13.5px;color:var(--tinta-suave);border-radius:10px}
+.barra button svg{width:32px;height:30px;position:relative;z-index:1}
+.barra button span{position:relative;z-index:1}
+.barra button[aria-current="page"]{color:var(--tinta);font-weight:700}
+.barra .toque{position:absolute;left:50%;top:5px;width:62px;height:34px;transform:translateX(-50%);z-index:0}
+
+/* ---------- hoja ---------- */
+.velo{position:absolute;inset:0;z-index:5;background:rgba(51,41,43,.34);opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{position:absolute;z-index:6;left:0;right:0;bottom:0;background:#F6F4EC;padding:26px 20px 18px;padding-bottom:max(18px,env(safe-area-inset-bottom));
+  transform:translateY(106%);visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s;
+  box-shadow:0 -10px 28px -12px rgba(51,41,43,.45)}
+.hoja.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1),visibility 0s}
+.hoja .borde{position:absolute;left:0;right:0;top:-11px;width:100%;height:12px;display:block}
+.hoja .cabeza{display:flex;gap:14px;align-items:center}
+.hoja .retrato{width:84px;height:84px;flex:none}
+.hoja h2{font-family:var(--fell);font-weight:400;font-size:27px;line-height:1.05;margin-bottom:6px}
+.hoja p{font-size:16px;line-height:1.42;color:var(--tinta-suave);max-width:34ch}
+.hoja .acciones{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.hoja .vale{position:relative;isolation:isolate;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fell);font-size:21px;color:#F8F6EE}
+.hoja .vale svg.moneda{width:26px;height:26px}
+.hoja .vale .mancha{position:absolute;inset:-3px -2px;width:calc(100% + 4px);height:calc(100% + 6px);z-index:-1}
+.hoja .vale[disabled]{opacity:.55;cursor:default}
+.hoja .ahora{min-height:48px;font-size:16px;color:var(--tinta-suave);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--grafito)}
+
+.moneda-vuela{position:fixed;z-index:9;left:0;top:0;width:26px;height:26px;pointer-events:none}
+.mas-feliz{position:fixed;z-index:8;left:0;top:0;display:flex;align-items:center;gap:2px;pointer-events:none;font-family:var(--fell);font-size:30px;color:var(--rosa);opacity:0}
+.mas-feliz svg{width:22px;height:20px}
+
+.papel{position:absolute;inset:0;z-index:7;pointer-events:none;mix-blend-mode:multiply;opacity:.3}
+.papel svg{width:100%;height:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-height:820px){
+  .cabecera{padding-top:8px}
+  h1{font-size:29px}
+  .pie{gap:7px}
+  .barra button{min-height:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .corazon-sube{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ MATERIAL COMÚN: filtros, monedas, personajes ============ -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Lavado de acuarela: borde ondulado, pigmento moteado, granulado y borde con pigmento acumulado -->
+    <filter id="lavado" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="3" result="r1"/>
+      <feDisplacementMap in="SourceGraphic" in2="r1" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="forma"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="2" seed="11" result="r2"/>
+      <feColorMatrix in="r2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 0.08" result="densidad"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="r3"/>
+      <feColorMatrix in="r3" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.3 0 0 0 0.3" result="grano"/>
+      <feComposite in="densidad" in2="grano" operator="arithmetic" k1="1" result="pigmento"/>
+      <feComposite in="forma" in2="pigmento" operator="in" result="cuerpo"/>
+      <feMorphology in="forma" operator="erode" radius="1.3" result="dentro"/>
+      <feComposite in="forma" in2="dentro" operator="out" result="borde"/>
+      <feColorMatrix in="borde" type="matrix" values=".7 0 0 0 0  0 .7 0 0 0  0 0 .74 0 0  0 0 0 .85 0" result="bordeOsc"/>
+      <feGaussianBlur in="bordeOsc" stdDeviation=".45" result="bordeS"/>
+      <feMerge><feMergeNode in="cuerpo"/><feMergeNode in="bordeS"/></feMerge>
+    </filter>
+    <filter id="lavadoChico" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="8" result="r1"/>
+      <feDisplacementMap in="SourceGraphic" in2="r1" scale="2" xChannelSelector="R" yChannelSelector="G" result="forma"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="2" result="r2"/>
+      <feColorMatrix in="r2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.3 0 0 0 0.22" result="densidad"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="r3"/>
+      <feColorMatrix in="r3" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 0.42" result="grano"/>
+      <feComposite in="densidad" in2="grano" operator="arithmetic" k1="1" result="pigmento"/>
+      <feComposite in="forma" in2="pigmento" operator="in" result="cuerpo"/>
+      <feMorphology in="forma" operator="erode" radius=".8" result="dentro"/>
+      <feComposite in="forma" in2="dentro" operator="out" result="borde"/>
+      <feColorMatrix in="borde" type="matrix" values=".72 0 0 0 0  0 .72 0 0 0  0 0 .76 0 0  0 0 0 .8 0" result="bordeOsc"/>
+      <feMerge><feMergeNode in="cuerpo"/><feMergeNode in="bordeOsc"/></feMerge>
+    </filter>
+    <filter id="lavadoCielo" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="21" result="r1"/>
+      <feDisplacementMap in="SourceGraphic" in2="r1" scale="16" xChannelSelector="R" yChannelSelector="G" result="forma"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="4" result="r2"/>
+      <feColorMatrix in="r2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.05" result="densidad"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="13" result="r3"/>
+      <feColorMatrix in="r3" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 0.25" result="grano"/>
+      <feComposite in="densidad" in2="grano" operator="arithmetic" k1="1" result="pigmento"/>
+      <feComposite in="forma" in2="pigmento" operator="in" result="cuerpo"/>
+      <feMorphology in="forma" operator="erode" radius="2" result="dentro"/>
+      <feComposite in="forma" in2="dentro" operator="out" result="borde"/>
+      <feColorMatrix in="borde" type="matrix" values=".74 0 0 0 0  0 .74 0 0 0  0 0 .78 0 0  0 0 0 .7 0" result="bordeOsc"/>
+      <feGaussianBlur in="bordeOsc" stdDeviation=".8" result="bordeS"/>
+      <feMerge><feMergeNode in="cuerpo"/><feMergeNode in="bordeS"/></feMerge>
+    </filter>
+    <filter id="difumina" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="rubor" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <filter id="tinta" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="lapiz" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="1" seed="1" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.7 -0.4" result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in" result="g"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="1" seed="7" result="m"/>
+      <feDisplacementMap in="g" in2="m" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- moneda: disco de ocre amarillo con una hoja acuñada -->
+    <symbol id="moneda" viewBox="0 0 24 24">
+      <g filter="url(#lavadoChico)"><circle cx="12" cy="12" r="9.4" fill="#E2A93C"/><path d="M6 9 C8 5 14 4 17 6" stroke="#F4D68A" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+      <g filter="url(#tinta)" fill="none" stroke="#33292B" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.4" stroke-width="1.15"/>
+        <circle cx="12" cy="12" r="6.5" stroke-width=".6" stroke-dasharray="1.2 1.6" opacity=".8"/>
+        <path d="M9.2 15 C9 11.2 11.4 8.8 15 8.9 C15 12.3 12.7 14.8 9.2 15 Z M9.2 15 L12.6 11.6" stroke-width=".85"/>
+      </g>
+    </symbol>
+    <symbol id="corazon" viewBox="0 0 20 18">
+      <g filter="url(#lavadoChico)"><path d="M10 16 C4 12 1.6 8.6 2 5.6 C2.5 2.6 6 1.4 8.2 3.6 L10 5.4 L11.8 3.6 C14 1.4 17.5 2.6 18 5.6 C18.4 8.6 16 12 10 16 Z" fill="#DE6A80"/></g>
+      <path d="M10 16 C4 12 1.6 8.6 2 5.6 C2.5 2.6 6 1.4 8.2 3.6 L10 5.4 L11.8 3.6 C14 1.4 17.5 2.6 18 5.6 C18.4 8.6 16 12 10 16 Z" fill="none" stroke="#33292B" stroke-width=".9" stroke-linejoin="round" filter="url(#tinta)"/>
+    </symbol>
+
+    <!-- ERIZO (coordenadas de la escena) -->
+    <g id="erizoArte">
+      <g fill="#F3F2EA"><ellipse cx="159" cy="384" rx="17" ry="13"/><path d="M144 384 C138 383.5 134.5 386.5 136 389.6 C137.6 392.4 143 392.4 147 390.4 Z"/><path d="M150 371 C150 358 164 351 175 357 C183 362 184 382 179.5 396 L164 396 C169 386 165 374 150 371 Z"/></g>
+      <g filter="url(#lavadoChico)" style="mix-blend-mode:multiply">
+        <ellipse cx="158" cy="396.5" rx="21" ry="3.6" fill="#D9A6A0"/>
+        <ellipse cx="159" cy="384" rx="17" ry="13" fill="#EBD2B0"/>
+        <path d="M144 384 C138 383.5 134.5 386.5 136 389.6 C137.6 392.4 143 392.4 147 390.4 Z" fill="#EBD2B0"/>
+        <path d="M150 371 C150 358 164 351 175 357 C183 362 184 382 179.5 396 L164 396 C169 386 165 374 150 371 Z" fill="#8C6A55"/>
+        <path d="M160 366 C166 361 174 362 178 368 C176 364 168 360 160 366 Z" fill="#5E4638"/>
+      </g>
+      <g filter="url(#rubor)"><circle cx="151.5" cy="387.5" r="3.2" fill="#EE9C9A" opacity=".75"/></g>
+      <g filter="url(#tinta)" fill="none" stroke="#33292B" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M150 371 C150 358 164 351 175 357 C183 362 184 382 179.5 396" stroke-width="1.15"/>
+        <path d="M150 371 C143 373 139 378 140 382 M147 390.4 C152 394 158 396 164 396" stroke-width="1"/>
+        <path d="M144 384 C138 383.5 134.5 386.5 136 389.6 C137.6 392.4 143 392.4 147 390.4" stroke-width="1"/>
+        <path d="M151 368 l-3 -5 M155 362.5 l-2.4 -6 M160 358.6 l-.4 -6.2 M166 355.6 l1.6 -6 M172 355.6 l3 -5.4 M177.4 358.6 l4.8 -4 M181 364.6 l5 -2.2 M182.6 371.6 l5.2 -.4 M182.6 378.6 l5.2 1 M182 386 l5 2.4 M181 392.6 l4.4 3" stroke-width=".95"/>
+        <path d="M158 367 l-1 -4 M164 363.6 l.8 -4.2 M170 362 l2 -4 M174.6 367.6 l3.4 -3 M176.6 375.6 l4 -1 M169 371 l2.4 -3 M177 384 l3.6 .6" stroke-width=".7" opacity=".85"/>
+        <circle cx="155.5" cy="373" r="2.6" fill="#EBD2B0" stroke-width=".9"/>
+        <path d="M141.4 391.2 q2 1.5 4 0" stroke-width=".85"/>
+        <path d="M150 396 h4 M160 396 h4" stroke-width="1.6"/>
+      </g>
+      <circle cx="135.6" cy="388.4" r="1.7" fill="#33292B"/>
+      <circle cx="147.6" cy="381" r="1.9" fill="#33292B"/><circle cx="148.3" cy="380.3" r=".6" fill="#FAF9F3"/>
+    </g>
+
+    <!-- ARDILLA (Cristina) -->
+    <g id="ardillaArte">
+      <g filter="url(#lavadoChico)" style="mix-blend-mode:multiply">
+        <path d="M332 395 C352 398 365 384 363 364 C361 348 347 343 347 330 C347 318 357 312 364 319 C359 300 333 302 332 324 C331 342 348 350 346 366 C345 378 338 383 332 384 Z" fill="#CD7440"/>
+        <path d="M349 318 C352 312 358 312 360 316" stroke="#E7A779" stroke-width="2" fill="none"/>
+        <path fill-rule="evenodd" d="M300 396 C296 378 304 362 318 361 C332 362 340 378 336 396 Z M309 383 a9 11 0 1 0 18 0 a9 11 0 1 0 -18 0 Z" fill="#D27A45"/>
+        <path fill-rule="evenodd" d="M299 346 a17 15 0 1 0 34 0 a17 15 0 1 0 -34 0 Z M306 352.5 a8 5.2 0 1 0 16 0 a8 5.2 0 1 0 -16 0 Z" fill="#D27A45"/>
+        <path d="M302 338 C300 330 300 322 303 316 C308 322 311 328 311 333 Z M330 338 C332 330 332 322 329 316 C324 322 321 328 321 333 Z" fill="#C46A38"/>
+        <path d="M305 334 C304 329 304 325 305 322 C307 325 308 328 308 331 Z M327 334 C328 329 328 325 327 322 C325 325 324 328 324 331 Z" fill="#EFA9A0"/>
+        <path d="M324 330 L331 325 L331 333 Z M324 330 L317 326 L318 333 Z" fill="#A48BD0"/>
+        <path d="M310 371 C310 366 322 366 322 371 Z" fill="#8A5A3A"/>
+        <path d="M311 371 C311 379 321 379 321 371 Z" fill="#E0A94A"/>
+      </g>
+      <g filter="url(#rubor)"><circle cx="304.5" cy="351" r="3.3" fill="#EE9C9A" opacity=".8"/><circle cx="327.5" cy="351" r="3.3" fill="#EE9C9A" opacity=".8"/></g>
+      <g filter="url(#tinta)" fill="none" stroke="#33292B" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M332 395 C352 398 365 384 363 364 C361 348 347 343 347 330 C347 318 357 312 364 319 C359 300 333 302 332 324 C331 342 348 350 346 366 C345 378 338 383 332 384" stroke-width="1.1"/>
+        <path d="M300 396 C296 378 304 362 318 361 C332 362 340 378 336 396" stroke-width="1.1"/>
+        <ellipse cx="316" cy="346" rx="17" ry="15" stroke-width="1.1"/>
+        <path d="M302 338 C300 330 300 322 303 316 C308 322 311 328 311 333 M330 338 C332 330 332 322 329 316 C324 322 321 328 321 333" stroke-width="1"/>
+        <path d="M303 316 l-1.6 -3.2 M303 316 l.4 -3.6 M329 316 l1.6 -3.2 M329 316 l-.4 -3.6" stroke-width=".9"/>
+        <path d="M324 330 L331 325 L331 333 Z M324 330 L317 326 L318 333 Z" stroke-width=".8"/>
+        <path d="M313.6 354.6 q2.4 1.8 4.8 0" stroke-width=".9"/>
+        <path d="M310 371 C310 366 322 366 322 371 Z M311 371 C311 379 321 379 321 371 M316 366 v-3" stroke-width=".9"/>
+        <path d="M308 376 c-3 -1 -4 -4 -1 -6 M324 376 c3 -1 4 -4 1 -6" stroke-width=".9"/>
+        <path d="M304 396 h7 M325 396 h7" stroke-width="1.7"/>
+      </g>
+      <path d="M314.4 350 h3.2 l-1.6 2 Z" fill="#33292B"/>
+      <circle cx="309" cy="345" r="2.1" fill="#33292B"/><circle cx="309.7" cy="344.3" r=".65" fill="#FAF9F3"/>
+      <circle cx="323" cy="345" r="2.1" fill="#33292B"/><circle cx="323.7" cy="344.3" r=".65" fill="#FAF9F3"/>
+    </g>
+
+    <!-- huecos de las habitaciones en la lona (coordenadas de la zapatilla de Mei; la de Cristina es su espejo) -->
+    <mask id="huecosMei" maskUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="560">
+      <rect x="-20" y="-20" width="440" height="560" fill="#fff"/>
+      <path d="M24 236 V128 Q24 110 42 110 H84 Q102 110 102 128 V236 Z" fill="#000"/>
+      <path d="M24 398 V268 Q24 250 42 250 H94 Q112 250 112 268 V398 Z" fill="#000"/>
+      <path d="M122 398 V318 Q122 302 138 302 C156 304 170 318 176 340 C180 358 181 380 180 398 Z" fill="#000"/>
+    </mask>
+    <mask id="huecosCri" maskUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="560">
+      <rect x="-20" y="-20" width="440" height="560" fill="#fff"/>
+      <path d="M24 236 V128 Q24 110 42 110 H84 Q102 110 102 128 V236 Z" fill="#000"/>
+      <path d="M24 398 V268 Q24 250 42 250 H94 Q112 250 112 268 V398 Z" fill="#000"/>
+    </mask>
+    <clipPath id="clipCasco"><path d="M10 100 C40 91 86 89 112 98 C116 160 120 228 130 278 C154 284 182 300 192 338 C198 362 198 394 193 406 L8 406 C4 360 4 220 10 100 Z"/></clipPath>
+    <clipPath id="cAM"><path d="M24 236 V128 Q24 110 42 110 H84 Q102 110 102 128 V236 Z"/></clipPath>
+    <clipPath id="cBM"><path d="M24 398 V268 Q24 250 42 250 H94 Q112 250 112 268 V398 Z"/></clipPath>
+    <clipPath id="cCM"><path d="M122 398 V318 Q122 302 138 302 C156 304 170 318 176 340 C180 358 181 380 180 398 Z"/></clipPath>
+    <clipPath id="cAC"><path d="M366 236 V128 Q366 110 348 110 H306 Q288 110 288 128 V236 Z"/></clipPath>
+    <clipPath id="cBC"><path d="M366 398 V268 Q366 250 348 250 H296 Q278 250 278 268 V398 Z"/></clipPath>
+    <mask id="nubes" maskUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="360">
+      <rect x="-20" y="-20" width="440" height="360" fill="#fff"/>
+      <path d="M232 52 C234 40 250 36 258 44 C264 34 284 36 286 48 C298 46 304 58 294 64 C282 70 244 70 234 64 C226 62 226 54 232 52 Z" fill="#000"/>
+      <path d="M22 168 C24 158 38 156 44 162 C50 154 66 156 68 166 C78 166 80 176 72 180 C60 184 32 184 24 180 C18 176 18 170 22 168 Z" fill="#000"/>
+    </mask>
+    <linearGradient id="gradoCielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DC3DB"/>
+      <stop offset=".55" stop-color="#B9D4E4"/>
+      <stop offset="1" stop-color="#D6E4EA" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <header class="cabecera">
+    <div class="fila">
+      <h1>La posada</h1>
+      <div class="monedero" id="monedero" role="status" aria-live="polite" aria-label="240 monedas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#moneda"/></svg>
+        <span id="monedas" aria-hidden="true">240</span>
+      </div>
+    </div>
+    <div class="progreso">
+      <p><b>3,2 km</b> para abrir otra habitación</p>
+      <div class="barra-km" aria-hidden="true">
+        <svg class="pista" viewBox="0 0 320 18" preserveAspectRatio="none">
+          <path d="M4 5 C60 4 140 5.4 214 4.6 L216 13.6 C150 14.4 70 13 4 13.4 Z" fill="#8DB86C" filter="url(#lavadoChico)" style="mix-blend-mode:multiply"/>
+          <path d="M146 6 C176 5.4 196 6 214 5.6 L215 12.6 C196 13 176 12.4 148 12.8 Z" fill="#6E9F57" opacity=".55" filter="url(#lavadoChico)" style="mix-blend-mode:multiply"/>
+          <path d="M3 3.5 C110 2.8 210 4 316 3.4 L316.6 14.4 C210 15 110 14 3 14.6 Z" fill="none" stroke="#7C7A77" stroke-width="1" stroke-dasharray="4 3" filter="url(#lapiz)"/>
+          <path d="M3.5 4 V14" stroke="#33292B" stroke-width="1.1" filter="url(#tinta)"/>
+        </svg>
+        <svg class="puertita" viewBox="0 0 20 22">
+          <g filter="url(#lapiz)" fill="none" stroke="#6E6C69" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21 V9 C3 2 17 2 17 9 V21 Z"/><path d="M10 3.6 V21" stroke-dasharray="2 2"/><path d="M1 21 H19"/>
+          </g>
+          <circle cx="13" cy="13" r="1.1" fill="#6E6C69"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="escena-caja">
+    <svg class="escena" id="escena" viewBox="0 0 390 512" preserveAspectRatio="xMidYMid meet" role="group"
+      aria-label="Las dos zapatillas-posada en un prado pintado a la acuarela. La de Mei, verde menta, tiene la habitación de la gatita, un erizo que piensa en una lámpara y una habitación cerrada, dibujada a lápiz. La de Cristina, lavanda, tiene la habitación de la ardillita y la de una liebre feliz junto a su estantería, con una bolsita de monedas encima. Abajo, en la puerta, espera un ratoncito con su maleta.">
+
+      <!-- CIELO: lavado graduado con nubes en reserva -->
+      <g style="filter:url(#lavadoCielo);mix-blend-mode:multiply">
+        <path mask="url(#nubes)" d="M-10 10 C60 18 120 4 190 12 C260 20 330 6 400 14 V300 C340 290 300 310 250 302 C200 294 150 314 100 304 C60 298 20 308 -10 302 Z" fill="url(#gradoCielo)"/>
+      </g>
+      <g class="l" opacity=".45"><path d="M-10 238 C70 226 140 246 200 236 C270 226 330 244 400 232 V318 C330 326 250 312 190 322 C120 330 60 316 -10 322 Z" fill="#F4DCA2"/></g>
+      <!-- colinas lejanas -->
+      <g class="l"><path d="M-10 392 C50 374 110 388 160 380 C220 372 280 388 330 376 C360 370 380 376 400 374 V438 H-10 Z" fill="#C7DAA8"/></g>
+      <g class="l" opacity=".8"><path d="M196 384 C214 370 232 372 244 382 C236 386 210 388 196 384 Z" fill="#9DBB84"/></g>
+
+      <!-- tendedero entre las dos lengüetas -->
+      <g class="lc">
+        <path d="M156 86 h8 v10 c0 3 2 4 6 4 c3 0 3.4 6 0 6 h-10 c-3 0 -4 -2 -4 -5 Z" fill="#8FC9B4"/>
+        <path d="M222 89 h8 v10 c0 3 2 4 6 4 c3 0 3.4 6 0 6 h-10 c-3 0 -4 -2 -4 -5 Z" fill="#B3A3DD"/>
+        <path d="M188 92 h14 v13 l-3 -2 l-4 2 l-4 -2 l-3 2 Z" fill="#E6B66A"/>
+      </g>
+      <g class="t">
+        <path d="M121 73 Q195 108 269 73" stroke-width=".9"/>
+        <path d="M156 86 h8 v10 c0 3 2 4 6 4 c3 0 3.4 6 0 6 h-10 c-3 0 -4 -2 -4 -5 Z M156 89 h8" stroke-width=".9"/>
+        <path d="M222 89 h8 v10 c0 3 2 4 6 4 c3 0 3.4 6 0 6 h-10 c-3 0 -4 -2 -4 -5 Z M222 92 h8" stroke-width=".9"/>
+        <path d="M188 92 h14 v13 l-3 -2 l-4 2 l-4 -2 l-3 2 Z M188 97 h14" stroke-width=".9"/>
+        <path d="M159 82 v6 M161 82 v6 M225 85 v6 M227 85 v6 M193 89 v5 M197 89 v5" stroke-width="1.2"/>
+      </g>
+
+      <!-- ===== ZAPATILLA DE MEI (la de Cristina se dibuja como su espejo en el script) ===== -->
+      <g id="cascoMei">
+        <g filter="url(#tinta)" fill="#F3F2EA">
+          <path d="M99 100 L103 80 C104 73 110 70 117 71 L129 74 C135 76 137 81 135 87 L127 108 Z"/>
+          <path d="M10 100 C40 91 86 89 112 98 C116 160 120 228 130 278 C154 284 182 300 192 338 C198 362 198 394 193 406 L8 406 C4 360 4 220 10 100 Z"/>
+          <path d="M3 404 H194 C201 407 202 428 195 434 H8 C1 431 0 409 3 404 Z"/>
+        </g>
+        <g class="l"><path data-c="lengua" d="M99 100 L103 80 C104 73 110 70 117 71 L129 74 C135 76 137 81 135 87 L127 108 Z" fill="#78B8A2"/></g>
+        <g class="l"><g data-m="huecos" mask="url(#huecosMei)">
+          <path data-c="lona" d="M10 100 C40 91 86 89 112 98 C116 160 120 228 130 278 C154 284 182 300 192 338 C198 362 198 394 193 406 L8 406 C4 360 4 220 10 100 Z" fill="#8CC9B2"/>
+          <g clip-path="url(#clipCasco)"><g filter="url(#difumina)">
+            <ellipse data-c="lonaHonda" cx="40" cy="380" rx="70" ry="56" fill="#5C9F8E" opacity=".55"/>
+            <ellipse data-c="lonaHonda" cx="160" cy="336" rx="34" ry="26" fill="#5C9F8E" opacity=".4"/>
+            <ellipse data-c="lonaFria" cx="20" cy="200" rx="26" ry="70" fill="#7FB3C9" opacity=".45"/>
+            <ellipse data-c="lonaLuz" cx="70" cy="104" rx="70" ry="18" fill="#D2EADB" opacity=".9"/>
+          </g></g>
+        </g></g>
+        <g class="l">
+          <path data-c="raya" d="M5 409 H197 L197.5 415 H4 Z" fill="#DB8E8E"/>
+          <path d="M3 404 H194 C201 407 202 428 195 434 H8 C1 431 0 409 3 404 Z" fill="#ECE7DA" opacity=".7"/>
+        </g>
+        <g class="lp" stroke-width=".8" opacity=".75">
+          <path d="M14 98 C44 88 90 87 114 95 M126 274 C150 280 178 296 190 334"/>
+          <path d="M6 330 C4 260 6 180 12 104"/>
+        </g>
+        <g class="t">
+          <path d="M10 100 C40 91 86 89 112 98 C116 160 120 228 130 278 C154 284 182 300 192 338 C198 362 198 394 193 406 M8 406 C4 360 4 220 10 100" stroke-width="1.35"/>
+          <path d="M12 111 C42 102 86 100 113 109" stroke-width=".9"/>
+          <path d="M14 116 C44 107 86 105 113 114" stroke-width=".6" stroke-dasharray="2.4 2.6" opacity=".8"/>
+          <path d="M99 100 L103 80 C104 73 110 70 117 71 L129 74 C135 76 137 81 135 87 L131 98" stroke-width="1.15"/>
+          <path d="M106 84 C108 78 114 76 128 79" stroke-width=".6" stroke-dasharray="2.4 2.6" opacity=".8"/>
+          <path d="M3 404 H194 C201 407 202 428 195 434 H8 C1 431 0 409 3 404 Z" stroke-width="1.3"/>
+          <path d="M5 409 H197 M4 415 H198" stroke-width=".7"/>
+          <path d="M183 404 C190 390 193 372 190 350" stroke-width=".9"/>
+          <path d="M186 396 l5 -2 M188 386 l5 -1 M189 376 l5 0 M189 366 l5 1 M188 357 l4 2" stroke-width=".55" opacity=".8"/>
+          <path d="M120 290 C142 294 166 304 178 322" stroke-width=".6" stroke-dasharray="2.4 2.6" opacity=".7"/>
+          <path d="M107 124 l14 -3 M108 148 l14 -2 M110 172 l14 -2 M111 196 l14 -1 M113 220 l14 -1 M116 244 l14 0" stroke-width="2.6" stroke="#33292B"/>
+          <path d="M107 124 l14 -3 M108 148 l14 -2 M110 172 l14 -2 M111 196 l14 -1 M113 220 l14 -1 M116 244 l14 0" stroke-width="1.2" stroke="#FAF9F3"/>
+          <path d="M120 104 C112 94 104 98 110 104 C114 108 120 106 120 104 C126 96 136 98 130 104 C126 108 120 106 120 104 M118 106 C116 116 112 124 114 132 M122 106 C126 116 130 122 128 130" stroke-width="1"/>
+        </g>
+        <g fill="#FAF9F3" stroke="#33292B" stroke-width=".9" filter="url(#tinta)">
+          <circle cx="107" cy="124" r="2.6"/><circle cx="108" cy="148" r="2.6"/><circle cx="110" cy="172" r="2.6"/>
+          <circle cx="111" cy="196" r="2.6"/><circle cx="113" cy="220" r="2.6"/><circle cx="116" cy="244" r="2.6"/>
+        </g>
+      </g>
+
+      <!-- puerta en la puntera de Cristina -->
+      <g class="lc">
+        <path d="M226 404 V364 Q226 348 238 348 Q250 348 250 364 V404 Z" fill="#B9694E"/>
+        <path d="M232 362 a6 6 0 0 1 12 0 Z" fill="#F2D488"/>
+        <circle cx="258" cy="352" r="9" fill="#F7DE95" opacity=".9"/>
+        <path d="M255 349 h6 l-1 8 h-4 Z" fill="#F0C460"/>
+      </g>
+      <g class="t">
+        <path d="M226 404 V364 Q226 348 238 348 Q250 348 250 364 V404" stroke-width="1.2"/>
+        <path d="M232 362 a6 6 0 0 1 12 0 Z M238 356 v6" stroke-width=".8"/>
+        <path d="M234 368 V404 M242 368 V404" stroke-width=".6" opacity=".75"/>
+        <path d="M252 342 h6 v7 M255 349 h6 l-1 8 h-4 Z" stroke-width=".9"/>
+      </g>
+      <circle cx="245.5" cy="386" r="1.6" fill="#33292B"/>
+      <!-- peldaños -->
+      <g class="lc">
+        <path d="M232 418 H254 V406 H232 Z M228 428 H256 V418 H228 Z M222 439 H260 V428 H222 Z" fill="#C9965F"/>
+      </g>
+      <g class="t" stroke-width="1">
+        <path d="M232 418 H254 V406 H232 Z M228 428 H256 V418 H228 Z M222 439 H260 V428 H222 Z"/>
+        <path d="M240 406 v12 M236 418 v10 M246 418 v10 M231 428 v11 M241 428 v11 M251 428 v11" stroke-width=".55" opacity=".7"/>
+      </g>
+
+      <!-- ===== HABITACIONES DE MEI ===== -->
+      <!-- cerrada: todavía a lápiz -->
+      <g class="lp" stroke-width="1">
+        <path d="M24 236 V128 Q24 110 42 110 H84 Q102 110 102 128 V236 Z" stroke-dasharray="5 3.4"/>
+        <path d="M30 236 V218 H86 V236 M30 218 C30 210 44 208 48 214 M54 218 V212 H84 V218" />
+        <path d="M68 128 V156 H94 V128 Z M81 128 V156 M68 142 H94"/>
+        <path d="M24 226 H102" stroke-dasharray="3 3"/>
+        <path d="M34 140 l6 -6 M34 148 l12 -12 M34 156 l16 -16" stroke-width=".6" opacity=".6"/>
+      </g>
+      <g class="lc"><rect x="54" y="168" width="18" height="15" rx="3" fill="#E1AE4A"/></g>
+      <g class="t">
+        <path d="M57 168 V162 C57 155 69 155 69 162 V168" stroke-width="1.3"/>
+        <rect x="54" y="168" width="18" height="15" rx="3" stroke-width="1.1"/>
+        <path d="M63 174 v4" stroke-width="1.4"/>
+      </g>
+      <text class="mano" x="63" y="202" text-anchor="middle" font-size="16">por abrir</text>
+
+      <!-- la de Mei: la gatita -->
+      <g clip-path="url(#cBM)">
+        <g class="l">
+          <rect x="20" y="246" width="96" height="156" fill="#DCEDE1"/>
+          <rect x="20" y="386" width="96" height="16" fill="#CFA073"/>
+          <circle cx="46" cy="281" r="13" fill="#A9CDE2"/>
+          <path d="M33 290 C40 284 50 286 59 292 L59 296 H33 Z" fill="#9CC17C"/>
+          <path d="M86 302 H110 V306 H86 Z" fill="#B88A5E"/>
+          <path d="M92 302 L94 292 H102 L104 302 Z" fill="#C9705E"/>
+          <ellipse cx="68" cy="396" rx="34" ry="4.4" fill="#E4A9A0"/>
+        </g>
+        <path d="M24 398 V268 Q24 250 42 250 H94 Q112 250 112 268 V398" fill="none" stroke="#6FA593" stroke-width="7" class="l"/>
+        <g class="lc"><path d="M96 292 C92 284 94 278 98 276 C99 282 99 288 98 292 Z M98 292 C100 284 104 280 108 281 C106 286 102 290 98 292 Z" fill="#6E9C52"/></g>
+        <g class="t" stroke-width=".9">
+          <circle cx="46" cy="281" r="13"/><path d="M33 281 H59 M46 268 V294" stroke-width=".7"/>
+          <path d="M86 302 H110 M92 302 L94 292 H102 L104 302 M96 292 C92 284 94 278 98 276 M98 292 C100 284 104 280 108 281"/>
+          <path d="M24 386 H112 M40 386 v12 M62 386 v12 M86 386 v12" stroke-width=".6" opacity=".7"/>
+          <path d="M36 304 l3 -4 l3 4 M36 330 l3 -4 l3 4 M98 330 l3 -4 l3 4 M90 356 l3 -4 l3 4" stroke="#5C9F8E" stroke-width=".8"/>
+        </g>
+      </g>
+      <!-- gatita -->
+      <g id="gatita">
+        <g class="lc">
+          <path d="M84 392 C98 392 103 379 97 370 C94 365.6 97 361 101.6 363" stroke="#A3B2C2" stroke-width="6.4" fill="none" stroke-linecap="round"/>
+          <path fill-rule="evenodd" d="M46 396 C42 378 50 362 66 361 C82 362 90 378 86 396 Z M56 383 a10 12 0 1 0 20 0 a10 12 0 1 0 -20 0 Z" fill="#AEBBCB"/>
+          <path fill-rule="evenodd" d="M45 345 a21 17 0 1 0 42 0 a21 17 0 1 0 -42 0 Z M57 351.5 a9 6 0 1 0 18 0 a9 6 0 1 0 -18 0 Z" fill="#AEBBCB"/>
+          <path d="M48 338 C46 330 46 322 48 318 C54 322 58 326 60 331 Z M84 338 C86 330 86 322 84 318 C78 322 74 326 72 331 Z" fill="#A3B2C2"/>
+          <path d="M50 334 C49.5 328 50 325 51 323 C53.6 326 55.4 328 56.6 331 Z M82 334 C82.5 328 82 325 81 323 C78.4 326 76.6 328 75.4 331 Z" fill="#EFA9A6"/>
+          <path d="M60 330 l1 5 M66 328.6 v5.4 M72 330 l-1 5" stroke="#7D8C9D" stroke-width="2" stroke-linecap="round"/>
+          <path d="M47.6 360.6 C56 367 76 367 84.4 360.6 L85.6 366.6 C76 373 56 373 46.6 366.6 Z" fill="#7CC0A8"/>
+          <path d="M75 367 L80 380 L72.6 377 Z" fill="#6AB39A"/>
+          <path d="M58 371 H74 L72 381 H60 Z" fill="#D9707C"/>
+        </g>
+        <g filter="url(#rubor)"><circle cx="53" cy="351.5" r="3.6" fill="#EE9C9A" opacity=".8"/><circle cx="79" cy="351.5" r="3.6" fill="#EE9C9A" opacity=".8"/></g>
+        <g class="t">
+          <path d="M84 392 C98 392 103 379 97 370 C94 365.6 97 361 101.6 363" stroke-width="1" stroke-dasharray="14 2 40"/>
+          <path d="M46 396 C42 378 50 362 66 361 C82 362 90 378 86 396" stroke-width="1.1"/>
+          <path d="M48 338 C46 330 46 322 48 318 C54 322 58 326 60 331 M84 338 C86 330 86 322 84 318 C78 322 74 326 72 331" stroke-width="1.05"/>
+          <path d="M45.4 347 C44 336 54 328 66 328 C78 328 88 336 86.6 347 C85 357 76 362 66 362 C56 362 47 357 45.4 347" stroke-width="1.1"/>
+          <path d="M62.4 353.4 Q64.2 355.6 66 353.4 Q67.8 355.6 69.6 353.4" stroke-width=".9"/>
+          <path d="M50 349 L40 347 M50 352 L41 353.4 M82 349 L92 347 M82 352 L91 353.4" stroke-width=".55"/>
+          <path d="M47.6 360.6 C56 367 76 367 84.4 360.6 L85.6 366.6 C76 373 56 373 46.6 366.6 Z M75 367 L80 380 L72.6 377 Z" stroke-width=".85"/>
+          <path d="M58 371 H74 L72 381 H60 Z M58 371 C58 369 74 369 74 371" stroke-width=".85"/>
+          <ellipse cx="57.4" cy="377" rx="4" ry="3.4" fill="#F7F5EE" stroke-width=".85"/><ellipse cx="74.6" cy="377" rx="4" ry="3.4" fill="#F7F5EE" stroke-width=".85"/>
+          <path d="M52 396 h8 M72 396 h8" stroke-width="1.8"/>
+        </g>
+        <path d="M64.4 349.6 h3.2 l-1.6 2 Z" fill="#C25A66"/>
+        <circle cx="58" cy="344.4" r="2.4" fill="#33292B"/><circle cx="58.8" cy="343.6" r=".8" fill="#FAF9F3"/>
+        <circle cx="74" cy="344.4" r="2.4" fill="#33292B"/><circle cx="74.8" cy="343.6" r=".8" fill="#FAF9F3"/>
+      </g>
+      <g class="t"><path d="M24 398 V268 Q24 250 42 250 H94 Q112 250 112 268 V398" stroke-width="1.3"/></g>
+
+      <!-- la del erizo: en penumbra hasta que tenga lámpara -->
+      <g clip-path="url(#cCM)">
+        <g class="l">
+          <rect x="118" y="298" width="66" height="104" fill="#EEE3CC"/>
+          <rect x="118" y="388" width="66" height="14" fill="#C99C6E"/>
+          <path d="M150 318 h14 v14 h-14 Z" fill="#B9D0E0"/>
+        </g>
+        <path d="M122 398 V318 Q122 302 138 302 C156 304 170 318 176 340 C180 358 181 380 180 398" fill="none" stroke="#6FA593" stroke-width="7" class="l"/>
+        <g id="luz"><ellipse cx="134" cy="342" rx="34" ry="30" fill="#F8D978" filter="url(#difumina)"/></g>
+        <g id="penumbra" class="l"><rect x="118" y="298" width="66" height="104" fill="#8D97B3" opacity=".42"/></g>
+        <g class="t" stroke-width=".8"><path d="M150 318 h14 v14 h-14 Z M157 318 v14 M150 325 h14"/><path d="M122 388 H180 M140 388 v10 M162 388 v10" stroke-width=".6" opacity=".7"/></g>
+        <!-- lámpara (aparece al colocarla) -->
+        <g id="lampara">
+          <g class="lc">
+            <path d="M123 338 L127.4 322 H136.6 L141 338 Z" fill="#E08A86"/>
+            <ellipse cx="132" cy="396.6" rx="6.4" ry="1.8" fill="#B88A5E"/>
+          </g>
+          <g class="t" stroke-width="1">
+            <path d="M123 338 L127.4 322 H136.6 L141 338 Z"/>
+            <path d="M132 338 V396 M125.6 396.6 H138.4"/>
+            <path d="M125 341 v2 M129 341 v2 M133 341 v2 M137 341 v2" stroke-width=".7"/>
+          </g>
+        </g>
+      </g>
+      <use href="#erizoArte"/>
+      <g class="t"><path d="M122 398 V318 Q122 302 138 302 C156 304 170 318 176 340 C180 358 181 380 180 398" stroke-width="1.3"/></g>
+
+      <!-- ===== HABITACIONES DE CRISTINA ===== -->
+      <!-- la liebre feliz con su estantería -->
+      <g clip-path="url(#cAC)">
+        <g class="l">
+          <rect x="284" y="106" width="86" height="134" fill="#F2E5C6"/>
+          <rect x="284" y="224" width="86" height="16" fill="#C99C6E"/>
+          <ellipse cx="312" cy="234" rx="26" ry="3.6" fill="#B8C9E0"/>
+        </g>
+        <path d="M366 236 V128 Q366 110 348 110 H306 Q288 110 288 128 V236" fill="none" stroke="#9383C6" stroke-width="7" class="l"/>
+        <g class="lc">
+          <path d="M339 130 H363 V226 H339 Z" fill="#C7955F"/>
+          <path d="M342 135 h4 v20 h-4 Z" fill="#3F72B5"/><path d="M346.4 138 h4 v17 h-4 Z" fill="#D9707C"/><path d="M351 133 h3.6 v22 h-3.6 Z" fill="#7BA05B"/><path d="M355 141 l3.4 -1 l2.6 15 l-3.4 1 Z" fill="#E0A94A"/>
+          <path d="M342 168 h5 v18 h-5 Z" fill="#E0A94A"/><path d="M347.4 164 h3.6 v22 h-3.6 Z" fill="#8C79C4"/><path d="M351.4 170 h4.6 v16 h-4.6 Z" fill="#3F72B5"/><circle cx="359" cy="182" r="3.6" fill="#D9707C"/>
+          <path d="M342 200 h3.6 v18 h-3.6 Z" fill="#D9707C"/><path d="M346 197 h5 v21 h-5 Z" fill="#7BA05B"/><path d="M352 212 h10 v6 h-10 Z" fill="#3F72B5"/>
+        </g>
+        <g class="t" stroke-width=".9">
+          <path d="M339 226 V130 H363 V226 M339 157 H363 M339 188 H363 M339 219 H363"/>
+          <path d="M342 135 h4 v20 h-4 Z M346.4 138 h4 v17 h-4 Z M351 133 h3.6 v22 h-3.6 Z M355 141 l3.4 -1 l2.6 15 l-3.4 1 Z" stroke-width=".6"/>
+          <path d="M342 168 h5 v18 h-5 Z M347.4 164 h3.6 v22 h-3.6 Z M351.4 170 h4.6 v16 h-4.6 Z M342 200 h3.6 v18 h-3.6 Z M346 197 h5 v21 h-5 Z M352 212 h10 v6 h-10 Z" stroke-width=".6"/>
+          <circle cx="359" cy="182" r="3.6" stroke-width=".6"/>
+          <path d="M292 224 H339 M306 224 v12 M326 224 v12" stroke-width=".6" opacity=".7"/>
+        </g>
+      </g>
+      <g id="liebre">
+        <g class="lc">
+          <ellipse cx="305" cy="147" rx="5.4" ry="19" transform="rotate(-10 305 147)" fill="#C8956A"/>
+          <ellipse cx="320" cy="146" rx="5.4" ry="19" transform="rotate(9 320 146)" fill="#C8956A"/>
+          <path d="M305.6 136 C304.6 140 304.6 150 306 156 C307.2 150 307.4 141 305.6 136 Z M319.6 135 C320.8 140 321 150 319.8 156 C318.4 150 318.2 141 319.6 135 Z" fill="#EFA9A6"/>
+          <path d="M299 132 C300 127 305 126 308 129 C305 130 301 131 299 132 Z M318 128 C321 125 326 126 327 131 C324 130 321 129 318 128 Z" fill="#4A3A35"/>
+          <path fill-rule="evenodd" d="M296 230 C292 212 300 196 312 195 C326 196 332 212 328 230 Z M304 216 a8 10 0 1 0 16 0 a8 10 0 1 0 -16 0 Z" fill="#C99A6C"/>
+          <path fill-rule="evenodd" d="M297 176 a15 13 0 1 0 30 0 a15 13 0 1 0 -30 0 Z M307.6 182 a6 4.2 0 1 0 12 0 a6 4.2 0 1 0 -12 0 Z" fill="#C99A6C"/>
+          <path d="M301 205 L312 210 L323 205 L323 216 L312 221 L301 216 Z" fill="#F7F3E8"/>
+          <path d="M301 216 L312 221 L323 216 L323 218.6 L312 223.6 L301 218.6 Z" fill="#3F72B5"/>
+        </g>
+        <g filter="url(#rubor)"><circle cx="302" cy="181" r="3.4" fill="#EE9C9A" opacity=".85"/><circle cx="322" cy="181" r="3.4" fill="#EE9C9A" opacity=".85"/></g>
+        <g class="t">
+          <ellipse cx="305" cy="147" rx="5.4" ry="19" transform="rotate(-10 305 147)" stroke-width="1"/>
+          <ellipse cx="320" cy="146" rx="5.4" ry="19" transform="rotate(9 320 146)" stroke-width="1"/>
+          <path d="M297.4 178 C296 168 302 163 312 163 C322 163 328 168 326.6 178 C325 186 319 189 312 189 C305 189 299 186 297.4 178" stroke-width="1.1"/>
+          <path d="M296 230 C292 212 300 196 312 195 C326 196 332 212 328 230" stroke-width="1.1"/>
+          <path d="M303 174.6 q3 -3.2 6 0 M315 174.6 q3 -3.2 6 0" stroke-width="1.25"/>
+          <path d="M309.4 184.6 q2.6 2 5.2 0" stroke-width=".9"/>
+          <path d="M301 205 L312 210 L323 205 L323 216 L312 221 L301 216 Z M312 210 V221 M304 208.6 l5 2 M304 211.6 l5 2 M315 210.6 l5 -2 M315 213.6 l5 -2" stroke-width=".8"/>
+          <ellipse cx="300" cy="210" rx="3.6" ry="3" fill="#C99A6C" stroke-width=".8"/><ellipse cx="324" cy="210" rx="3.6" ry="3" fill="#C99A6C" stroke-width=".8"/>
+          <path d="M296 231 h10 M318 231 h10" stroke-width="1.9"/>
+        </g>
+        <path d="M310.4 180.6 h3.2 l-1.6 1.8 Z" fill="#33292B"/>
+        <!-- corazones que suben -->
+        <g aria-hidden="true">
+          <svg class="corazon-sube flota" x="296" y="140" width="12" height="11" viewBox="0 0 20 18"><use href="#corazon"/></svg>
+          <svg class="corazon-sube flota" x="320" y="132" width="14" height="13" viewBox="0 0 20 18"><use href="#corazon"/></svg>
+          <svg class="corazon-sube flota" x="309" y="124" width="10" height="9" viewBox="0 0 20 18"><use href="#corazon"/></svg>
+        </g>
+      </g>
+      <g class="t"><path d="M366 236 V128 Q366 110 348 110 H306 Q288 110 288 128 V236" stroke-width="1.3"/></g>
+
+      <!-- la de Cristina: la ardillita -->
+      <g clip-path="url(#cBC)">
+        <g class="l">
+          <rect x="274" y="246" width="96" height="156" fill="#E4DCF0"/>
+          <rect x="274" y="386" width="96" height="16" fill="#C59A70"/>
+          <path d="M338 296 V276 Q338 266 347 266 Q356 266 356 276 V296 Z" fill="#AECFE3"/>
+          <ellipse cx="318" cy="396" rx="30" ry="4.2" fill="#E0B455"/>
+          <path d="M284 384 H300 V390 H284 Z M286 378 H298 V384 H286 Z" fill="#7BA05B"/>
+        </g>
+        <path d="M366 398 V268 Q366 250 348 250 H296 Q278 250 278 268 V398" fill="none" stroke="#9383C6" stroke-width="7" class="l"/>
+        <g class="lc">
+          <path d="M290 266 C288 274 286 282 284 288 M293 266 C293 274 292 282 292 290 M296 266 C298 274 300 282 301 288" stroke="#7BA05B" stroke-width="1.4" fill="none"/>
+          <path d="M282 286 c1 -4 4 -4 4 0 Z M290 288 c1 -4 4 -4 4 0 Z M298 286 c1 -4 4 -4 4 0 Z M285 280 c1 -4 4 -4 4 0 Z M296 280 c1 -4 4 -4 4 0 Z" fill="#9A83CF"/>
+          <path d="M290 372 h4 v6 h-4 Z" fill="#F7F3E8"/><ellipse cx="292" cy="369" rx="2" ry="3.4" fill="#F3C25A"/>
+        </g>
+        <g class="t" stroke-width=".9">
+          <path d="M338 296 V276 Q338 266 347 266 Q356 266 356 276 V296 Z M347 266 V296 M338 282 H356"/>
+          <path d="M293 252 V266 M288 266 H298"/>
+          <path d="M284 384 H300 V390 H284 Z M286 378 H298 V384 H286 Z M290 372 h4 v6" stroke-width=".7"/>
+          <path d="M278 386 H366 M300 386 v12 M326 386 v12 M350 386 v12" stroke-width=".6" opacity=".7"/>
+        </g>
+      </g>
+      <use href="#ardillaArte"/>
+      <g class="t"><path d="M366 398 V268 Q366 250 348 250 H296 Q278 250 278 268 V398" stroke-width="1.3"/></g>
+
+      <!-- nombres escritos en la suela, como en las zapatillas del cole -->
+      <text class="mano" x="100" y="430" text-anchor="middle" font-size="17">Mei</text>
+      <text class="mano" x="290" y="430" text-anchor="middle" font-size="17">Cristina</text>
+
+      <!-- PRADO -->
+      <g class="l">
+        <path d="M100 440 m-96 0 a96 6 0 1 0 192 0 a96 6 0 1 0 -192 0 Z M290 440 m-96 0 a96 6 0 1 0 192 0 a96 6 0 1 0 -192 0 Z" fill="#A7A6C2" opacity=".7"/>
+      </g>
+      <g class="l">
+        <path d="M-10 436 C40 430 100 440 160 434 C200 430 220 442 260 438 C310 432 350 442 400 434 V520 H-10 Z" fill="#A9C780"/>
+      </g>
+      <g class="l" opacity=".8">
+        <path d="M-10 478 C50 468 90 484 140 476 C160 474 170 486 150 496 C110 512 30 500 -10 510 Z" fill="#83A95C"/>
+        <path d="M270 482 C310 470 360 478 400 470 V520 H250 C240 506 250 490 270 482 Z" fill="#83A95C"/>
+      </g>
+      <g class="lc">
+        <ellipse cx="176" cy="500" rx="13" ry="4" fill="#B6B2AA"/><ellipse cx="198" cy="506" rx="11" ry="3.4" fill="#B6B2AA"/>
+        <circle cx="46" cy="458" r="2.3" fill="#5D8CCB"/><circle cx="51" cy="455" r="2.3" fill="#5D8CCB"/><circle cx="50" cy="461" r="2.3" fill="#5D8CCB"/>
+        <circle cx="344" cy="462" r="2.3" fill="#5D8CCB"/><circle cx="349" cy="459" r="2.3" fill="#5D8CCB"/><circle cx="348" cy="465" r="2.3" fill="#5D8CCB"/>
+        <circle cx="96" cy="470" r="1.8" fill="#E2B04A"/><circle cx="306" cy="452" r="1.8" fill="#E2B04A"/><circle cx="372" cy="490" r="1.8" fill="#E2B04A"/>
+      </g>
+      <g class="t" stroke-width=".8">
+        <path d="M14 452 l2 -7 l2 7 M28 466 l1.6 -6 l2 6 M70 452 l2 -6 l2 6 M122 462 l2 -7 l2 7 M140 448 l1.6 -5 l2 5 M270 456 l2 -7 l2 7 M318 470 l1.6 -6 l2 6 M366 450 l2 -7 l2 7 M380 476 l1.6 -5 l2 5 M86 492 l2 -6 l2 6 M330 498 l2 -6 l2 6" stroke="#4F7A3E"/>
+        <path d="M92 470 m-4 0 l2.4 -.6 M100 470 l-2.4 -.6 M96 466 l-.6 2.2 M96 474 l-.4 -2.2 M302 452 l2.4 -.6 M310 452 l-2.4 -.6 M306 448 l-.6 2.2 M306 456 l-.4 -2.2" stroke-width=".7"/>
+      </g>
+      <!-- gotitas de salpicadura -->
+      <g class="lc" opacity=".8">
+        <circle cx="22" cy="492" r="1.4" fill="#83A95C"/><circle cx="30" cy="487" r=".9" fill="#83A95C"/><circle cx="362" cy="404" r="1.1" fill="#9383C6"/><circle cx="12" cy="250" r="1.2" fill="#5C9F8E"/><circle cx="214" cy="160" r=".9" fill="#9DC3DB"/>
+      </g>
+
+      <!-- ratoncito recién llegado -->
+      <g id="raton" class="mece">
+        <g fill="#F3F2EA"><circle cx="196" cy="447" r="8"/><circle cx="216" cy="447" r="8"/><ellipse cx="206" cy="459" rx="11.4" ry="10"/><path d="M197 492 C194 478 198 468 206 467 C214 468 218 478 215 492 Z"/><path d="M213 478 H234 V493 H213 Z M226 474 h7 v6 h-7 Z"/><path d="M197 488 C188 490 185 482 190 479.4" stroke="#F3F2EA" stroke-width="3" fill="none"/></g>
+        <g class="lc">
+          <circle cx="196" cy="447" r="8" fill="#B5A08C"/><circle cx="216" cy="447" r="8" fill="#B5A08C"/>
+          <circle cx="196.6" cy="447.6" r="4.4" fill="#EFA9A6"/><circle cx="215.4" cy="447.6" r="4.4" fill="#EFA9A6"/>
+          <path d="M197 492 C194 478 198 468 206 467 C214 468 218 478 215 492 Z" fill="#B5A08C"/>
+          <ellipse cx="206" cy="459" rx="11.4" ry="10" fill="#B5A08C"/>
+          <path d="M196.6 466 C202 470 210 470 215.4 466 L216 470 C210 474 202 474 196 470 Z" fill="#E2B04A"/>
+          <path d="M213 478 H234 V493 H213 Z" fill="#B8634F"/>
+          <path d="M226 474 h7 v6 h-7 Z" fill="#F7F3E8"/>
+        </g>
+        <g filter="url(#rubor)"><circle cx="199.5" cy="462" r="2.6" fill="#EE9C9A" opacity=".85"/><circle cx="212.5" cy="462" r="2.6" fill="#EE9C9A" opacity=".85"/></g>
+        <g class="t">
+          <circle cx="196" cy="447" r="8" stroke-width=".95"/><circle cx="216" cy="447" r="8" stroke-width=".95"/>
+          <path d="M197 492 C194 478 198 468 206 467 C214 468 218 478 215 492" stroke-width="1"/>
+          <path d="M195 455 C196 449 201 449 206 449 C211 449 216 449 217 455 C218.6 464 212 469 206 469 C200 469 193.4 464 195 455" stroke-width="1"/>
+          <path d="M196.6 466 C202 470 210 470 215.4 466 L216 470 C210 474 202 474 196 470 Z" stroke-width=".8"/>
+          <path d="M213 478 H234 V493 H213 Z M213 484 H234 M219 478 v-3 h8 v3" stroke-width=".95"/>
+          <path d="M226 474 h7 v6 h-7 Z M226 477 l-5 1" stroke-width=".6"/>
+          <ellipse cx="212.6" cy="481" rx="3" ry="2.6" fill="#B5A08C" stroke-width=".8"/>
+          <path d="M197 488 C188 490 185 482 190 479.4" stroke-width=".85"/>
+          <path d="M199 493 h6 M208 493 h6" stroke-width="1.7"/>
+          <path d="M197 460 l-6 -1 M197 462 l-6 1 M215 460 l6 -1 M215 462 l6 1" stroke-width=".5"/>
+        </g>
+        <circle cx="206" cy="461.6" r="1.4" fill="#C25A66"/>
+        <circle cx="202" cy="457.6" r="1.8" fill="#33292B"/><circle cx="202.6" cy="457" r=".6" fill="#FAF9F3"/>
+        <circle cx="210" cy="457.6" r="1.8" fill="#33292B"/><circle cx="210.6" cy="457" r=".6" fill="#FAF9F3"/>
+      </g>
+      <text class="mano" x="152" y="476" text-anchor="end" font-size="16">recién llegado</text>
+      <path class="t" d="M154 470 C164 462 176 460 186 463" stroke-width=".8"/>
+      <path class="t" d="M182 460 l4.4 3 l-4.4 2.6" stroke-width=".8"/>
+      <ellipse id="rodeo" class="t" cx="208" cy="470" rx="34" ry="32" stroke="#C9566A" stroke-width="1.4" transform="rotate(-8 208 470)"/>
+
+      <!-- bocadillo del erizo: quiere una lámpara -->
+      <g id="bocadillo" class="mece" style="animation-duration:5.6s">
+        <path d="M150 250 C140 240 148 222 162 224 C166 210 188 206 194 220 C208 218 214 236 204 246 C210 258 196 268 184 262 C176 272 156 268 156 258 C146 260 142 254 150 250 Z" fill="#F7F6F0"/>
+        <circle cx="158" cy="281" r="5" fill="#F7F6F0"/><circle cx="149" cy="294" r="3.4" fill="#F7F6F0"/>
+        <g class="lc" opacity=".55"><path d="M150 250 C140 240 148 222 162 224 C166 210 188 206 194 220 C208 218 214 236 204 246 C210 258 196 268 184 262 C176 272 156 268 156 258 C146 260 142 254 150 250 Z M154 252 C160 244 196 240 200 246 C196 254 168 260 154 252 Z" fill="#C9DCE8" fill-rule="evenodd"/></g>
+        <g class="t">
+          <path d="M150 250 C140 240 148 222 162 224 C166 210 188 206 194 220 C208 218 214 236 204 246 C210 258 196 268 184 262 C176 272 156 268 156 258 C146 260 142 254 150 250 Z" stroke-width="1.1"/>
+          <circle cx="158" cy="281" r="5" stroke-width="1"/><circle cx="149" cy="294" r="3.4" stroke-width=".9"/>
+        </g>
+        <g id="deseoLampara">
+          <g class="lc"><path d="M170 226 H186 L192 240 H164 Z" fill="#E08A86"/><path d="M171.6 256 H184.4 L183 252.6 H173 Z" fill="#B88A5E"/></g>
+          <g class="t" stroke-width="1"><path d="M170 226 H186 L192 240 H164 Z M178 240 V253 M171.6 256 H184.4 L183 252.6 H173 Z"/><path d="M166 243 v2 M171 243 v2 M176 243 v2 M181 243 v2 M186 243 v2 M190 243 v2" stroke-width=".7"/></g>
+        </g>
+        <g id="corazonesBocadillo">
+          <svg x="160" y="226" width="20" height="18" viewBox="0 0 20 18"><use href="#corazon"/></svg>
+          <svg x="180" y="221" width="16" height="14.4" viewBox="0 0 20 18"><use href="#corazon"/></svg>
+          <svg x="181" y="240" width="13" height="11.7" viewBox="0 0 20 18"><use href="#corazon"/></svg>
+        </g>
+      </g>
+
+      <!-- toque: el erizo (incluye su bocadillo) -->
+      <g id="tocaErizo" class="tocable" role="button" tabindex="0" aria-label="El erizo quiere una lámpara. Abrir sus detalles">
+        <rect x="126" y="204" width="92" height="196" fill="transparent"/>
+        <ellipse class="aro" cx="164" cy="380" rx="34" ry="26" fill="none" stroke="#3F72B5" stroke-width="2" stroke-dasharray="5 4"/>
+      </g>
+
+      <!-- bolsita de monedas sobre el cuarto de la liebre -->
+      <g id="bolsa" class="tocable" role="button" tabindex="0" aria-label="Recoger 24 monedas que ha dejado la liebre">
+        <rect x="302" y="36" width="66" height="64" fill="transparent"/>
+        <g id="bolsaLlena">
+          <path d="M322 94 C314 92 313 74 323 68 L329 64 C325 60 327 56 331 58 L341 58 C345 56 347 60 343 64 L349 68 C359 74 360 92 351 94 Z" fill="#F3F2EA"/>
+          <g class="lc">
+            <path d="M322 94 C314 92 313 74 323 68 L329 64 C325 60 327 56 331 58 L341 58 C345 56 347 60 343 64 L349 68 C359 74 360 92 351 94 Z" fill="#DCCBA6"/>
+            <path d="M330 94 C326 88 326 78 330 72 C327 80 327 88 334 94 Z" fill="#BFA77A"/>
+          </g>
+          <svg x="324" y="49" width="13" height="13" viewBox="0 0 24 24"><use href="#moneda"/></svg>
+          <svg x="335" y="47" width="13" height="13" viewBox="0 0 24 24"><use href="#moneda"/></svg>
+          <svg x="306" y="85" width="11" height="11" viewBox="0 0 24 24"><use href="#moneda"/></svg>
+          <svg x="355" y="86" width="10" height="10" viewBox="0 0 24 24"><use href="#moneda"/></svg>
+          <g class="t">
+            <path d="M322 94 C314 92 313 74 323 68 L329 64 C325 60 327 56 331 58 M341 58 C345 56 347 60 343 64 L349 68 C359 74 360 92 351 94 Z" stroke-width="1.1"/>
+            <path d="M326 66 C334 70 340 70 347 66" stroke="#C9566A" stroke-width="1.6"/>
+            <path d="M336 68 c-3 4 -6 5 -8 4 M337 68 c3 4 6 5 8 4" stroke="#C9566A" stroke-width="1"/>
+            <path d="M320 82 c4 2 8 2 10 0 M338 86 c6 1 10 0 14 -2" stroke-width=".55" opacity=".7"/>
+          </g>
+          <path class="brilla" d="M362 52 l1.4 -4 l1.4 4 l4 1.4 l-4 1.4 l-1.4 4 l-1.4 -4 l-4 -1.4 Z" fill="#F0C460" stroke="#33292B" stroke-width=".7"/>
+        </g>
+        <g id="bolsaVacia" opacity="0">
+          <g class="lc"><path d="M324 94 C318 92 318 84 326 80 L332 78 C330 75 332 73 335 74 L341 74 C344 73 345 76 343 78 L348 80 C356 84 356 92 350 94 Z" fill="#DCCBA6"/></g>
+          <g class="t"><path d="M324 94 C318 92 318 84 326 80 L332 78 C330 75 332 73 335 74 M341 74 C344 73 345 76 343 78 L348 80 C356 84 356 92 350 94 Z" stroke-width="1"/><path d="M329 80 C334 82 340 82 345 80" stroke="#C9566A" stroke-width="1.4"/></g>
+        </g>
+        <ellipse class="aro" cx="336" cy="72" rx="32" ry="30" fill="none" stroke="#3F72B5" stroke-width="2" stroke-dasharray="5 4"/>
+      </g>
+      <text id="notaBolsa" class="mano" x="296" y="30" text-anchor="end" font-size="16">propina de la liebre</text>
+      <path id="flechaBolsa" class="t" d="M298 26 C310 24 318 30 322 42 M318 39 l4.2 3.4 l1.4 -5" stroke-width=".8"/>
+    </svg>
+  </main>
+
+  <section class="pie" aria-label="Lo último y acciones">
+    <button class="aviso" id="aviso" type="button" aria-label="Cristina ha corrido 4,2 km · ha llegado alguien a la puerta. Ver quién es">
+      <svg class="vineta" viewBox="292 318 52 46" aria-hidden="true">
+        <g filter="url(#lavado)"><path d="M296 343 C294 330 306 320 320 321 C335 321 344 332 341 346 C339 359 326 364 315 362 C302 361 297 354 296 343 Z" fill="#D9CFEC"/></g>
+        <use href="#ardillaArte"/>
+      </svg>
+      <span><b>Cristina ha corrido 4,2 km</b><small>ha llegado alguien a la puerta</small></span>
+      <svg class="clip" viewBox="0 0 14 30" aria-hidden="true"><path d="M4 22 V6 C4 2 10 2 10 6 V24 C10 28 2 28 2 24 V9" fill="none" stroke="#6E6C69" stroke-width="1.3" stroke-linecap="round" filter="url(#tinta)"/></svg>
+    </button>
+
+    <button class="correr" type="button">
+      <svg class="mancha" viewBox="0 0 360 62" preserveAspectRatio="none" aria-hidden="true">
+        <g filter="url(#lavado)">
+          <path d="M8 10 C60 4 160 6 240 5 C300 4 340 6 352 12 C358 24 357 42 350 52 C290 58 180 57 100 57 C60 57 24 58 10 52 C3 40 3 22 8 10 Z" fill="#3D6C3C"/>
+          <g filter="url(#difumina)"><ellipse cx="300" cy="30" rx="60" ry="24" fill="#2E5A33" opacity=".8"/><ellipse cx="60" cy="18" rx="60" ry="14" fill="#4E7E45" opacity=".7"/></g>
+        </g>
+      </svg>
+      <svg class="icono" viewBox="0 0 30 30" aria-hidden="true">
+        <g fill="none" stroke="#F8F6EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#tinta)">
+          <path d="M5 21 C4.6 16 5 11 6.4 7.6 C9 8.4 11.6 8 13.4 6.6 L15.6 9 L18 15.6 C21.6 16.6 25.4 17.4 26.4 20.4 V21 Z"/>
+          <path d="M4.4 21 H27 C27.4 23 26.8 24.4 25.4 24.8 H5.6 C4.2 24.4 4 22.6 4.4 21 Z"/>
+          <path d="M13.6 10.4 l-2.4 1.2 M14.6 13 l-2.4 1.2"/>
+          <path d="M1 12 H3.4 M.6 15.6 H3 M1.4 19 H3.2" stroke-width="1.3"/>
+        </g>
+      </svg>
+      Salir a correr
+    </button>
+
+    <nav class="barra" aria-label="Secciones">
+      <button type="button" aria-current="page">
+        <svg class="toque" viewBox="0 0 62 34" aria-hidden="true"><path d="M6 10 C14 3 44 2 55 8 C61 14 59 26 50 30 C38 34 18 33 9 28 C2 24 2 15 6 10 Z" fill="#A9D3C1" filter="url(#lavado)"/></svg>
+        <svg viewBox="0 0 32 30" aria-hidden="true">
+          <g filter="url(#lavadoChico)"><path d="M6 25 C5 18 5 10 7 5 C10 6 14 6 17 4.4 C18 12 19 16 21 19 C25 20 28 21 28.6 25 Z" fill="#8CC9B2"/></g>
+          <g fill="none" stroke="#33292B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tinta)">
+            <path d="M6 25 C5 18 5 10 7 5 C10 6 14 6 17 4.4 C18 12 19 16 21 19 C25 20 28 21 28.6 25 Z"/>
+            <path d="M4.6 25 H29.4 C29.8 27 29 28.4 27.6 28.6 H6 C4.6 28.4 4.2 26.6 4.6 25 Z"/>
+            <path d="M9 25 V17.6 C9 13.6 14 13.6 14 17.6 V25"/>
+            <circle cx="11.4" cy="9.8" r="1.8"/>
+          </g>
+        </svg>
+        <span>Posada</span>
+      </button>
+      <button type="button">
+        <svg viewBox="0 0 32 30" aria-hidden="true">
+          <g filter="url(#lavadoChico)"><path d="M5 13 H27 L24.6 26 H7.4 Z" fill="#D9B27A"/><circle cx="20" cy="9.4" r="3.2" fill="#D9707C"/></g>
+          <g fill="none" stroke="#33292B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tinta)">
+            <path d="M5 13 H27 L24.6 26 H7.4 Z"/>
+            <path d="M9 13 C9 5 23 5 23 13"/>
+            <path d="M7 17.6 H25 M7.8 21.8 H24.2 M12 13 V26 M16 13 V26 M20 13 V26" stroke-width=".7"/>
+            <circle cx="20" cy="9.4" r="3.2" stroke-width="1"/><path d="M20 6.2 c0 -2 1.4 -3 3 -3" stroke-width="1"/>
+          </g>
+        </svg>
+        <span>Tienda</span>
+      </button>
+      <button type="button">
+        <svg viewBox="0 0 32 30" aria-hidden="true">
+          <g filter="url(#lavadoChico)"><path d="M16 7 C12 4.6 7 4.6 3.6 6 V24 C7 22.6 12 22.6 16 25 Z" fill="#C9BCE6"/><path d="M16 7 C20 4.6 25 4.6 28.4 6 V24 C25 22.6 20 22.6 16 25 Z" fill="#EEE4CE"/><path d="M22 10 C26 11 25 17 21.4 18.6 C19.4 16 19.4 12 22 10 Z" fill="#8DB86C"/></g>
+          <g fill="none" stroke="#33292B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tinta)">
+            <path d="M16 7 C12 4.6 7 4.6 3.6 6 V24 C7 22.6 12 22.6 16 25 Z"/>
+            <path d="M16 7 C20 4.6 25 4.6 28.4 6 V24 C25 22.6 20 22.6 16 25 Z"/>
+            <path d="M22 10 C26 11 25 17 21.4 18.6 C19.4 16 19.4 12 22 10 Z M21.4 18.6 L20 21" stroke-width="1"/>
+            <circle cx="8.6" cy="13" r="1.6" stroke-width="1"/><circle cx="11.6" cy="11.4" r="1.2" stroke-width="1"/><path d="M7 17 C8 15 11 15 12.4 17.4" stroke-width="1"/>
+          </g>
+        </svg>
+        <span>Huéspedes</span>
+      </button>
+      <button type="button">
+        <svg viewBox="0 0 32 30" aria-hidden="true">
+          <g filter="url(#lavadoChico)"><path d="M23 4 V12 L29 9.4 Z" fill="#D9707C"/></g>
+          <g fill="none" stroke="#33292B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tinta)">
+            <path d="M4 26 C10 26 6 18 14 17.6 C22 17.2 16 11 23 11" stroke-dasharray="2.6 2.4"/>
+            <path d="M23 4 V14 M23 4 L29 6.6 L23 9.6"/>
+            <circle cx="4" cy="26" r="1.8" fill="#33292B"/>
+          </g>
+        </svg>
+        <span>Carreras</span>
+      </button>
+    </nav>
+  </section>
+
+  <div class="velo" id="velo"></div>
+  <section class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hojaT" aria-describedby="hojaD" aria-hidden="true">
+    <svg class="borde" viewBox="0 0 390 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 12 V7 C12 5 18 8 28 6 C40 4 46 7 58 5.6 C70 4 76 6.6 90 5 C104 3.6 110 6.4 124 5.2 C140 4 148 7 162 5.6 C176 4.2 184 6.8 198 5 C214 3.4 220 6 236 5.4 C250 4.8 258 7 272 5.6 C286 4.2 294 6.6 308 5.2 C322 3.8 330 6.8 346 5.4 C360 4.2 372 6.4 390 5 V12 Z" fill="#F6F4EC"/>
+    </svg>
+    <div class="cabeza">
+      <svg class="retrato" viewBox="124 344 68 58" aria-hidden="true">
+        <g filter="url(#lavado)"><path d="M128 372 C126 356 142 346 160 347 C178 348 190 360 188 376 C186 392 172 400 156 399 C140 398 130 388 128 372 Z" fill="#E3D6BC"/></g>
+        <use href="#erizoArte"/>
+      </svg>
+      <div>
+        <h2 id="hojaT">Quiere una lámpara</h2>
+        <p id="hojaD">El erizo duerme en la punta de la zapatilla de Mei y le gustaría leer un rato antes de dormir. Con una lámpara en su cuarto estará feliz y dejará más monedas.</p>
+      </div>
+    </div>
+    <div class="acciones">
+      <button class="vale" id="colocar" type="button">
+        <svg class="mancha" viewBox="0 0 360 62" preserveAspectRatio="none" aria-hidden="true">
+          <g filter="url(#lavado)">
+            <path d="M8 10 C60 4 160 6 240 5 C300 4 340 6 352 12 C358 24 357 42 350 52 C290 58 180 57 100 57 C60 57 24 58 10 52 C3 40 3 22 8 10 Z" fill="#3D6C3C"/>
+            <g filter="url(#difumina)"><ellipse cx="80" cy="34" rx="70" ry="24" fill="#2E5A33" opacity=".8"/></g>
+          </g>
+        </svg>
+        <svg class="moneda" viewBox="0 0 24 24" aria-hidden="true"><use href="#moneda"/></svg>Colocar lámpara (60 monedas)
+      </button>
+      <button class="ahora" id="ahoraNo" type="button">Ahora no</button>
+    </div>
+  </section>
+
+  <div class="papel" aria-hidden="true">
+    <svg preserveAspectRatio="none">
+      <filter id="grano-papel" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="12" result="n"/>
+        <feDiffuseLighting in="n" lighting-color="#ffffff" surfaceScale="1.6" result="luz"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+        <feColorMatrix in="luz" type="matrix" values=".33 .33 .33 0 .02  .33 .33 .33 0 .01  .33 .33 .33 0 0  0 0 0 0 1"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grano-papel)"/>
+    </svg>
+  </div>
+
+  <p class="sr" id="anuncio" aria-live="polite"></p>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* --- la zapatilla de Cristina: el espejo de la de Mei, en lavanda y ocre --- */
+  const COLORES_CRI = { lengua:'#A493CF', lona:'#B3A3DD', lonaHonda:'#8873C2', lonaFria:'#C990B4', lonaLuz:'#E2DAF2', raya:'#E2B455' };
+  const mei = $('cascoMei');
+  const cri = mei.cloneNode(true);
+  cri.removeAttribute('id');
+  cri.setAttribute('transform', 'matrix(-1 0 0 1 390 0)');
+  cri.querySelectorAll('[data-c]').forEach(el => el.setAttribute('fill', COLORES_CRI[el.dataset.c]));
+  cri.querySelector('[data-m]').setAttribute('mask', 'url(#huecosCri)');
+  mei.after(cri);
+
+  /* --- estado --- */
+  const estado = { monedas: 240, propina: 24, lampara: false };
+  const PRECIO = 60;
+
+  /* --- sonido: una campanita suave hecha con dos o tres notas --- */
+  let audio;
+  function sonar(notas) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = audio.currentTime + .02;
+      notas.forEach(([f, dt, dur = .55, vol = .07]) => {
+        const o = audio.createOscillator(), g = audio.createGain();
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t0 + dt);
+        g.gain.linearRampToValueAtTime(vol, t0 + dt + .012);
+        g.gain.exponentialRampToValueAtTime(.0001, t0 + dt + dur);
+        o.connect(g).connect(audio.destination);
+        o.start(t0 + dt); o.stop(t0 + dt + dur + .05);
+      });
+    } catch (e) {}
+  }
+  const sonFelicidad = () => sonar([[784, 0], [988, .09], [1319, .18, .8, .08]]);
+  const sonMoneda = i => sonar([[1568 + i * 60, 0, .22, .045], [2093 + i * 60, .05, .28, .035]]);
+
+  /* --- monedero --- */
+  const anunciar = t => { $('anuncio').textContent = ''; requestAnimationFrame(() => $('anuncio').textContent = t); };
+  function pintaMonedas(n) { $('monedas').textContent = Math.round(n); }
+  function contar(desde, hasta, ms = 800) {
+    $('monedero').setAttribute('aria-label', `${hasta} monedas`);
+    const m = $('monedero'); m.classList.remove('late'); void m.offsetWidth; m.classList.add('late');
+    if (reduce) { pintaMonedas(hasta); return; }
+    const t0 = performance.now();
+    const paso = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); pintaMonedas(desde + (hasta - desde) * e); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+    setTimeout(() => pintaMonedas(hasta), ms + 150);
+  }
+
+  /* --- hoja del erizo --- */
+  const hoja = $('hoja'), velo = $('velo');
+  let vuelta = null;
+  function abrirHoja() {
+    vuelta = document.activeElement;
+    const btn = $('colocar');
+    if (estado.lampara) {
+      $('hojaT').textContent = 'Ya tiene su lámpara';
+      $('hojaD').textContent = 'El erizo lee cada noche a su luz. Está muy a gusto en la zapatilla de Mei.';
+      btn.hidden = true; $('ahoraNo').textContent = 'Volver a la posada';
+    } else {
+      btn.disabled = estado.monedas < PRECIO;
+    }
+    hoja.classList.add('on'); velo.classList.add('on'); hoja.setAttribute('aria-hidden', 'false');
+    setTimeout(() => (btn.hidden ? $('ahoraNo') : btn).focus({ preventScroll: true }), reduce ? 0 : 260);
+  }
+  function cerrarHoja() {
+    hoja.classList.remove('on'); velo.classList.remove('on'); hoja.setAttribute('aria-hidden', 'true');
+    if (vuelta && vuelta.focus) vuelta.focus({ preventScroll: true });
+  }
+  velo.addEventListener('click', cerrarHoja);
+  $('ahoraNo').addEventListener('click', cerrarHoja);
+  document.addEventListener('keydown', e => {
+    if (!hoja.classList.contains('on')) return;
+    if (e.key === 'Escape') cerrarHoja();
+    if (e.key === 'Tab') {
+      const f = [...hoja.querySelectorAll('button')].filter(b => !b.hidden && !b.disabled);
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  const activar = (el, fn) => {
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+  };
+  activar($('tocaErizo'), abrirHoja);
+
+  /* --- colocar la lámpara: el momento --- */
+  const anima = (el, kf, op) => {
+    const fin = kf[kf.length - 1];
+    if (reduce) { Object.assign(el.style, fin); return null; }
+    const a = el.animate(kf, Object.assign({ fill: 'forwards', easing: 'cubic-bezier(.16,1,.3,1)' }, op));
+    // por si la pestaña no pinta fotogramas: el estado final queda fijado igualmente
+    setTimeout(() => { Object.assign(el.style, fin); a.cancel(); }, (op.duration || 0) + (op.delay || 0) + 120);
+    return a;
+  };
+
+  function centroEnPantalla(el) { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r }; }
+
+  $('colocar').addEventListener('click', () => {
+    if (estado.lampara || estado.monedas < PRECIO) return;
+    estado.lampara = true;
+    vuelta = $('tocaErizo');
+    cerrarHoja();
+    const antes = estado.monedas; estado.monedas -= PRECIO;
+    const d = reduce ? 0 : 380;
+    setTimeout(() => {
+      contar(antes, estado.monedas, 700);
+      // la lámpara se pinta: aparece como un lavado que se asienta
+      anima($('lampara'), [{ opacity: 0, filter: 'blur(3px)', transform: 'translateY(4px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 900 });
+      // la luz se extiende como agua en papel mojado y la penumbra se va
+      $('luz').style.transformBox = 'fill-box'; $('luz').style.transformOrigin = '50% 40%';
+      anima($('luz'), [{ opacity: 0, transform: 'scale(.35)' }, { opacity: .95, transform: 'scale(1)' }], { duration: 1600, delay: 250 });
+      anima($('penumbra'), [{ opacity: 1 }, { opacity: 0 }], { duration: 1400, delay: 200 });
+      // el bocadillo cambia la lámpara por corazones
+      anima($('deseoLampara'), [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 500 });
+      $('corazonesBocadillo').style.transformBox = 'fill-box'; $('corazonesBocadillo').style.transformOrigin = '50% 60%';
+      anima($('corazonesBocadillo'), [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1.12)', offset: .6 }, { opacity: 1, transform: 'scale(1)' }], { duration: 700, delay: 700, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+      // corazones que salen del erizo y un «+» de felicidad
+      setTimeout(() => { sonFelicidad(); masFeliz(); corazonesSueltos(); }, reduce ? 0 : 720);
+      $('tocaErizo').setAttribute('aria-label', 'El erizo ya tiene su lámpara y está feliz');
+      anunciar(`Lámpara colocada. El erizo está feliz. Te quedan ${estado.monedas} monedas.`);
+    }, d);
+  });
+
+  function masFeliz() {
+    const c = centroEnPantalla($('erizoMarca'));
+    const div = document.createElement('div');
+    div.className = 'mas-feliz'; div.setAttribute('aria-hidden', 'true');
+    div.innerHTML = '+<svg viewBox="0 0 20 18"><use href="#corazon"/></svg>';
+    document.body.appendChild(div);
+    const x = c.x - 18, y = c.y - 40;
+    if (reduce) { div.style.transform = `translate(${x}px,${y - 20}px)`; div.style.opacity = 1; setTimeout(() => div.remove(), 1600); return; }
+    div.animate([
+      { transform: `translate(${x}px,${y}px) scale(.6)`, opacity: 0 },
+      { transform: `translate(${x}px,${y - 22}px) scale(1.1)`, opacity: 1, offset: .3 },
+      { transform: `translate(${x}px,${y - 46}px) scale(1)`, opacity: 0 }
+    ], { duration: 1500, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => div.remove();
+    setTimeout(() => div.remove(), 1700);
+  }
+  function corazonesSueltos() {
+    if (reduce) return;
+    const g = document.createElementNS(NS, 'g');
+    $('escena').appendChild(g);
+    [[146, 360, 13, 0], [166, 352, 10, 160], [176, 366, 11, 320]].forEach(([x, y, s, delay]) => {
+      const sv = document.createElementNS(NS, 'svg');
+      sv.setAttribute('x', x); sv.setAttribute('y', y); sv.setAttribute('width', s); sv.setAttribute('height', s * .9); sv.setAttribute('viewBox', '0 0 20 18');
+      sv.innerHTML = '<use href="#corazon"/>';
+      sv.style.transformBox = 'fill-box'; sv.style.transformOrigin = '50% 50%';
+      g.appendChild(sv);
+      sv.animate([{ opacity: 0, transform: 'translate(0,6px) scale(.5)' }, { opacity: 1, offset: .25 }, { opacity: 0, transform: `translate(${(Math.random() * 12 - 6).toFixed(1)}px,-46px) scale(1)` }], { duration: 1700, delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    });
+    setTimeout(() => g.remove(), 2400);
+  }
+
+  /* --- recoger la propina de la liebre --- */
+  function recoger() {
+    if (estado.propina <= 0) return;
+    const n = estado.propina; estado.propina = 0;
+    const desde = centroEnPantalla($('bolsaLlena'));
+    const hasta = centroEnPantalla(document.querySelector('#monedero svg'));
+    const antes = estado.monedas; estado.monedas += n;
+    anima($('bolsaLlena'), [{ opacity: 1 }, { opacity: 0 }], { duration: 300 });
+    anima($('bolsaVacia'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 150 });
+    anima($('notaBolsa'), [{ opacity: 1 }, { opacity: 0 }], { duration: 300 });
+    anima($('flechaBolsa'), [{ opacity: 1 }, { opacity: 0 }], { duration: 300 });
+    const b = $('bolsa');
+    b.setAttribute('aria-label', 'La bolsita de la liebre está vacía; se irá llenando');
+    b.removeAttribute('tabindex'); b.style.cursor = 'default';
+    if (reduce) { contar(antes, estado.monedas); sonMoneda(0); anunciar(`Has recogido ${n} monedas. Tienes ${estado.monedas}.`); return; }
+    const total = 6;
+    for (let i = 0; i < total; i++) {
+      const m = document.createElementNS(NS, 'svg');
+      m.setAttribute('viewBox', '0 0 24 24'); m.setAttribute('class', 'moneda-vuela'); m.setAttribute('aria-hidden', 'true');
+      m.innerHTML = '<use href="#moneda"/>';
+      document.body.appendChild(m);
+      const x0 = desde.x - 13 + (i % 3 - 1) * 8, y0 = desde.y - 13;
+      const x1 = hasta.x - 13, y1 = hasta.y - 13;
+      const mx = (x0 + x1) / 2 - 30 - i * 4, my = Math.min(y0, y1) - 34 - (i % 2) * 10;
+      m.animate([
+        { transform: `translate(${x0}px,${y0}px) scale(.5) rotate(0deg)`, opacity: 0 },
+        { transform: `translate(${x0 + (i - 2.5) * 6}px,${y0 - 22}px) scale(1) rotate(60deg)`, opacity: 1, offset: .25 },
+        { transform: `translate(${mx}px,${my}px) scale(1.05) rotate(140deg)`, opacity: 1, offset: .6 },
+        { transform: `translate(${x1}px,${y1}px) scale(.7) rotate(220deg)`, opacity: .9 }
+      ], { duration: 820, delay: i * 85, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }).onfinish = () => { m.remove(); sonMoneda(i); };
+      setTimeout(() => m.remove(), 1100 + i * 85);
+    }
+    setTimeout(() => contar(antes, estado.monedas, 650), 820);
+    if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(12);
+    anunciar(`Has recogido ${n} monedas. Tienes ${estado.monedas}.`);
+  }
+  activar($('bolsa'), recoger);
+
+  /* --- el aviso: señala al recién llegado --- */
+  $('aviso').addEventListener('click', () => {
+    const r = $('rodeo');
+    if (reduce) { r.style.strokeDashoffset = 0; }
+    else anima(r, [{ strokeDashoffset: 240 }, { strokeDashoffset: 0 }], { duration: 900 });
+    anunciar('Un ratoncito con su maleta espera en la puerta de la zapatilla de Cristina.');
+  });
+
+  /* marca invisible para situar el «+» sobre el erizo */
+  const marca = document.createElementNS(NS, 'rect');
+  marca.setAttribute('id', 'erizoMarca'); marca.setAttribute('x', 150); marca.setAttribute('y', 366); marca.setAttribute('width', 16); marca.setAttribute('height', 16); marca.setAttribute('fill', 'none');
+  $('escena').appendChild(marca);
+})();
+</script>
+</body>
+</html>

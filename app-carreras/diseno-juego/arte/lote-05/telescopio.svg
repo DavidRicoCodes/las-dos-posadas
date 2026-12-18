@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(34 208)">
+<g opacity="0.12">
+<ellipse cx="28" cy="52" rx="27" ry="3.8" fill="#4A2832" stroke="none"/>
+</g>
+<path d="M23 21L5 51H11L26 28L26 52H31L30 28L45 52H51L31 21Z" fill="#C4874D" stroke="#4A2832"/>
+<g transform="translate(27 17)">
+<g transform="rotate(24)">
+<path d="M-23 -7H4V-4H23V5H4V8H-23Z" fill="#EBB574" stroke="#4A2832"/>
+<rect x="-24" y="-9" width="6" height="19" rx="1" fill="#414974" stroke="#4A2832"/>
+<path d="M-10 -7V7M3 -6V7M16 -4V5" fill="none" stroke="#4A2832"/>
+</g>
+</g>
+<ellipse cx="26" cy="23" rx="5" ry="5" fill="#D4C6F0" stroke="#4A2832"/>
+</g>
+</g>
+</svg>

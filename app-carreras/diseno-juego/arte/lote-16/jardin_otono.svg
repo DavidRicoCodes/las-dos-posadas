@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g opacity="0.12">
+<ellipse cx="60" cy="108" rx="22" ry="4" fill="#4A2832" stroke="none"/>
+</g>
+<g transform="translate(36 0)">
+<ellipse cx="12" cy="100" rx="8" ry="8" fill="#C4874D" stroke="#4A2832"/>
+<path d="M3 78H46L35 96H13ZM31 95L40 108" fill="#EBB574" stroke="#4A2832"/>
+<ellipse cx="11" cy="75" rx="6" ry="6" fill="#FFB574" stroke="none"/>
+<ellipse cx="21" cy="70" rx="6" ry="6" fill="#FFB574" stroke="none"/>
+<ellipse cx="33" cy="74" rx="6" ry="6" fill="#FFB574" stroke="none"/>
+</g>
+</g>
+</svg>

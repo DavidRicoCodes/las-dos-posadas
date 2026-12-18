@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(168 68)">
+<path d="M1 6Q23 19 45 5" fill="none" stroke="#4A2832"/>
+<g transform="translate(2 7)">
+<g transform="rotate(9)">
+<rect x="0" y="0" width="15" height="21" rx="1" fill="#FFF5E3" stroke="#4A2832"/>
+<rect x="1" y="1" width="13" height="17" rx="0" fill="#FCE0B8" stroke="none"/>
+<path d="M2 16L2 11L6 10V6L8 3L10 6V12L14 11V17Z" fill="#C4874D" stroke="none"/>
+<ellipse cx="5" cy="15" rx="4" ry="3" fill="#7FB06A" stroke="none"/>
+<rect x="6" y="-4" width="3" height="7" rx="1" fill="#EBB574" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(29 8)">
+<g transform="rotate(-9)">
+<rect x="0" y="0" width="15" height="21" rx="1" fill="#FFF5E3" stroke="#4A2832"/>
+<rect x="1" y="1" width="13" height="17" rx="0" fill="#F7B9A1" stroke="none"/>
+<path d="M1 16L8 8L14 13V18H1Z" fill="#414974" stroke="none"/>
+<rect x="9" y="5" width="2" height="7" rx="0" fill="#C4874D" stroke="none"/>
+<rect x="6" y="-4" width="3" height="7" rx="1" fill="#EBB574" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(15 14)">
+<rect x="0" y="0" width="15" height="21" rx="1" fill="#FFF5E3" stroke="#4A2832"/>
+<rect x="1" y="1" width="13" height="17" rx="0" fill="#CFE4F3" stroke="none"/>
+<path d="M1 12L5 5L8 9L10 6L14 11Z" fill="#FFF5E3" stroke="none"/>
+<path d="M1 18V11H5V14H10V10H14V18Z" fill="#CF815C" stroke="none"/>
+<rect x="6" y="-4" width="3" height="7" rx="1" fill="#EBB574" stroke="#4A2832"/>
+</g>
+</g>
+</g>
+</svg>

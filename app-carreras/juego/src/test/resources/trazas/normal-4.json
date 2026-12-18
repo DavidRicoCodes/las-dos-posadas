@@ -1,0 +1,7111 @@
+{
+ "version": "simulacion v3",
+ "perfil": "normal",
+ "semilla": 4,
+ "dias": 26,
+ "config": {
+  "DIAS": 26,
+  "DIA_V11": 26,
+  "DIA_V12": 73,
+  "DIA_V13": 166,
+  "BARRIO_MARGEN": 40,
+  "KM_MAX_CARRERA": 8.0,
+  "KM_MAX_DIA": 10.0,
+  "CARRERAS_MAX_DIA": 2,
+  "KM_MIN_CARRERA": 1.0,
+  "AYUDA_PAREJA": 0.25,
+  "HAB_PRIMERA_SALIDA": true,
+  "DIAS_CALMA_TULA": 21,
+  "TULA_FACTOR_INTERVALO": 2.0,
+  "RAREZA_PELAJE_CADA": 6,
+  "TARIFA_BASE": 6,
+  "UMBRAL_CONTENTO": 5,
+  "UMBRAL_ENCANTADO": 11,
+  "PTS_LO_QUE_PIDIO": 3,
+  "SUELO_LO_QUE_PIDIO": "contento",
+  "TARRO_DIAS": 3,
+  "REBOSE_A_HUCHA": true,
+  "PROPINA_INSTALARSE": 2,
+  "PROPINA_DESEO": 25,
+  "PROPINA_DESEO_ESTILO": 40,
+  "FIESTA_COSTE": 150,
+  "FIESTA_ENFRIAMIENTO": 14,
+  "FIESTA_PUNTOS": 2,
+  "FIESTA_DURACION": 3,
+  "PROPINA_DE_PASO_OK": 20,
+  "PROPINA_DE_PASO_ESTILO": 30,
+  "PROPINA_DE_PASO": 8,
+  "DE_PASO_PISTA_DESDE": 26,
+  "DE_PASO_MAX": 1,
+  "LISTA_ESPERA_MAX": 0,
+  "DESBORDE_DIRECTO": true,
+  "DE_PASO_COMPRA_MARGEN": 60,
+  "PTS_DESEO": 5,
+  "PTS_DESEO_ESTILO": 8,
+  "PTS_SALUDO": 0,
+  "TARIFA_DE_CASA": 2,
+  "BONUS_ANFITRION": 1,
+  "REGALO_5_CORAZONES": 0,
+  "DIAS_PARA_OFRECERSE": 7,
+  "PROB_ACEPTAR_MUDANZA": 0.75,
+  "PROB_ACEPTAR_ENCARINADA": 0.2,
+  "ESPERA_DESEO": 5,
+  "ESPERA_DESEO_RAPIDA": 1,
+  "CAPRICHO_DESDE": 26,
+  "CAPRICHO_ESPERA": 10,
+  "CAPRICHO_PROPINA": 10,
+  "BLOQUEADO_DESDE": 26,
+  "VARIANTES_POR_DISENO": 1,
+  "VARIANTES_POR_PAQUETE": 2,
+  "VARIANTES_POR_CASA": 1,
+  "HUCHA_PORCENTAJE": 0.1,
+  "HUCHA_EXTRA_DESDE": 1000,
+  "RASGO_VENTANERA_EXTRA": 1,
+  "RASGO_COTILLA": 1,
+  "RASGO_MUSICAL": 1,
+  "RASGO_GOLOSA_ESPERA": 3,
+  "RASGO_GOLOSA_PROPINA": 15,
+  "RASGO_COLECCIONISTA_PROPINA": 40,
+  "RASGO_PRESUMIDA_PAPEL": 2,
+  "RASGO_DORMILONA_PTS": 1,
+  "RASGO_MANITAS_DESCUENTO": 0.3,
+  "UMBRAL_SOBRA": 800,
+  "HABITACIONES_MAX": 6,
+  "HUECOS_POSADERA": 8,
+  "PAQUETE_CADA_KM": 15,
+  "POLITICA": "normal"
+ },
+ "eventos": [
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "inicio",
+   "estilo_fav": "dulce"
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "inicial",
+   "huesped": 1,
+   "especie": "camella",
+   "estilo": "dulce",
+   "gusto": "golosinas",
+   "rasgo": "golosa",
+   "ilustre": "melchora"
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "inicio",
+   "estilo_fav": "dulce"
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "inicial",
+   "huesped": 2,
+   "especie": "liebre",
+   "estilo": "huerta",
+   "gusto": "luz",
+   "rasgo": "coleccionista",
+   "ilustre": null
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "instalarse",
+   "huesped": 1,
+   "hab": 0,
+   "propina": 12
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 1,
+   "n": 0,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "galletas"
+   }
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "instalarse",
+   "huesped": 2,
+   "hab": 0,
+   "propina": 12
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 2,
+   "n": 0,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "lamparita"
+   }
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 0.0
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 0.0
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 6.0,
+   "a_hucha": 0.6
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "galletas",
+   "coste": 30
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "galletas",
+   "del_almacen": false
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 1,
+   "item": "galletas",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "lamparita",
+   "coste": 30
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "lamparita",
+   "del_almacen": false
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "cojin",
+   "coste": 25
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "cojin",
+   "del_almacen": false
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "cojin_lazo",
+   "coste": 70
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "cojin_lazo",
+   "del_almacen": false
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 0,
+   "item": "cojin",
+   "papel": false
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 6.0,
+   "a_hucha": 0.6
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "lamparita",
+   "coste": 30
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "lamparita",
+   "del_almacen": false
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "deseo_cumplido",
+   "huesped": 2,
+   "item": "lamparita",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "lampara_magdalena",
+   "coste": 90
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "lampara_magdalena",
+   "del_almacen": false
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "cojin",
+   "coste": 25
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "cojin",
+   "del_almacen": false
+  },
+  {
+   "dia": 0,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 37.4,
+   "tarro": 0.0,
+   "km_cordones": 0.0,
+   "ojal": 2,
+   "habitaciones": [
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 6,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 1,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    }
+   ]
+  },
+  {
+   "dia": 0,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 47.4,
+   "tarro": 0.0,
+   "km_cordones": 0.0,
+   "ojal": 2,
+   "habitaciones": [
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 6,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 1,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    }
+   ]
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "carrera",
+   "km": 4.3,
+   "km_contados": 4.3,
+   "crepuscular": false,
+   "lenta": false,
+   "km_otra": 0.0
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "llega",
+   "huesped": 3,
+   "especie": "topo",
+   "estilo": "huerta",
+   "gusto": "textil",
+   "rasgo": "ventanera",
+   "ilustre": null,
+   "destino": "banco"
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 0.0
+  },
+  {
+   "dia": 1,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 1,
+   "n": 1,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "golosinas",
+    "estilo": "dulce"
+   }
+  },
+  {
+   "dia": 1,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 2,
+   "n": 1,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "luz",
+    "estilo": "huerta"
+   }
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 8.4,
+   "a_hucha": 0.84
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "instalarse",
+   "huesped": 3,
+   "hab": 1,
+   "propina": 12
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 3,
+   "n": 0,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "cojin"
+   }
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "cojin",
+   "del_almacen": true
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 3,
+   "item": "cojin",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "lamparita",
+   "coste": 30
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "lamparita",
+   "del_almacen": false
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "alfombra",
+   "coste": 45
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "alfombra",
+   "del_almacen": false
+  },
+  {
+   "dia": 1,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 6.96,
+   "tarro": 0.0,
+   "km_cordones": 4.3,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 8,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 5,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin",
+      "lamparita",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 1,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 2
+    }
+   ]
+  },
+  {
+   "dia": 1,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 47.4,
+   "tarro": 8.4,
+   "km_cordones": 1.075,
+   "ojal": 2,
+   "habitaciones": [
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 8,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    }
+   ]
+  },
+  {
+   "dia": 2,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 0.0
+  },
+  {
+   "dia": 2,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 2,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 3,
+   "n": 1,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "textil",
+    "estilo": "huerta"
+   }
+  },
+  {
+   "dia": 2,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 6.96,
+   "tarro": 16.8,
+   "km_cordones": 4.3,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 10,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 7,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "textil",
+      "estilo": "huerta"
+     },
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin",
+      "lamparita",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 2
+    }
+   ]
+  },
+  {
+   "dia": 2,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 47.4,
+   "tarro": 16.8,
+   "km_cordones": 1.075,
+   "ojal": 2,
+   "habitaciones": [
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 10,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    }
+   ]
+  },
+  {
+   "dia": 3,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 0.0
+  },
+  {
+   "dia": 3,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 3,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 6.96,
+   "tarro": 33.6,
+   "km_cordones": 4.3,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 12,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 9,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "textil",
+      "estilo": "huerta"
+     },
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin",
+      "lamparita",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 2
+    }
+   ]
+  },
+  {
+   "dia": 3,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 47.4,
+   "tarro": 25.2,
+   "km_cordones": 1.075,
+   "ojal": 2,
+   "habitaciones": [
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 12,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    }
+   ]
+  },
+  {
+   "dia": 4,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 0.0
+  },
+  {
+   "dia": 4,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 4,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 50.4,
+   "a_hucha": 5.04
+  },
+  {
+   "dia": 4,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 52.32,
+   "tarro": 0.0,
+   "km_cordones": 4.3,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 14,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 11,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "textil",
+      "estilo": "huerta"
+     },
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin",
+      "lamparita",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 2
+    }
+   ]
+  },
+  {
+   "dia": 4,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 47.4,
+   "tarro": 25.2,
+   "km_cordones": 1.075,
+   "ojal": 2,
+   "habitaciones": [
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 14,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    }
+   ]
+  },
+  {
+   "dia": 5,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 0.0
+  },
+  {
+   "dia": 5,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 5,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 25.2,
+   "a_hucha": 2.52
+  },
+  {
+   "dia": 5,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 52.32,
+   "tarro": 16.8,
+   "km_cordones": 4.3,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 16,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 13,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "textil",
+      "estilo": "huerta"
+     },
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin",
+      "lamparita",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 2
+    }
+   ]
+  },
+  {
+   "dia": 5,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 70.08,
+   "tarro": 0.0,
+   "km_cordones": 1.075,
+   "ojal": 2,
+   "habitaciones": [
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 16,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    }
+   ]
+  },
+  {
+   "dia": 6,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 0.0
+  },
+  {
+   "dia": 6,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 6,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 33.6,
+   "a_hucha": 3.36
+  },
+  {
+   "dia": 6,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "cojin_lazo",
+   "coste": 70
+  },
+  {
+   "dia": 6,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "cojin_lazo",
+   "del_almacen": false
+  },
+  {
+   "dia": 6,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 1,
+   "item": "lamparita",
+   "papel": false
+  },
+  {
+   "dia": 6,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 3,
+   "item": "cojin_lazo",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 6,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "lamparita",
+   "del_almacen": true
+  },
+  {
+   "dia": 6,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 1,
+   "item": "cojin",
+   "papel": false
+  },
+  {
+   "dia": 6,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 8.4,
+   "a_hucha": 0.84
+  },
+  {
+   "dia": 6,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 37.56,
+   "tarro": 0.0,
+   "km_cordones": 4.3,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 18,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 20,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "cojin_lazo",
+     "muebles": [
+      "alfombra",
+      "cojin_lazo",
+      "lamparita"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 7
+    }
+   ]
+  },
+  {
+   "dia": 6,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 77.64,
+   "tarro": 0.0,
+   "km_cordones": 1.075,
+   "ojal": 2,
+   "habitaciones": [
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 18,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    }
+   ]
+  },
+  {
+   "dia": 7,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 0.0
+  },
+  {
+   "dia": 7,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 7,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 3,
+   "n": 2,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "cojin"
+   }
+  },
+  {
+   "dia": 7,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 8.4,
+   "a_hucha": 0.84
+  },
+  {
+   "dia": 7,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 37.56,
+   "tarro": 16.8,
+   "km_cordones": 4.3,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 20,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 22,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "cojin"
+     },
+     "cumplido": "cojin_lazo",
+     "muebles": [
+      "alfombra",
+      "cojin_lazo",
+      "lamparita"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 7
+    }
+   ]
+  },
+  {
+   "dia": 7,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 85.2,
+   "tarro": 0.0,
+   "km_cordones": 1.075,
+   "ojal": 2,
+   "habitaciones": [
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 20,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    }
+   ]
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "carrera",
+   "km": 4.1,
+   "km_contados": 4.1,
+   "crepuscular": false,
+   "lenta": false,
+   "km_otra": 4.3
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "llega",
+   "huesped": 4,
+   "especie": "raton",
+   "estilo": "bosque",
+   "gusto": "luz",
+   "rasgo": "dormilona",
+   "ilustre": null,
+   "destino": "banco"
+  },
+  {
+   "dia": 8,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 4.1
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 8,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 33.6,
+   "a_hucha": 3.36
+  },
+  {
+   "dia": 8,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "cojin",
+   "del_almacen": true
+  },
+  {
+   "dia": 8,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 1,
+   "item": "alfombra",
+   "papel": false
+  },
+  {
+   "dia": 8,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 3,
+   "item": "cojin",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 8,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "lampara_magdalena",
+   "coste": 90
+  },
+  {
+   "dia": 8,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "lampara_magdalena",
+   "del_almacen": false
+  },
+  {
+   "dia": 8,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 0,
+   "item": "lamparita",
+   "papel": false
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 8.4,
+   "a_hucha": 0.84
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "instalarse",
+   "huesped": 4,
+   "hab": 1,
+   "propina": 12
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 4,
+   "n": 0,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "lampara_magdalena"
+   }
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "lampara_magdalena",
+   "coste": 90
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "lampara_magdalena",
+   "del_almacen": false
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "deseo_cumplido",
+   "huesped": 4,
+   "item": "lampara_magdalena",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "lamparita",
+   "coste": 30
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "lamparita",
+   "del_almacen": false
+  },
+  {
+   "dia": 8,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 2.8,
+   "tarro": 0.0,
+   "km_cordones": 5.325,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "alfombra": 1,
+    "lamparita": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 22,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 29,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin_lazo",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 13
+    }
+   ]
+  },
+  {
+   "dia": 8,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 9.76,
+   "tarro": 0.0,
+   "km_cordones": 5.175,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 22,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 5,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita"
+     ],
+     "papel": null,
+     "n": 1,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    }
+   ]
+  },
+  {
+   "dia": 9,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 4.1
+  },
+  {
+   "dia": 9,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 9,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 4,
+   "n": 1,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "luz",
+    "estilo": "bosque"
+   }
+  },
+  {
+   "dia": 9,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 16.8,
+   "a_hucha": 1.68
+  },
+  {
+   "dia": 9,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 16.8,
+   "a_hucha": 1.68
+  },
+  {
+   "dia": 9,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 17.92,
+   "tarro": 0.0,
+   "km_cordones": 5.325,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "alfombra": 1,
+    "lamparita": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 24,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 31,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin_lazo",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 13
+    }
+   ]
+  },
+  {
+   "dia": 9,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 24.88,
+   "tarro": 0.0,
+   "km_cordones": 5.175,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 24,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 7,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    }
+   ]
+  },
+  {
+   "dia": 10,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 4.1
+  },
+  {
+   "dia": 10,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 10,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 16.8,
+   "a_hucha": 1.68
+  },
+  {
+   "dia": 10,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 33.04,
+   "tarro": 0.0,
+   "km_cordones": 5.325,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "alfombra": 1,
+    "lamparita": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 26,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 33,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin_lazo",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 13
+    }
+   ]
+  },
+  {
+   "dia": 10,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 24.88,
+   "tarro": 16.8,
+   "km_cordones": 5.175,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 26,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 9,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    }
+   ]
+  },
+  {
+   "dia": 11,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 4.1
+  },
+  {
+   "dia": 11,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 11,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 16.8,
+   "a_hucha": 1.68
+  },
+  {
+   "dia": 11,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 48.16,
+   "tarro": 0.0,
+   "km_cordones": 5.325,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "alfombra": 1,
+    "lamparita": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 28,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 35,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin_lazo",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 13
+    }
+   ]
+  },
+  {
+   "dia": 11,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 24.88,
+   "tarro": 33.6,
+   "km_cordones": 5.175,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 28,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 11,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    }
+   ]
+  },
+  {
+   "dia": 12,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 4.1
+  },
+  {
+   "dia": 12,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 12,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 50.4,
+   "a_hucha": 5.04
+  },
+  {
+   "dia": 12,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "cojin",
+   "coste": 25
+  },
+  {
+   "dia": 12,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "cojin",
+   "del_almacen": false
+  },
+  {
+   "dia": 12,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 48.16,
+   "tarro": 16.8,
+   "km_cordones": 5.325,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "alfombra": 1,
+    "lamparita": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 30,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 37,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin_lazo",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 13
+    }
+   ]
+  },
+  {
+   "dia": 12,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 45.24,
+   "tarro": 0.0,
+   "km_cordones": 5.175,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 30,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 13,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    }
+   ]
+  },
+  {
+   "dia": 13,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 4.1
+  },
+  {
+   "dia": 13,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 13,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 3,
+   "n": 3,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "textil",
+    "estilo": "huerta"
+   }
+  },
+  {
+   "dia": 13,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 16.8,
+   "a_hucha": 1.68
+  },
+  {
+   "dia": 13,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 48.16,
+   "tarro": 33.6,
+   "km_cordones": 5.325,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "alfombra": 1,
+    "lamparita": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 32,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 39,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "textil",
+      "estilo": "huerta"
+     },
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin_lazo",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 4,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 13
+    }
+   ]
+  },
+  {
+   "dia": 13,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 60.36,
+   "tarro": 0.0,
+   "km_cordones": 5.175,
+   "ojal": 2,
+   "habitaciones": [
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 32,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 15,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    }
+   ]
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "carrera",
+   "km": 2.9,
+   "km_contados": 2.9,
+   "crepuscular": false,
+   "lenta": false,
+   "km_otra": 4.3
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "llega",
+   "huesped": 5,
+   "especie": "erizo",
+   "estilo": "dulce",
+   "gusto": "plantas",
+   "rasgo": "golosa",
+   "ilustre": null,
+   "destino": "banco"
+  },
+  {
+   "dia": 14,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 7.0
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 4.3
+  },
+  {
+   "dia": 14,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 50.4,
+   "a_hucha": 5.04
+  },
+  {
+   "dia": 14,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "alfombra",
+   "del_almacen": true
+  },
+  {
+   "dia": 14,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 1,
+   "item": "cojin_lazo",
+   "papel": false
+  },
+  {
+   "dia": 14,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 3,
+   "item": "alfombra",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 14,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "papel_dulce",
+   "coste": 100
+  },
+  {
+   "dia": 14,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "papel_dulce",
+   "del_almacen": false
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 16.8,
+   "a_hucha": 1.68
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "instalarse",
+   "huesped": 5,
+   "hab": 2,
+   "propina": 12
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 5,
+   "n": 0,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "maceta"
+   }
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "maceta",
+   "coste": 30
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "maceta",
+   "del_almacen": false
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "deseo_cumplido",
+   "huesped": 5,
+   "item": "maceta",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "lamparita",
+   "coste": 30
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "lamparita",
+   "del_almacen": false
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "cojin",
+   "coste": 25
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "cojin",
+   "del_almacen": false
+  },
+  {
+   "dia": 14,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 18.52,
+   "tarro": 0.0,
+   "km_cordones": 6.05,
+   "ojal": 3,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin_lazo": 1,
+    "lamparita": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 34,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": "papel_dulce",
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 46,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 4,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    }
+   ]
+  },
+  {
+   "dia": 14,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 27.48,
+   "tarro": 0.0,
+   "km_cordones": 8.075,
+   "ojal": 3,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 34,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 17,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 5,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 1,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    }
+   ]
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "carrera",
+   "km": 3.1,
+   "km_contados": 3.1,
+   "crepuscular": false,
+   "lenta": false,
+   "km_otra": 7.0
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "llega",
+   "huesped": 6,
+   "especie": "erizo",
+   "estilo": "bosque",
+   "gusto": "golosinas",
+   "rasgo": "presumida",
+   "ilustre": null,
+   "destino": "banco"
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 7.0
+  },
+  {
+   "dia": 15,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 7.4
+  },
+  {
+   "dia": 15,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 5,
+   "n": 1,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "plantas",
+    "estilo": "dulce"
+   }
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 16.8,
+   "a_hucha": 1.68
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "instalarse",
+   "huesped": 6,
+   "hab": 2,
+   "propina": 12
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 6,
+   "n": 0,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "galletas"
+   }
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "galletas",
+   "coste": 30
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "galletas",
+   "del_almacen": false
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 6,
+   "item": "galletas",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "lamparita",
+   "del_almacen": true
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "cojin_lazo",
+   "del_almacen": true
+  },
+  {
+   "dia": 15,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 40.64,
+   "tarro": 0.0,
+   "km_cordones": 9.15,
+   "ojal": 3,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 36,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": "papel_dulce",
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 48,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 4,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 5,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 1,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 16
+    }
+   ]
+  },
+  {
+   "dia": 15,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 27.48,
+   "tarro": 25.2,
+   "km_cordones": 8.85,
+   "ojal": 3,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 36,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 19,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 7,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    }
+   ]
+  },
+  {
+   "dia": 16,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 7.0
+  },
+  {
+   "dia": 16,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 7.4
+  },
+  {
+   "dia": 16,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 6,
+   "n": 1,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "golosinas",
+    "estilo": "bosque"
+   }
+  },
+  {
+   "dia": 16,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 25.2,
+   "a_hucha": 2.52
+  },
+  {
+   "dia": 16,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 63.32,
+   "tarro": 0.0,
+   "km_cordones": 9.15,
+   "ojal": 3,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 38,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "dulce"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": "papel_dulce",
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 50,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 4,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 7,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "bosque"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 16
+    }
+   ]
+  },
+  {
+   "dia": 16,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 27.48,
+   "tarro": 50.4,
+   "km_cordones": 8.85,
+   "ojal": 3,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {},
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 38,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 21,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 9,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    }
+   ]
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "elige_pagina",
+   "pagina": "bosque_1"
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "carrera",
+   "km": 3.1,
+   "km_contados": 3.1,
+   "crepuscular": false,
+   "lenta": false,
+   "km_otra": 7.0
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "llega",
+   "huesped": 7,
+   "especie": "rana",
+   "estilo": "huerta",
+   "gusto": "plantas",
+   "rasgo": "golosa",
+   "ilustre": null,
+   "destino": "de_paso"
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 7.0
+  },
+  {
+   "dia": 17,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 10.5
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 25.2,
+   "a_hucha": 2.52
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "de_paso_atendido",
+   "huesped": 7,
+   "item": null,
+   "compra": false,
+   "ok": 0
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "roscon",
+   "coste": 70
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "roscon",
+   "del_almacen": false
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 0,
+   "item": "cojin_lazo",
+   "papel": false
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 1,
+   "item": "roscon",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 17,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 75.6,
+   "a_hucha": 7.56
+  },
+  {
+   "dia": 17,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "cojin_lazo",
+   "coste": 70
+  },
+  {
+   "dia": 17,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "cojin_lazo",
+   "del_almacen": false
+  },
+  {
+   "dia": 17,
+   "posada": "Cristina",
+   "tipo": "sale",
+   "hab": 2,
+   "item": "cojin",
+   "papel": false
+  },
+  {
+   "dia": 17,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 41.0,
+   "tarro": 0.0,
+   "km_cordones": 12.25,
+   "ojal": 4,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": 7,
+   "almacen": {
+    "cojin_lazo": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 45,
+     "corazones": 3,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "roscon",
+     "muebles": [
+      "galletas",
+      "lampara_magdalena",
+      "roscon"
+     ],
+     "papel": "papel_dulce",
+     "n": 2,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 18
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 52,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 4,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 9,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "golosinas",
+      "estilo": "bosque"
+     },
+     "cumplido": "galletas",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 16
+    }
+   ]
+  },
+  {
+   "dia": 17,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 25.52,
+   "tarro": 0.0,
+   "km_cordones": 9.625,
+   "ojal": 3,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 40,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 23,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 11,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    }
+   ]
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "de_paso_se_despide",
+   "huesped": 7,
+   "propina": 8,
+   "a": null
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 7.0
+  },
+  {
+   "dia": 18,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 10.5
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 1,
+   "n": 2,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "cojin_lazo"
+   }
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 27.6,
+   "a_hucha": 2.76
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "cojin_lazo",
+   "del_almacen": true
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 0,
+   "item": "galletas",
+   "papel": false
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 1,
+   "item": "cojin_lazo",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "roscon",
+   "coste": 70
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "roscon",
+   "del_almacen": false
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 2,
+   "item": "cojin_lazo",
+   "papel": false
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 6,
+   "item": "roscon",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 18,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 25.2,
+   "a_hucha": 2.52
+  },
+  {
+   "dia": 18,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 53.84,
+   "tarro": 0.0,
+   "km_cordones": 12.25,
+   "ojal": 4,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin_lazo": 1,
+    "galletas": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 53,
+     "corazones": 3,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "cojin_lazo",
+     "muebles": [
+      "lampara_magdalena",
+      "roscon",
+      "cojin_lazo"
+     ],
+     "papel": "papel_dulce",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 23
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 54,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 4,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 16,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "roscon",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "roscon"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 19
+    }
+   ]
+  },
+  {
+   "dia": 18,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 48.2,
+   "tarro": 0.0,
+   "km_cordones": 9.625,
+   "ojal": 3,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 42,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "huerta"
+     },
+     "cumplido": "lamparita",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 1
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 25,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 13,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    }
+   ]
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "elige_pagina",
+   "pagina": "bosque_1"
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "carrera",
+   "km": 4.2,
+   "km_contados": 4.2,
+   "crepuscular": true,
+   "lenta": false,
+   "km_otra": 10.5
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "llega",
+   "huesped": 8,
+   "especie": "raton",
+   "estilo": "bosque",
+   "gusto": "plantas",
+   "rasgo": "cotilla",
+   "ilustre": null,
+   "destino": "de_paso"
+  },
+  {
+   "dia": 19,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 11.2
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 10.5
+  },
+  {
+   "dia": 19,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 3,
+   "n": 4,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "camilla"
+   }
+  },
+  {
+   "dia": 19,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 6,
+   "n": 2,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "papel_bosque"
+   }
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 25.2,
+   "a_hucha": 2.52
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "de_paso_atendido",
+   "huesped": 8,
+   "item": null,
+   "compra": false,
+   "ok": 0
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "farol_seta",
+   "coste": 70
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "farol_seta",
+   "del_almacen": false
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "sale",
+   "hab": 0,
+   "item": "cojin",
+   "papel": false
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "deseo_cumplido",
+   "huesped": 2,
+   "item": "farol_seta",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 19,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 53.84,
+   "tarro": 27.6,
+   "km_cordones": 13.3,
+   "ojal": 4,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin_lazo": 1,
+    "galletas": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 56,
+     "corazones": 4,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "cojin_lazo",
+     "muebles": [
+      "lampara_magdalena",
+      "roscon",
+      "cojin_lazo"
+     ],
+     "papel": "papel_dulce",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 23
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 56,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 5,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 18,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "papel_bosque"
+     },
+     "cumplido": "roscon",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "roscon"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 19
+    }
+   ]
+  },
+  {
+   "dia": 19,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 25.88,
+   "tarro": 0.0,
+   "km_cordones": 13.825,
+   "ojal": 4,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": 8,
+   "almacen": {
+    "cojin": 2
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 49,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 20
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 27,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 15,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    }
+   ]
+  },
+  {
+   "dia": 20,
+   "posada": "Cristina",
+   "tipo": "de_paso_se_despide",
+   "huesped": 8,
+   "propina": 8,
+   "a": null
+  },
+  {
+   "dia": 20,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 11.2
+  },
+  {
+   "dia": 20,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 10.5
+  },
+  {
+   "dia": 20,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 2,
+   "n": 2,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "camilla"
+   }
+  },
+  {
+   "dia": 20,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 25.2,
+   "a_hucha": 2.52
+  },
+  {
+   "dia": 20,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 53.84,
+   "tarro": 55.2,
+   "km_cordones": 13.3,
+   "ojal": 4,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin_lazo": 1,
+    "galletas": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 59,
+     "corazones": 4,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "cojin_lazo",
+     "muebles": [
+      "lampara_magdalena",
+      "roscon",
+      "cojin_lazo"
+     ],
+     "papel": "papel_dulce",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 23
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 58,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 5,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 20,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "papel_bosque"
+     },
+     "cumplido": "roscon",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "roscon"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 19
+    }
+   ]
+  },
+  {
+   "dia": 20,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 56.56,
+   "tarro": 0.0,
+   "km_cordones": 13.825,
+   "ojal": 4,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 2
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 51,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 20
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 29,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "luz",
+      "estilo": "bosque"
+     },
+     "cumplido": "lampara_magdalena",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 9
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 17,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    }
+   ]
+  },
+  {
+   "dia": 21,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 11.2
+  },
+  {
+   "dia": 21,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 10.5
+  },
+  {
+   "dia": 21,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 82.8,
+   "a_hucha": 8.28
+  },
+  {
+   "dia": 21,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "papel_bosque",
+   "coste": 100
+  },
+  {
+   "dia": 21,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "papel_bosque",
+   "del_almacen": false
+  },
+  {
+   "dia": 21,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 6,
+   "item": "papel_bosque",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 21,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 25.2,
+   "a_hucha": 2.52
+  },
+  {
+   "dia": 21,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "farol_seta",
+   "coste": 70
+  },
+  {
+   "dia": 21,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "farol_seta",
+   "del_almacen": false
+  },
+  {
+   "dia": 21,
+   "posada": "Cristina",
+   "tipo": "sale",
+   "hab": 1,
+   "item": "cojin",
+   "papel": false
+  },
+  {
+   "dia": 21,
+   "posada": "Cristina",
+   "tipo": "deseo_cumplido",
+   "huesped": 4,
+   "item": "farol_seta",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 21,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 53.36,
+   "tarro": 0.0,
+   "km_cordones": 13.3,
+   "ojal": 4,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin_lazo": 1,
+    "galletas": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 62,
+     "corazones": 4,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "cojin_lazo",
+     "muebles": [
+      "lampara_magdalena",
+      "roscon",
+      "cojin_lazo"
+     ],
+     "papel": "papel_dulce",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 23
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 60,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 5,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 27,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "papel_bosque",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "roscon"
+     ],
+     "papel": "papel_bosque",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 26
+    }
+   ]
+  },
+  {
+   "dia": 21,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 34.24,
+   "tarro": 0.0,
+   "km_cordones": 13.825,
+   "ojal": 4,
+   "habitaciones": [
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 3
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 53,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 20
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 36,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 22
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 19,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    }
+   ]
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "carrera",
+   "km": 3.7,
+   "km_contados": 3.7,
+   "crepuscular": false,
+   "lenta": true,
+   "km_otra": 10.5
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "llega",
+   "huesped": 9,
+   "especie": "rana",
+   "estilo": "bosque",
+   "gusto": "plantas",
+   "rasgo": "musical",
+   "ilustre": null,
+   "destino": "banco"
+  },
+  {
+   "dia": 22,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 14.899999999999999
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 10.5
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 4,
+   "n": 2,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "manta_hojas"
+   }
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 25.2,
+   "a_hucha": 2.52
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "instalarse",
+   "huesped": 9,
+   "hab": 3,
+   "propina": 12
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 9,
+   "n": 0,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "maceta"
+   }
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "maceta",
+   "coste": 30
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 3,
+   "item": "maceta",
+   "del_almacen": false
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "deseo_cumplido",
+   "huesped": 9,
+   "item": "maceta",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "lamparita",
+   "coste": 30
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 3,
+   "item": "lamparita",
+   "del_almacen": false
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 3,
+   "item": "cojin",
+   "del_almacen": true
+  },
+  {
+   "dia": 22,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 53.36,
+   "tarro": 27.6,
+   "km_cordones": 14.225,
+   "ojal": 5,
+   "habitaciones": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin_lazo": 1,
+    "galletas": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "orejeras",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 65,
+     "corazones": 4,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "cojin_lazo",
+     "muebles": [
+      "lampara_magdalena",
+      "roscon",
+      "cojin_lazo"
+     ],
+     "papel": "papel_dulce",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 23
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 62,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 5,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 29,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "papel_bosque",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "roscon"
+     ],
+     "papel": "papel_bosque",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 26
+    }
+   ]
+  },
+  {
+   "dia": 22,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 33.92,
+   "tarro": 0.0,
+   "km_cordones": 17.525,
+   "ojal": 5,
+   "habitaciones": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 2
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "orejeras",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 55,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 20
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 38,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "manta_hojas"
+     },
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 22
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 21,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    },
+    {
+     "id": 9,
+     "hab": 3,
+     "pts": 5,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 1,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 23
+    }
+   ]
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "carrera",
+   "km": 4.8,
+   "km_contados": 4.8,
+   "crepuscular": false,
+   "lenta": false,
+   "km_otra": 14.899999999999999
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "llega",
+   "huesped": 10,
+   "especie": "topo",
+   "estilo": "bosque",
+   "gusto": "textil",
+   "rasgo": "musical",
+   "ilustre": null,
+   "destino": "banco"
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 14.899999999999999
+  },
+  {
+   "dia": 23,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 15.3
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 1,
+   "n": 3,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "golosinas",
+    "estilo": "dulce"
+   }
+  },
+  {
+   "dia": 23,
+   "posada": "Cristina",
+   "tipo": "deseo",
+   "huesped": 9,
+   "n": 1,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "plantas",
+    "estilo": "bosque"
+   }
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "recoger",
+   "tarro": 55.2,
+   "a_hucha": 5.52
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "instalarse",
+   "huesped": 10,
+   "hab": 3,
+   "propina": 12
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 10,
+   "n": 0,
+   "deseo": {
+    "tipo": "concreto",
+    "item": "cojin"
+   }
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "galletas",
+   "del_almacen": true
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 0,
+   "item": "lampara_magdalena",
+   "papel": false
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 1,
+   "item": "galletas",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "cojin",
+   "coste": 25
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 3,
+   "item": "cojin",
+   "del_almacen": false
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "deseo_cumplido",
+   "huesped": 10,
+   "item": "cojin",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 0,
+   "item": "lampara_magdalena",
+   "del_almacen": true
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "sale",
+   "hab": 0,
+   "item": "cojin_lazo",
+   "papel": false
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 3,
+   "item": "cojin_lazo",
+   "del_almacen": true
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "pagar",
+   "motivo": "decoracion",
+   "item": "lamparita",
+   "coste": 30
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "colocar",
+   "hab": 3,
+   "item": "lamparita",
+   "del_almacen": false
+  },
+  {
+   "dia": 23,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 110.04,
+   "tarro": 0.0,
+   "km_cordones": 19.025,
+   "ojal": 6,
+   "habitaciones": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin_lazo": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "orejeras",
+    "pañuelo_lunares",
+    "sombrero_paja",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 73,
+     "corazones": 4,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "galletas",
+     "muebles": [
+      "roscon",
+      "galletas",
+      "lampara_magdalena"
+     ],
+     "papel": "papel_dulce",
+     "n": 4,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 28
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 64,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 5,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 31,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "papel_bosque",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "roscon"
+     ],
+     "papel": "papel_bosque",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 26
+    },
+    {
+     "id": 10,
+     "hab": 3,
+     "pts": 5,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin",
+      "cojin_lazo",
+      "lamparita"
+     ],
+     "papel": null,
+     "n": 1,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 24
+    }
+   ]
+  },
+  {
+   "dia": 23,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 33.92,
+   "tarro": 33.6,
+   "km_cordones": 18.725,
+   "ojal": 6,
+   "habitaciones": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 2
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "orejeras",
+    "pañuelo_lunares",
+    "sombrero_paja",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 57,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 20
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 40,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "manta_hojas"
+     },
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 22
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 23,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    },
+    {
+     "id": 9,
+     "hab": 3,
+     "pts": 7,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "bosque"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 23
+    }
+   ]
+  },
+  {
+   "dia": 24,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 14.899999999999999
+  },
+  {
+   "dia": 24,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 15.3
+  },
+  {
+   "dia": 24,
+   "posada": "Mei",
+   "tipo": "deseo",
+   "huesped": 10,
+   "n": 1,
+   "deseo": {
+    "tipo": "abierto",
+    "gusto": "textil",
+    "estilo": "bosque"
+   }
+  },
+  {
+   "dia": 24,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 110.04,
+   "tarro": 36.0,
+   "km_cordones": 19.025,
+   "ojal": 6,
+   "habitaciones": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin_lazo": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "orejeras",
+    "pañuelo_lunares",
+    "sombrero_paja",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 76,
+     "corazones": 4,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "galletas",
+     "muebles": [
+      "roscon",
+      "galletas",
+      "lampara_magdalena"
+     ],
+     "papel": "papel_dulce",
+     "n": 4,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 28
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 66,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 5,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 33,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "papel_bosque",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "roscon"
+     ],
+     "papel": "papel_bosque",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 26
+    },
+    {
+     "id": 10,
+     "hab": 3,
+     "pts": 7,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "textil",
+      "estilo": "bosque"
+     },
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin",
+      "cojin_lazo",
+      "lamparita"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 24
+    }
+   ]
+  },
+  {
+   "dia": 24,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 33.92,
+   "tarro": 67.2,
+   "km_cordones": 18.725,
+   "ojal": 6,
+   "habitaciones": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin": 2
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "orejeras",
+    "pañuelo_lunares",
+    "sombrero_paja",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 59,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 20
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 42,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "manta_hojas"
+     },
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lampara_magdalena",
+      "lamparita",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 22
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 25,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin_lazo"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    },
+    {
+     "id": 9,
+     "hab": 3,
+     "pts": 9,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "bosque"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 23
+    }
+   ]
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "elige_pagina",
+   "pagina": "huerta_1"
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "carrera",
+   "km": 3.9,
+   "km_contados": 3.9,
+   "crepuscular": true,
+   "lenta": false,
+   "km_otra": 15.3
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "llega",
+   "huesped": 11,
+   "especie": "topo",
+   "estilo": "huerta",
+   "gusto": "plantas",
+   "rasgo": "coleccionista",
+   "ilustre": null,
+   "destino": "de_paso"
+  },
+  {
+   "dia": 25,
+   "posada": "Mei",
+   "tipo": "cordones",
+   "km_otra": 18.799999999999997
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "cordones",
+   "km_otra": 15.3
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "recoger",
+   "tarro": 100.8,
+   "a_hucha": 10.08
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "de paso",
+   "item": "maceta",
+   "coste": 30
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "de_paso_atendido",
+   "huesped": 11,
+   "item": "maceta",
+   "compra": true,
+   "ok": 1
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "pagar",
+   "motivo": "deseos",
+   "item": "manta_hojas",
+   "coste": 80
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 1,
+   "item": "manta_hojas",
+   "del_almacen": false
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "sale",
+   "hab": 1,
+   "item": "lampara_magdalena",
+   "papel": false
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "deseo_cumplido",
+   "huesped": 4,
+   "item": "manta_hojas",
+   "de_su_estilo": false,
+   "propina": 25,
+   "capricho": false
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "colocar",
+   "hab": 2,
+   "item": "lampara_magdalena",
+   "del_almacen": true
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "sale",
+   "hab": 2,
+   "item": "lamparita",
+   "papel": false
+  },
+  {
+   "dia": 25,
+   "posada": "Mei",
+   "tipo": "estado",
+   "monedas": 110.04,
+   "tarro": 72.0,
+   "km_cordones": 20.0,
+   "ojal": 6,
+   "habitaciones": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": null,
+   "almacen": {
+    "cojin_lazo": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "papel_bosque",
+    "papel_dulce",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "orejeras",
+    "pañuelo_lunares",
+    "sombrero_paja",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 1,
+     "hab": 0,
+     "pts": 79,
+     "corazones": 4,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "galletas",
+     "muebles": [
+      "roscon",
+      "galletas",
+      "lampara_magdalena"
+     ],
+     "papel": "papel_dulce",
+     "n": 4,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 28
+    },
+    {
+     "id": 3,
+     "hab": 1,
+     "pts": 68,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "alfombra",
+     "muebles": [
+      "lamparita",
+      "cojin",
+      "alfombra"
+     ],
+     "papel": null,
+     "n": 5,
+     "deseos_cumplidos": 4,
+     "espera_hasta": 19
+    },
+    {
+     "id": 6,
+     "hab": 2,
+     "pts": 35,
+     "corazones": 3,
+     "cara": "contento",
+     "deseo": null,
+     "cumplido": "papel_bosque",
+     "muebles": [
+      "galletas",
+      "lamparita",
+      "roscon"
+     ],
+     "papel": "papel_bosque",
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 26
+    },
+    {
+     "id": 10,
+     "hab": 3,
+     "pts": 9,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "textil",
+      "estilo": "bosque"
+     },
+     "cumplido": "cojin",
+     "muebles": [
+      "cojin",
+      "cojin_lazo",
+      "lamparita"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 24
+    }
+   ]
+  },
+  {
+   "dia": 25,
+   "posada": "Cristina",
+   "tipo": "estado",
+   "monedas": 39.64,
+   "tarro": 0.0,
+   "km_cordones": 22.625,
+   "ojal": 7,
+   "habitaciones": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "banco": [],
+   "de_paso": 11,
+   "almacen": {
+    "cojin": 2,
+    "lamparita": 1,
+    "maceta": 1
+   },
+   "catalogo": [
+    "alfombra",
+    "camilla",
+    "candil",
+    "cojin",
+    "cojin_lazo",
+    "farol_seta",
+    "galletas",
+    "lampara_magdalena",
+    "lamparita",
+    "libros",
+    "maceta",
+    "manta_hojas",
+    "mantel",
+    "papel_bosque",
+    "papel_dulce",
+    "papel_huerta",
+    "roscon"
+   ],
+   "ropa": [
+    "bufanda_cordon",
+    "delantal"
+   ],
+   "ropa_disp": [
+    "bufanda_cordon",
+    "chubasquero",
+    "corona_reyes",
+    "delantal",
+    "diadema_flor",
+    "gorro_lana",
+    "orejeras",
+    "pañuelo_lunares",
+    "sombrero_paja",
+    "zapatillas_mini"
+   ],
+   "huespedes": [
+    {
+     "id": 2,
+     "hab": 0,
+     "pts": 61,
+     "corazones": 4,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "concreto",
+      "item": "camilla"
+     },
+     "cumplido": "farol_seta",
+     "muebles": [
+      "lamparita",
+      "lampara_magdalena",
+      "farol_seta"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 2,
+     "espera_hasta": 20
+    },
+    {
+     "id": 4,
+     "hab": 1,
+     "pts": 49,
+     "corazones": 3,
+     "cara": "encantado",
+     "deseo": null,
+     "cumplido": "manta_hojas",
+     "muebles": [
+      "lamparita",
+      "farol_seta",
+      "manta_hojas"
+     ],
+     "papel": null,
+     "n": 3,
+     "deseos_cumplidos": 3,
+     "espera_hasta": 30
+    },
+    {
+     "id": 5,
+     "hab": 2,
+     "pts": 27,
+     "corazones": 2,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "dulce"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "cojin_lazo",
+      "lampara_magdalena"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 15
+    },
+    {
+     "id": 9,
+     "hab": 3,
+     "pts": 11,
+     "corazones": 1,
+     "cara": "contento",
+     "deseo": {
+      "tipo": "abierto",
+      "gusto": "plantas",
+      "estilo": "bosque"
+     },
+     "cumplido": "maceta",
+     "muebles": [
+      "maceta",
+      "lamparita",
+      "cojin"
+     ],
+     "papel": null,
+     "n": 2,
+     "deseos_cumplidos": 1,
+     "espera_hasta": 23
+    }
+   ]
+  }
+ ]
+}

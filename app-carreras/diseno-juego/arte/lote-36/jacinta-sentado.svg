@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="detras">
+<g transform="translate(28 39)">
+<path d="M0 0C-27 -44 -33 -7 -19 0C-30 20 -10 23 0 0C10 22 30 18 20 0C34 -18 23 -39 0 0Z" fill="#F4A3A0" stroke="#4A2832" />
+<ellipse cx="-17" cy="-10" rx="5" ry="5" fill="#FFF5E3" stroke="none" />
+<ellipse cx="17" cy="-10" rx="5" ry="5" fill="#FFF5E3" stroke="none" />
+<ellipse cx="-15" cy="8" rx="4" ry="4" fill="#EBB574" stroke="none" />
+<ellipse cx="15" cy="8" rx="4" ry="4" fill="#EBB574" stroke="none" />
+</g>
+<path d="M22 18Q21 8 16 6M34 18Q36 8 40 6" fill="none" stroke="#4A2832" />
+<ellipse cx="16" cy="6" rx="3" ry="3" fill="#4A2832" stroke="none" />
+<ellipse cx="40" cy="6" rx="3" ry="3" fill="#4A2832" stroke="none" />
+</g>
+<g id="cuerpo">
+<path d="M18 42C8 52 14 58 28 57Q48 59 38 42Z" fill="#C8C8C8" stroke="#4A2832" />
+<path d="M16 50Q26 57 40 51Q39 58 22 56Z" fill="#A0A0A0" stroke="none" />
+<path d="M11 30C10 10 46 10 45 30Q46 44 28 44Q11 44 11 30Z" fill="#C8C8C8" stroke="#4A2832" />
+</g>
+<g id="delante">
+<g transform="translate(28 17)">
+<g transform="rotate(0)">
+<ellipse cx="0" cy="-4" rx="3.16" ry="4" fill="#D4C6F0" stroke="none" />
+</g>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-4" rx="3.16" ry="4" fill="#D4C6F0" stroke="none" />
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-4" rx="3.16" ry="4" fill="#D4C6F0" stroke="none" />
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-4" rx="3.16" ry="4" fill="#D4C6F0" stroke="none" />
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-4" rx="3.16" ry="4" fill="#D4C6F0" stroke="none" />
+</g>
+<ellipse cx="0" cy="0" rx="2.72" ry="2.72" fill="#EBB574" stroke="none" />
+</g>
+<path d="M21 45H35L32 57H24Z" fill="#EBB574" stroke="none" />
+<rect x="21" y="48" width="14" height="3" rx="0" fill="#4A2832" stroke="none" />
+<path d="M17 46Q13 49 24 53Q29 52 24 48M39 46Q43 50 32 53Q27 52 32 48" fill="#C8C8C8" stroke="#4A2832"/>
+<g transform="translate(17 56)">
+<g transform="rotate(-27)">
+<ellipse cx="0" cy="0" rx="6" ry="6" fill="#C8C8C8" stroke="#4A2832"/>
+<ellipse cx="0" cy="1" rx="3" ry="3" fill="#A0A0A0" stroke="none"/>
+</g>
+</g>
+<g transform="translate(39 56)">
+<g transform="rotate(25)">
+<ellipse cx="0" cy="0" rx="6" ry="6" fill="#C8C8C8" stroke="#4A2832"/>
+<ellipse cx="0" cy="1" rx="3" ry="3" fill="#A0A0A0" stroke="none"/>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="detras">
+<path d="M10 28L8 4L24 17L32 17L48 4L46 28Z" fill="#C8C8C8" stroke="#4A2832" />
+<path d="M11 10L20 17L13 22ZM45 10L43 22L36 17Z" fill="#F4A3A0" stroke="none" />
+<path d="M36 58Q53 60 54 30Q44 32 41 43L35 51Z" fill="#C8C8C8" stroke="#4A2832" />
+<path d="M53 32L51 44L47 41L44 43Q45 37 53 32" fill="#FFF5E3" stroke="none" />
+</g>
+<g id="cuerpo">
+<path d="M18 42C12 54 14 62 28 60Q47 64 38 42Z" fill="#C8C8C8" stroke="#4A2832" />
+<path d="M17 51Q24 62 39 52Q40 62 21 59Z" fill="#A0A0A0" stroke="none" />
+<path d="M11 30C10 10 46 10 45 30Q46 44 28 44Q11 44 11 30Z" fill="#C8C8C8" stroke="#4A2832" />
+</g>
+<g id="delante">
+<path d="M12 30Q24 33 28 40Q35 33 44 30Q41 44 28 43Q14 43 12 30" fill="#FFF5E3" stroke="none" />
+<path d="M26.5 31Q28 30 29.5 31Q28 34 26.5 31" fill="#4A2832" stroke="none" />
+<g transform="translate(17 58)">
+<g transform="rotate(-18)">
+<ellipse cx="0" cy="0" rx="6" ry="4" fill="#C8C8C8" stroke="#4A2832"/>
+<ellipse cx="0" cy="2" rx="3" ry="1" fill="#A0A0A0" stroke="none"/>
+</g>
+</g>
+<g transform="translate(17 46)">
+<g transform="rotate(50)">
+<ellipse cx="0" cy="4" rx="3.8" ry="6" fill="#C8C8C8" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(36 55)">
+<g transform="rotate(-24)">
+<ellipse cx="0" cy="0" rx="4" ry="4" fill="#C8C8C8" stroke="#4A2832"/>
+<ellipse cx="0" cy="2" rx="3" ry="1" fill="#A0A0A0" stroke="none"/>
+</g>
+</g>
+<g transform="translate(39 46)">
+<g transform="rotate(39)">
+<ellipse cx="0" cy="4" rx="3.8" ry="6" fill="#C8C8C8" stroke="#4A2832"/>
+</g>
+</g>
+</g>
+</svg>

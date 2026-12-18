@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g opacity="0.32">
+<ellipse cx="234" cy="192" rx="9" ry="9" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="234" cy="192" rx="6.03" ry="6.03" fill="#EBB574" stroke="none"/>
+</g>
+<ellipse cx="232" cy="189" rx="2.6" ry="1.6" fill="#B5E3CC" stroke="none"/>
+<ellipse cx="236" cy="189" rx="2.5" ry="1.6" fill="#CFE4F3" stroke="none"/>
+<ellipse cx="234" cy="192" rx="2.6" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+<g opacity="0.32">
+<ellipse cx="250" cy="219" rx="8" ry="8" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="250" cy="219" rx="5.36" ry="5.36" fill="#EBB574" stroke="none"/>
+</g>
+<ellipse cx="248" cy="216" rx="2.6" ry="1.6" fill="#B5E3CC" stroke="none"/>
+<ellipse cx="252" cy="216" rx="2.5" ry="1.6" fill="#CFE4F3" stroke="none"/>
+<ellipse cx="250" cy="219" rx="2.6" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+<g opacity="0.32">
+<ellipse cx="272" cy="240" rx="10" ry="10" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="272" cy="240" rx="6.7" ry="6.7" fill="#EBB574" stroke="none"/>
+</g>
+<ellipse cx="270" cy="237" rx="2.6" ry="1.6" fill="#B5E3CC" stroke="none"/>
+<ellipse cx="274" cy="237" rx="2.5" ry="1.6" fill="#CFE4F3" stroke="none"/>
+<ellipse cx="272" cy="240" rx="2.6" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+<g opacity="0.32">
+<ellipse cx="301" cy="267" rx="9" ry="9" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="301" cy="267" rx="6.03" ry="6.03" fill="#EBB574" stroke="none"/>
+</g>
+<ellipse cx="299" cy="264" rx="2.6" ry="1.6" fill="#B5E3CC" stroke="none"/>
+<ellipse cx="303" cy="264" rx="2.5" ry="1.6" fill="#CFE4F3" stroke="none"/>
+<ellipse cx="301" cy="267" rx="2.6" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+</g>
+</svg>

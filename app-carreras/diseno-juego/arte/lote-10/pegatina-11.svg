@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g id="icono">
+<path d="M5 33Q1 9 23 6Q52 -2 58 22Q67 54 41 58Q8 65 5 33Z" fill="#FFF5E3" stroke="#4A2832"/>
+<g transform="translate(8 8)">
+<path d="M4 42L19 15L38 26Z" fill="#F4A3A0" stroke="none"/>
+<path d="M32.9 -0.8L36.5 11.4L48.7 14.9L38.3 22.2L38.7 34.9L28.6 27.2L16.6 31.5L20.8 19.5L13.0 9.5L25.7 9.7Z" fill="#EBB574" stroke="none"/>
+</g>
+</g>
+</svg>

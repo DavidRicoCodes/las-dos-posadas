@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(168 68)">
+<rect x="3" y="3" width="40" height="40" rx="3" fill="#C4874D" stroke="#4A2832"/>
+<rect x="7" y="7" width="32" height="32" rx="1" fill="#F6E3C3" stroke="#4A2832"/>
+<path d="M13 36Q21 23 32 12" fill="none" stroke="#4A2832"/>
+<g transform="translate(17 30)">
+<g transform="rotate(-15)">
+<path d="M0 0Q-7 -1 -4 -10Q2 -8 0 0Q5 -7 11 -3Q9 2 0 0" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+<g transform="translate(22 24)">
+<g transform="rotate(-15)">
+<path d="M0 0Q-7 -1 -4 -10Q2 -8 0 0Q5 -7 11 -3Q9 2 0 0" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+<g transform="translate(27 18)">
+<g transform="rotate(-15)">
+<path d="M0 0Q-7 -1 -4 -10Q2 -8 0 0Q5 -7 11 -3Q9 2 0 0" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

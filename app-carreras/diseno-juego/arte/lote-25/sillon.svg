@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<path d="M133 393L141 392L140 406H134ZM181 393L190 391L188 406H182Z" fill="#C4874D" stroke="#4A2832"/>
+<path d="M131 381L129 347Q127 323 145 322Q162 316 181 323Q195 324 194 346L191 389Q161 399 131 381Z" fill="#F4A3A0" stroke="#4A2832"/>
+<path d="M137 365L136 342Q136 329 149 330Q174 326 185 334Q189 338 186 365" fill="#EE6F87" stroke="#4A2832"/>
+<ellipse cx="150" cy="345" rx="2.4" ry="2.4" fill="#EBB574" stroke="#4A2832"/>
+<ellipse cx="173" cy="344" rx="2.4" ry="2.4" fill="#EBB574" stroke="#4A2832"/>
+<path d="M140 336L147 342L143 341ZM152 347L158 353L154 352ZM179 337L176 343L175 340ZM170 346L165 353L166 349Z" fill="#F4A3A0" stroke="none"/>
+<path d="M128 371L193 369L193 392Q190 403 132 398Z" fill="#EE6F87" stroke="#4A2832"/>
+<path d="M134 372Q141 364 162 368Q188 365 189 374L188 386Q161 392 134 385Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M135 379Q155 384 188 379L187 385Q161 390 136 384Z" fill="#FCE0B8" stroke="none"/>
+<path d="M128 392L126 365C126 356 139 357 139 366L141 395Q135 400 128 392ZM182 393L183 364C184 355 196 356 196 365L194 391Q190 399 182 393Z" fill="#F4A3A0" stroke="#4A2832"/>
+<ellipse cx="133" cy="366" rx="4" ry="3" fill="#F6E3C3" stroke="#4A2832"/>
+<ellipse cx="190" cy="365" rx="4" ry="3" fill="#F6E3C3" stroke="#4A2832"/>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 0)" id="pieza"><g transform="translate(0 0)" id="fase-01"><path d="M55 96H68Q69 108 60 112L64 117L54 116Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M81 96H75Q74 105 78 109L74 116H81Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M55 108L61 110M77 110L81 109" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="translate(0 0)" id="fase-02" opacity="0"><path d="M55 96H61Q62 108 60 112L64 117L54 116Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M81 96H75Q74 105 78 109L74 116H81Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M55 108L61 110M77 110L81 109" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="translate(0 0)" id="fase-03" opacity="0"><path d="M55 96H55Q56 108 60 112L64 117L54 116Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M81 96H75Q74 105 78 109L74 116H81Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M55 108L61 110M77 110L81 109" fill="none" stroke="#4A2832"/>
+</g>
+</g>
+</svg>

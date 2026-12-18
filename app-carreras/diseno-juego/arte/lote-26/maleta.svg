@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 14 12" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<path d="M5 5V1H9V5" fill="none" stroke="#4A2832"/>
+<rect x="1" y="4" width="12" height="7" rx="1" fill="#EBB574" stroke="#4A2832"/>
+<rect x="3" y="5" width="2" height="5" rx="0" fill="#C4874D" stroke="none"/>
+<rect x="9" y="5" width="2" height="5" rx="0" fill="#C4874D" stroke="none"/>
+</g>
+</svg>

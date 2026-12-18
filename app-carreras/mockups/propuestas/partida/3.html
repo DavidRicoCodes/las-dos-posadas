@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El mapa de las tres aldeas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --musgo: #24352B;
+    --musgo-2: #31503A;
+    --crema: #F3E6C4;
+    --oro: #E0B04F;
+    --tinta: #1B1F1A;
+    --hierba: #7DB24A;
+    --ui-alto: 292px;
+    --titulo: "Jacquard 24", "Pixelify Sans", serif;
+    --pixel: "Pixelify Sans", system-ui, sans-serif;
+    /* marco de ventana: 9-slice dibujado en píxeles */
+    --marco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='10' height='12' fill='%231B1F1A'/%3E%3Crect x='0' y='1' width='12' height='10' fill='%231B1F1A'/%3E%3Crect x='1' y='1' width='10' height='10' fill='%23F3E6C4'/%3E%3Crect x='2' y='2' width='8' height='8' fill='%23B98A3E'/%3E%3Crect x='3' y='3' width='6' height='6' fill='%2324352B'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100dvh; overflow: hidden;
+    font-family: var(--pixel); color: var(--crema);
+    background: var(--hierba);
+  }
+  ::selection { background: var(--oro); color: var(--tinta); }
+  :focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; text-align: left; }
+
+  .ventana {
+    border: 9px solid transparent;
+    border-image: var(--marco) 3 fill / 9px stretch;
+    image-rendering: pixelated;
+    color: var(--crema);
+  }
+
+  .mapa { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--ui-alto) - 20px); }
+  #mapa { width: 100%; height: 100%; display: block; }
+
+  /* HUD */
+  .hud { position: absolute; z-index: 3; top: 8px; right: 8px; width: 218px; }
+  .viaje { padding: 2px 6px 4px; }
+  .viaje .cab { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .viaje h2 { font-family: var(--titulo); font-weight: 400; font-size: 25px; line-height: .95; color: var(--crema); }
+  .barra { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-top: 5px; }
+  .barra i { height: 10px; background: #12201A; box-shadow: inset 0 0 0 2px #3E5A44; position: relative; }
+  .barra i b { position: absolute; inset: 0; background: var(--oro); box-shadow: inset 0 -3px 0 #B98A3E; }
+  .viaje p { font-size: 14px; margin-top: 4px; color: #E6D8B4; }
+  .bolsa { display: flex; align-items: center; gap: 5px; }
+  .bolsa svg { width: 20px; height: 20px; }
+  .bolsa b { font-size: 20px; font-weight: 600; line-height: 1; color: var(--oro); }
+
+  /* globo de aviso sobre la casa de Cristina */
+  .globo { position: absolute; z-index: 2; width: 56px; height: 56px; display: grid; place-items: center; }
+  .globo svg { width: 24px; height: 30px; animation: bote 1s steps(2) infinite; }
+  @keyframes bote { 50% { transform: translateY(-4px); } }
+  .globo[hidden] { display: none; }
+
+  /* UI inferior */
+  .ui { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 0 8px calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; }
+  .dialogo { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: start; padding: 4px 6px 6px 4px; min-height: 112px; position: relative; width: 100%; }
+  .retrato { width: 62px; height: 62px; background: #3E5A44; box-shadow: inset 0 0 0 3px #12201A; display: grid; place-items: center; }
+  .retrato svg { width: 50px; height: 50px; }
+  .dialogo .quien { font-family: var(--titulo); font-size: 23px; line-height: .9; color: var(--oro); }
+  .dialogo p { font-size: 16px; line-height: 1.32; margin-top: 3px; min-height: 63px; }
+  .dialogo .mas { position: absolute; right: 6px; bottom: 2px; width: 12px; height: 8px; animation: bote 0.9s steps(2) infinite; }
+
+  .ordenes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; padding: 2px; }
+  .orden { position: relative; min-height: 56px; padding: 6px 8px 6px 26px; display: flex; flex-direction: column; justify-content: center; }
+  .orden span { font-size: 18px; font-weight: 600; line-height: 1.05; }
+  .orden small { font-size: 13px; color: #CFC29F; line-height: 1.2; margin-top: 2px; }
+  .orden .mano { position: absolute; left: 4px; top: 50%; width: 18px; height: 14px; transform: translateY(-50%); opacity: 0; }
+  .orden.sel { background: var(--musgo-2); box-shadow: inset 0 0 0 2px #4E7A57; }
+  .orden.sel .mano { opacity: 1; animation: mano .8s steps(2) infinite; }
+  .orden.sel span { color: var(--oro); }
+  @keyframes mano { 50% { transform: translate(3px, -50%); } }
+  .orden:hover:not(.sel) { background: rgba(78,122,87,.35); }
+  .orden .marca { display: inline-block; min-width: 18px; padding: 0 4px; margin-left: 6px; background: #B0485E; color: var(--crema); font-size: 13px; text-align: center; vertical-align: 2px; }
+
+  @media (max-height: 820px) {
+    :root { --ui-alto: 280px; }
+    .dialogo { min-height: 104px; }
+    .dialogo p { min-height: 56px; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="mapa">
+  <svg id="mapa" viewBox="0 0 128 176" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" role="img"
+       aria-label="Mapa del mundo visto desde arriba. Arriba a la izquierda, Madrid con la casa de Mei y un madroño. En medio, Murcia: la barraca, el huerto de limoneros, una plaza junto al río Segura y un cofre. Abajo a la izquierda, Granada con la casa de Cristina, un granado y la sierra. Desde la plaza sale el camino de las dos hacia el Soto, que espera tras una verja entre la niebla. Abu, la abubilla, va por el kilómetro 23 de 40."></svg>
+  <button class="globo" id="globo" aria-label="Cristina ha vuelto de correr. Toca para verlo.">
+    <svg viewBox="0 0 8 10" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="0" width="6" height="8" fill="#1B1F1A"/><rect x="0" y="1" width="8" height="6" fill="#1B1F1A"/>
+      <rect x="1" y="1" width="6" height="6" fill="#FFF7E8"/><rect x="3" y="8" width="2" height="1" fill="#1B1F1A"/><rect x="3" y="9" width="1" height="1" fill="#1B1F1A"/>
+      <rect x="3" y="2" width="2" height="3" fill="#D2384E"/><rect x="3" y="6" width="2" height="1" fill="#D2384E"/>
+    </svg>
+  </button>
+</div>
+
+<header class="hud">
+  <div class="ventana viaje">
+    <div class="cab">
+      <h2>Viaje al Soto</h2>
+      <span class="bolsa" aria-label="Bote común: 240 monedas">
+        <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="0" width="5" height="9" fill="#1B1F1A"/><rect x="0" y="2" width="9" height="5" fill="#1B1F1A"/><rect x="1" y="1" width="7" height="7" fill="#1B1F1A"/>
+          <rect x="2" y="1" width="5" height="7" fill="#E0B04F"/><rect x="1" y="2" width="7" height="5" fill="#E0B04F"/>
+          <rect x="3" y="2" width="3" height="5" fill="#B98A3E"/><rect x="4" y="3" width="1" height="3" fill="#F7DC8A"/><rect x="2" y="2" width="1" height="1" fill="#F7DC8A"/>
+        </svg>
+        <b id="monedas">240</b>
+      </span>
+    </div>
+    <div class="barra" id="barra" aria-hidden="true"></div>
+    <p><span id="km">23</span> de 40 km juntas</p>
+  </div>
+</header>
+
+<section class="ui">
+  <button class="ventana dialogo" id="dialogo" aria-live="polite" aria-label="Diálogo: toca para seguir">
+    <span class="retrato" aria-hidden="true"><svg id="retrato" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg></span>
+    <span>
+      <span class="quien" id="quien">Abu</span>
+      <p id="texto"></p>
+    </span>
+    <svg class="mas" viewBox="0 0 6 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="6" height="1" fill="#E0B04F"/><rect x="1" y="1" width="4" height="1" fill="#E0B04F"/><rect x="2" y="2" width="2" height="1" fill="#E0B04F"/></svg>
+  </button>
+
+  <nav class="ventana ordenes" aria-label="Acciones">
+    <button class="orden sel"><svg class="mano" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="2" width="5" height="3" fill="#F3E6C4"/><rect x="5" y="1" width="3" height="5" fill="#F3E6C4"/><rect x="8" y="2" width="1" height="3" fill="#F3E6C4"/><rect x="0" y="5" width="5" height="1" fill="#B98A3E"/></svg><span>Salir a correr</span><small>10 por km y 20 por salir</small></button>
+    <button class="orden"><svg class="mano" viewBox="0 0 9 7" aria-hidden="true"></svg><span>Mochila</span><small>4 cositas del camino</small></button>
+    <button class="orden"><svg class="mano" viewBox="0 0 9 7" aria-hidden="true"></svg><span>Encargos<span class="marca" id="marca-enc">1</span></span><small id="enc">limones para la abuela 2/3</small></button>
+    <button class="orden"><svg class="mano" viewBox="0 0 9 7" aria-hidden="true"></svg><span>Cartas<span class="marca">1</span></span><small>una notita de Mei</small></button>
+  </nav>
+</section>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = {
+  o: '#2A2326', g: '#7DB24A', h: '#6CA03F', k: '#4E8435',
+  s: '#E9D29A', t: '#CDAE6E', w: '#4A8FC7', v: '#8CC4EA', d: '#33689A',
+  1: '#3E7A3A', 2: '#2C5B2E', 3: '#6AA84F', 4: '#7A4E2C',
+  r: '#B04A5E', R: '#7E2F44', e: '#F4EAD2', E: '#D7C7A3',
+  n: '#C9683F', N: '#9A4A2A', y: '#D8B45A', Y: '#A9853A',
+  p: '#F29BB5', f: '#FFF7E8', l: '#F6D24A', x: '#D2384E', b: '#A8683F', B: '#6E4428',
+  m: '#E4ECF2', M: '#B8C6D2', a: '#E8A27A', A: '#B8704A', q: '#B3B0A2', Q: '#7D7A6E', z: '#FFFFFF'
+};
+const R = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C[c] || c}"/>`;
+function px(rows, x = 0, y = 0) {
+  let s = '';
+  rows.forEach((r, j) => { let i = 0; while (i < r.length) { const ch = r[i]; if (ch === '.') { i++; continue; } let k = i; while (k < r.length && r[k] === ch) k++; s += R(x + i, y + j, k - i, 1, ch); i = k; } });
+  return s;
+}
+const g = (x, y, inner) => `<g transform="translate(${x} ${y})">${inner}</g>`;
+
+/* ---------- Teselas de 8×8 ---------- */
+const T = {
+  '.': ["gggggggg", "ggghgggg", "gggggggg", "gggggggh", "ghgggggg", "gggggggg", "ggggghgg", "gggggggg"],
+  ',': ["gggggggg", "gggggggg", "ggkgkggg", "gggkgggg", "gggggggg", "gggggkgk", "ggggggkg", "gggggggg"],
+  '*': ["gggggggg", "gpgggggg", "plpggggg", "gpgggfgg", "ggggflfg", "gggggfgg", "gggggggg", "gggggggg"],
+  '=': ["ssssssss", "ssssssss", "sstsssss", "ssssssss", "ssssssts", "ssssssss", "ssssssss", "stssssss"],
+  '_': ["ssssssss", "stsssts s".replace(' ', ''), "ssssssss", "ssssssss", "sssstsss", "ssssssss", "stssssst", "ssssssss"],
+  '~': ["wwwwwwww", "wwwwwwww", "wwvvwwww", "wwwwvwww", "wwwwwwww", "wwwwwwvv", "wwwwwwww", "wwwwwwww"],
+  '#': ["oBbbbbBo", "oBbbbbBo", "obBBBBbo", "oBbbbbBo", "oBbbbbBo", "obBBBBbo", "oBbbbbBo", "oBbbbbBo"],
+  'T': ["gg1111gg", "g111131g", "11131112", "11311112", "21111122", "g222222g", "ggg44ggg", "ggk44kgg"]
+};
+const MAPA = [
+  "TTTTTTT.TTTTTTTT",
+  "T..............T",
+  "T...........,..T",
+  "..,.......*.....",
+  "...=*...........",
+  "...=......,.....",
+  "...====.........",
+  ".,....=.........",
+  "......=.........",
+  ".*....=.......,.",
+  "......______....",
+  "~~~~~~~~#~~~~~#~",
+  "~~~~~~~~#~~~~~#~",
+  "..,.....=.......",
+  "T.......=...*...",
+  "T.......=.......",
+  "......*.=.......",
+  "........=.......",
+  "...======.......",
+  ".........,......",
+  "................",
+  "................"
+];
+// camino conjunto: de la plaza al Soto
+const RUTA = [[12, 10], [13, 10], [14, 10], [14, 13], [14, 14], [14, 15], [14, 16], [14, 17], [14, 18]];
+const P0 = [92, 84], CODO = [116, 84], P1 = [116, 156], LARGO = 24 + 72;
+function enRuta(km) { const d = km / 40 * LARGO; return d <= 24 ? [P0[0] + d, P0[1]] : [CODO[0], CODO[1] + (d - 24)]; }
+
+const svg = document.getElementById('mapa');
+let s = '<defs>';
+for (const [k, rows] of Object.entries(T)) s += `<g id="t${k.charCodeAt(0)}">${px(rows)}</g>`;
+s += `<pattern id="niebla" width="2" height="2" patternUnits="userSpaceOnUse">${R(0, 0, 1, 1, 'm')}${R(1, 1, 1, 1, 'm')}</pattern>`;
+s += '</defs>';
+const es = (c, r) => (MAPA[r] && MAPA[r][c]) || '.';
+for (let r = 0; r < MAPA.length; r++) for (let c = 0; c < 16; c++) {
+  const k = MAPA[r][c];
+  s += `<use href="#t${(k === 'T' ? '.' : k).charCodeAt(0)}" x="${c * 8}" y="${r * 8}"/>`;
+  if (k === 'T') s += `<use href="#t${'T'.charCodeAt(0)}" x="${c * 8}" y="${r * 8}"/>`;
+  // orillas del río
+  if (k === '~' && es(c, r - 1) !== '~' && es(c, r - 1) !== '#') s += R(c * 8, r * 8, 8, 1, 'v') + R(c * 8, r * 8 - 1, 8, 1, 'k');
+  if (k === '~' && es(c, r + 1) !== '~' && es(c, r + 1) !== '#') s += R(c * 8, r * 8 + 7, 8, 1, 'd');
+  // esquinas redondeadas del camino
+  if (k === '=' || k === '_') {
+    const pv = q => q === '=' || q === '_' || q === '#';
+    const arr = pv(es(c, r - 1)), aba = pv(es(c, r + 1)), izq = pv(es(c - 1, r)), der = pv(es(c + 1, r));
+    if (!arr && !izq) s += R(c * 8, r * 8, 2, 1, 'g') + R(c * 8, r * 8, 1, 2, 'g');
+    if (!arr && !der) s += R(c * 8 + 6, r * 8, 2, 1, 'g') + R(c * 8 + 7, r * 8, 1, 2, 'g');
+    if (!aba && !izq) s += R(c * 8, r * 8 + 7, 2, 1, 'g') + R(c * 8, r * 8 + 6, 1, 2, 'g');
+    if (!aba && !der) s += R(c * 8 + 6, r * 8 + 7, 2, 1, 'g') + R(c * 8 + 7, r * 8 + 6, 1, 2, 'g');
+  }
+}
+
+/* el camino de las dos: lo recorrido es tierra, lo que falta, pisadas tenues */
+s += '<g id="ruta">';
+RUTA.forEach(([c, r]) => {
+  const cx = c * 8 + 4, cy = r * 8 + 4;
+  const d = c < 14 ? (cx - P0[0]) : 24 + (cy - P0[1]);
+  s += `<g class="tramo" data-d="${d}">`;
+  s += `<g class="hecho">${px(T['='], c * 8, r * 8)}</g>`;
+  s += `<g class="falta">${R(cx - 1, cy - 2, 2, 1, 't')}${R(cx - 1, cy + 2, 2, 1, 't')}</g>`;
+  s += '</g>';
+});
+s += '</g>';
+
+/* ---------- Sierra (Granada) y Soto (niebla) ---------- */
+function monte(x, y, w, h) {
+  let o = '';
+  for (let j = 0; j < h; j++) {
+    const half = Math.round((j + 1) * (w / 2) / h);
+    const cx = x + w / 2;
+    o += R(Math.round(cx - half), y + j, half * 2, 1, j < h * .32 ? 'f' : (j % 3 === 0 ? 'Q' : 'q'));
+    o += R(Math.round(cx - half), y + j, 1, 1, 'o') + R(Math.round(cx + half) - 1, y + j, 1, 1, 'o');
+  }
+  return o;
+}
+s += monte(0, 156, 22, 20) + monte(14, 160, 20, 16);
+// Soto
+s += `<g>${R(80, 150, 48, 26, 'M')}`;
+for (let i = 0; i < 6; i++) { const x = 84 + i * 7; s += R(x + 1, 155 - (i % 2) * 3, 3, 16, 'Q') + R(x, 158 - (i % 2) * 3, 5, 10, 'Q'); }
+s += `<rect x="80" y="150" width="48" height="26" fill="url(#niebla)"/>${R(80, 149, 48, 1, 'o')}</g>`;
+// verja del Soto
+s += g(108, 140, R(0, 2, 16, 3, 'o') + R(1, 3, 14, 1, 'b') + R(1, 5, 3, 11, 'o') + R(2, 5, 1, 10, 'B') + R(12, 5, 3, 11, 'o') + R(13, 5, 1, 10, 'B') + R(4, 7, 8, 1, 'B') + R(4, 11, 8, 1, 'B') + R(7, 8, 2, 3, 'o') + R(7, 9, 2, 1, 'l'));
+
+/* ---------- Edificios y árboles ---------- */
+function casaMei() {
+  let o = R(1, 2, 22, 10, 'o') + R(2, 3, 20, 8, 'r');
+  for (let yy = 4; yy <= 9; yy += 2) for (let xx = 3 + (yy % 4 ? 2 : 0); xx < 21; xx += 4) o += R(xx, yy, 2, 1, 'R');
+  o += R(1, 11, 22, 1, 'R') + R(16, 0, 4, 5, 'o') + R(17, 1, 2, 3, 'B');
+  o += R(2, 12, 20, 9, 'o') + R(3, 12, 18, 8, 'e') + R(3, 12, 18, 1, 'E');
+  o += R(10, 14, 4, 7, 'o') + R(11, 15, 2, 5, 'B') + R(12, 17, 1, 1, 'l');
+  o += R(4, 14, 4, 4, 'o') + R(5, 15, 2, 2, 'v') + R(16, 14, 4, 4, 'o') + R(17, 15, 2, 2, 'v');
+  o += R(3, 18, 6, 1, 'o') + R(4, 17, 1, 1, 'p') + R(6, 17, 1, 1, 'p') + R(15, 18, 6, 1, 'o') + R(16, 17, 1, 1, 'p') + R(18, 17, 1, 1, 'p');
+  return o;
+}
+function barraca() {
+  let o = '';
+  for (let j = 0; j < 14; j++) {
+    const half = j + 1;
+    o += R(12 - half, 2 + j, half * 2, 1, 'y');
+    for (let xx = 12 - half + 1; xx < 12 + half - 1; xx += 3) o += R(xx, 2 + j, 1, 1, 'Y');
+    o += R(12 - half - 1, 2 + j, 1, 1, 'o') + R(12 + half, 2 + j, 1, 1, 'o');
+  }
+  o += R(-2, 16, 28, 1, 'o') + R(-1, 15, 26, 1, 'Y');
+  o += R(3, 17, 18, 7, 'o') + R(4, 17, 16, 6, 'e') + R(4, 17, 16, 1, 'E');
+  o += R(10, 18, 4, 6, 'o') + R(11, 19, 2, 5, 'B');
+  o += R(6, 19, 2, 2, 'o') + R(16, 19, 2, 2, 'o');
+  o += R(12, 0, 1, 4, 'o') + R(10, 1, 5, 1, 'o');
+  return o;
+}
+function casaCris() {
+  let o = R(2, 0, 9, 4, 'o') + R(3, 1, 7, 2, 'n') + R(2, 4, 9, 3, 'o') + R(3, 4, 7, 2, 'e') + R(6, 4, 1, 2, 'v');
+  o += R(1, 6, 22, 6, 'o') + R(2, 7, 20, 4, 'n');
+  for (let xx = 3; xx < 22; xx += 2) o += R(xx, 7, 1, 4, 'N');
+  o += R(1, 11, 22, 1, 'N');
+  o += R(1, 12, 22, 9, 'o') + R(2, 12, 20, 8, 'e') + R(2, 12, 20, 1, 'E');
+  o += R(5, 14, 5, 7, 'o') + R(6, 15, 3, 6, 'B') + R(5, 14, 1, 1, 'e') + R(9, 14, 1, 1, 'e');
+  o += R(13, 14, 3, 4, 'o') + R(14, 15, 1, 2, 'v') + R(18, 14, 3, 4, 'o') + R(19, 15, 1, 2, 'v');
+  o += R(13, 18, 3, 1, 'x') + R(18, 18, 3, 1, 'x');
+  return o;
+}
+function arbol(fruta, puntos) {
+  let o = '';
+  for (let yy = 0; yy < 13; yy++) for (let xx = 0; xx < 16; xx++) {
+    const dx = xx - 7.5, dy = yy - 6.5, d = Math.hypot(dx, dy * 1.08);
+    if (d > 7) continue;
+    let c = d > 6.1 ? 'o' : (dx + dy < -5 ? '3' : (dx + dy > 4 ? '2' : '1'));
+    if (c === '1' && (xx * 7 + yy * 3) % 11 === 0) c = '2';
+    o += R(xx, yy, 1, 1, c);
+  }
+  o += R(6, 12, 4, 4, 'o') + R(7, 12, 2, 3, '4');
+  (puntos || []).forEach(([xx, yy]) => o += R(xx, yy, 2, 2, fruta) + R(xx, yy, 1, 1, 'z'));
+  return o;
+}
+function cipres() {
+  let o = '';
+  for (let yy = 0; yy < 15; yy++) { const half = yy < 3 ? yy + 1 : yy > 11 ? 15 - yy : 3; o += R(4 - half, yy, half * 2, 1, yy % 3 ? '2' : '1'); o += R(4 - half - 1, yy, 1, 1, 'o') + R(4 + half, yy, 1, 1, 'o'); }
+  return o + R(3, 15, 2, 2, '4');
+}
+function abu(fr) {
+  return px([
+    "...o.o.o......",
+    "...a.a.a.o....",
+    "..oaaaaaaao...",
+    "...oaaaaao....",
+    "...oaaaoaoooo.",
+    "...oaaaapo...o",
+    "..oaaaaaaao...",
+    ".ooooaaaaao...",
+    "offffaaaaao...",
+    "oooooffffao...",
+    ".offfffffo....",
+    "..ooooooo.....",
+    fr ? ".....oo......." : "....o..o......"
+  ]);
+}
+const flor = c => R(1, 0, 1, 1, c) + R(0, 1, 3, 1, c) + R(1, 1, 1, 1, 'l') + R(1, 2, 1, 1, c) + R(1, 3, 1, 1, 'k');
+function cofre() { return R(0, 1, 8, 6, 'o') + R(1, 2, 6, 4, 'b') + R(1, 3, 6, 1, 'B') + R(3, 3, 2, 2, 'l') + R(1, 0, 6, 1, 'o') + R(1, 6, 6, 1, 'B'); }
+function mojon(lleno) { return R(1, 0, 4, 7, 'o') + R(2, 1, 2, 5, 'q') + R(2, 5, 2, 1, 'Q') + R(0, 6, 6, 1, 'o') + (lleno ? R(2, 1, 2, 2, 'l') : ''); }
+
+s += g(16, 4, casaMei());
+s += g(41, 9, arbol('x', [[3, 3], [9, 2], [6, 7], [11, 8], [3, 9]]));
+s += g(4, 109, cipres());
+s += g(16, 118, casaCris());
+s += g(41, 112, arbol('x', [[4, 4], [10, 3], [8, 8], [3, 9]]));
+s += g(56, 54, barraca());
+[[88, 42], [104, 42], [88, 60], [104, 60]].forEach(([x, y], i) => s += g(x, y, arbol('l', [[3, 4], [10, 3], [7, 8], [11, 9], [4, 9]].slice(i % 2, 4 + i % 2))));
+s += g(82, 79, cofre());
+// destellos del cofre del lazo
+s += `<g class="brillo">${R(80, 77, 1, 1, 'z')}${R(91, 80, 1, 1, 'z')}${R(89, 76, 1, 1, 'l')}</g>`;
+// flores del camino: una por carrera (rosa Mei, azul Cristina, dorada lazo)
+[[93, 76, 'p'], [99, 76, '#9CC0E6'], [112, 76, 'p'], [122, 98 + 8, '#9CC0E6'], [108, 98 + 8, 'l']].forEach(([x, y, c]) => s += g(x, y, flor(c)));
+s += `<g id="nueva" style="opacity:0">${g(122, 115, flor('#9CC0E6'))}</g>`;
+// mojones cada 10 km
+[10, 20, 30].forEach(k => { const [x, y] = enRuta(k); s += g(x - 12, y - 6 + (k === 20 ? 6 : 0), `<g class="mojon" data-k="${k}">${mojon(k <= 23)}</g>`); });
+
+/* rótulos */
+function rotulo(x, y, txt, w) { return `<rect x="${x - 2}" y="${y - 6}" width="${w}" height="8" fill="#24352B" opacity=".86"/><text x="${x}" y="${y}" font-family="Jacquard 24" font-size="8" fill="#F3E6C4" shape-rendering="auto">${txt}</text>`; }
+s += rotulo(36, 32, 'Madrid', 27) + rotulo(20, 70, 'Murcia', 26) + rotulo(48, 108, 'río Segura', 40) + rotulo(46, 140, 'Granada', 31) + rotulo(84, 160, 'el Soto', 25);
+
+s += `<g id="abu">${g(0, 0, `<g class="a0">${abu(0)}</g><g class="a1" style="display:none">${abu(1)}</g>`)}</g>`;
+svg.innerHTML = s;
+
+/* ---------- Estado ---------- */
+let km = 23;
+function pinta(kmv) {
+  svg.querySelectorAll('.tramo').forEach(t => {
+    const hecho = +t.dataset.d <= kmv / 40 * LARGO + 2;
+    t.querySelector('.hecho').style.display = hecho ? '' : 'none';
+    t.querySelector('.falta').style.display = hecho ? 'none' : '';
+  });
+  const [x, y] = enRuta(kmv);
+  svg.getElementById('abu').setAttribute('transform', `translate(${Math.round(x - 7)} ${Math.round(y - 11)})`);
+  document.getElementById('barra').innerHTML = Array.from({ length: 8 }, (_, i) => {
+    const f = Math.max(0, Math.min(1, (kmv - i * 5) / 5));
+    return `<i>${f > 0 ? `<b style="right:${(1 - f) * 100}%"></b>` : ''}</i>`;
+  }).join('');
+}
+pinta(km);
+const a0 = svg.querySelector('.a0'), a1 = svg.querySelector('.a1');
+let fr = 0;
+if (!reduce) setInterval(() => { fr ^= 1; a0.style.display = fr ? 'none' : ''; a1.style.display = fr ? '' : 'none'; }, 450);
+
+/* globo encima de la casa de Cristina, colocado según la escala real del mapa */
+const globo = document.getElementById('globo');
+function colocaGlobo() {
+  const b = svg.getBoundingClientRect();
+  const k = Math.max(b.width / 128, b.height / 176);
+  const ox = (b.width - 128 * k) / 2, oy = b.height - 176 * k;
+  globo.style.left = (ox + 28 * k - 28) + 'px';
+  globo.style.top = (oy + 112 * k - 46) + 'px';
+}
+colocaGlobo(); addEventListener('resize', colocaGlobo);
+
+/* ---------- Diálogo ---------- */
+const texto = document.getElementById('texto'), quien = document.getElementById('quien');
+const retrato = document.getElementById('retrato');
+retrato.innerHTML = g(1, 1, abu(0));
+let cola = [], escribiendo = null;
+const PORTADA = [
+  ['Abu', '¡El jueves hubo lazo! Mei corrió 2,0 km y Cristina 2,6 km. En la plaza de Murcia hay un cofre que se abre entre las dos.'],
+  ['Abu', 'Cristina tiene casi listo el encargo de la abuela: le falta un limón. Pasará algo bonito en la barraca.']
+];
+function escribe(t) {
+  clearInterval(escribiendo);
+  if (reduce) { texto.textContent = t; return; }
+  let i = 0; texto.textContent = '';
+  escribiendo = setInterval(() => { i += 2; texto.textContent = t.slice(0, i); if (i >= t.length) clearInterval(escribiendo); }, 22);
+}
+function siguiente() {
+  if (!cola.length) cola = PORTADA.slice();
+  const [q, t, fn] = cola.shift();
+  quien.textContent = q; escribe(t); if (fn) fn();
+}
+cola = PORTADA.slice(); siguiente();
+document.getElementById('dialogo').addEventListener('click', siguiente);
+
+/* ---------- Simulación: Cristina corre 4,2 km ---------- */
+const monedasEl = document.getElementById('monedas');
+function cuenta(desde, hasta, ms) {
+  if (reduce) { monedasEl.textContent = hasta; return; }
+  const t0 = performance.now();
+  (function f(t) { const p = Math.min(1, (t - t0) / ms); monedasEl.textContent = Math.round(desde + (hasta - desde) * p); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+function camina(desde, hasta, ms, fin) {
+  if (reduce) { pinta(hasta); fin(); return; }
+  const t0 = performance.now();
+  (function f(t) { const p = Math.min(1, (t - t0) / ms); pinta(desde + (hasta - desde) * p); if (p < 1) requestAnimationFrame(f); else fin(); })(t0);
+}
+globo.addEventListener('click', () => {
+  globo.hidden = true;
+  cola = [
+    ['Abu', '¡Cristina ha vuelto de correr! 4,2 km. Allá voy, camino adelante.', () => camina(23, 27.2, 1800, () => { document.getElementById('km').textContent = '27,2'; })],
+    ['Abu', 'Ganáis 62 monedas: 42 por los kilómetros y 20 por salir. Ya solo quedan 12,8 km hasta el Soto.', () => cuenta(240, 302, 900)],
+    ['Abu', 'Cristina ha encontrado un limón en el camino y ha brotado una flor azul. ¡El encargo de la abuela está listo!', () => {
+      const n = svg.getElementById('nueva'); n.style.opacity = 1;
+      document.getElementById('enc').textContent = 'limones 3/3: ¡listo!';
+    }]
+  ];
+  siguiente();
+  if (!reduce) setTimeout(() => { if (cola.length === 2) siguiente(); }, 2300);
+});
+</script>
+</body>
+</html>

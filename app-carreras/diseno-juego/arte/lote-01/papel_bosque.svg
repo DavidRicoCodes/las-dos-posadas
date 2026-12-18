@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_bosque" width="136" height="128" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="136" height="128" rx="0" fill="#B2DFBD" stroke="none"/>
+<g opacity="0.45">
+<g transform="translate(34 32)">
+<g transform="rotate(26)">
+<path d="M-3 25 Q2 9 -1 -16 Q2 -13 2 3 Q2 17 -1 25Z M0 -10Q-8 -20 0 -26Q7 -18 0 -10" fill="#7FB06A" stroke="none"/>
+<g transform="translate(0 0)">
+<path d="M0 -3Q-11 -4 -13 -16Q-2 -15 0 -3M0 0Q1 -12 14 -14Q11 -2 0 0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(0 10)">
+<path d="M0 -3Q-11 -4 -13 -16Q-2 -15 0 -3M0 0Q1 -12 14 -14Q11 -2 0 0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(0 20)">
+<path d="M0 -3Q-11 -4 -13 -16Q-2 -15 0 -3M0 0Q1 -12 14 -14Q11 -2 0 0" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+</g>
+<g transform="translate(102 96)">
+<g transform="rotate(-18)">
+<path d="M-3 25 Q2 9 -1 -16 Q2 -13 2 3 Q2 17 -1 25Z M0 -10Q-8 -20 0 -26Q7 -18 0 -10" fill="#7FB06A" stroke="none"/>
+<g transform="translate(0 0)">
+<path d="M0 -3Q-11 -4 -13 -16Q-2 -15 0 -3M0 0Q1 -12 14 -14Q11 -2 0 0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(0 10)">
+<path d="M0 -3Q-11 -4 -13 -16Q-2 -15 0 -3M0 0Q1 -12 14 -14Q11 -2 0 0" fill="#7FB06A" stroke="none"/>
+</g>
+<g transform="translate(0 20)">
+<path d="M0 -3Q-11 -4 -13 -16Q-2 -15 0 -3M0 0Q1 -12 14 -14Q11 -2 0 0" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+</g>
+</g>
+</pattern>
+</svg>

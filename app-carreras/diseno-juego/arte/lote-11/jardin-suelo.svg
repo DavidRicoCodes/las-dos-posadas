@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="470" viewBox="0 0 300 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<path d="M1 316Q125 304 299 316V447Q145 457 1 446Z" fill="#7FB06A" stroke="#4A2832"/>
+<path d="M3 319Q141 310 297 319V440Q140 447 3 440Z" fill="#A9D08A" stroke="#4A2832"/>
+<ellipse cx="14" cy="321" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="61" cy="352" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="108" cy="383" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="155" cy="414" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="202" cy="335" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="249" cy="366" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="24" cy="397" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="71" cy="428" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="118" cy="349" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="165" cy="380" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="212" cy="411" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="259" cy="332" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="34" cy="363" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="81" cy="394" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="128" cy="425" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="175" cy="346" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="222" cy="377" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="269" cy="408" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="44" cy="329" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="91" cy="360" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="138" cy="391" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="185" cy="422" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="232" cy="343" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+<ellipse cx="279" cy="374" rx="8" ry="2" fill="#7FB06A" stroke="none"/>
+</g>
+</svg>

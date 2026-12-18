@@ -1,0 +1,99 @@
+[
+  {
+    "archivo": "1.html",
+    "titulo": "Bastidor de seda",
+    "en_una_frase": "Vuestro mundo es un bordado en un bastidor: un gusano de seda va dando puntadas con cada kilómetro que corréis.",
+    "concepto": "La pantalla principal es un bastidor de madera visto de frente, con la tela tensada y la huerta bordada a mano: la casita de Mei con su madroño, la de Cristina con su ciprés y su granado, y en medio una barraca, una morera y el Segura en punto de cadeneta. Sale de la seda murciana: la huerta de Murcia vivió de las moreras y del gusano de seda, así que la compañera es un gusanito que hila el camino. Lo que todavía no se ha corrido está dibujado a lápiz de transferencia, como un patrón que espera la aguja. Es lento, tierno y acumulativo: el bordado acaba siendo el diario de todo lo que habéis corrido juntas.",
+    "jugabilidad": "Cada carrera da botones (10 por km y 20 por salir) que van a la lata común, y además cada salida borda el patrón que esté en el bastidor, sea de 2 o de 8 km: así cuenta más salir que correr mucho. Los botones se gastan en patrones del costurero (gallinita, limonero, barca...), que es decidir qué aparecerá bordado después. Los km de las dos suman puntadas en un mismo camino que une Madrid, Murcia y Granada; a los 40 km el camino llega al huerto de azahar y se borda una zona nueva. Si salís el mismo día, vuestros dos hilos se trenzan en un cordoncillo: queda un lazo bordado en el camino y botones de regalo.",
+    "estetica": "Bordado de verdad en SVG: puntada de satén con hilos de varios tonos y brillo de seda, pespunte, cadeneta, nudos franceses y margaritas, sobre lino con trama y un aro de madera con su tornillo de latón. Fondo de algodón índigo, letra de nombre bordado (Meow Script) y una cinta métrica de costurera como barra de progreso.",
+    "como_funciona": [
+      "Correr: botones para la lata y, en cada salida, se borda el patrón que está en el bastidor.",
+      "El camino: cada km son puntadas de seda; lo que falta está a lápiz. A los 40 km se borda el huerto de azahar.",
+      "Las casitas y el mundo: con botones elegís patrones del costurero y cada carrera deja una margarita bordada junto al camino.",
+      "Compartir: la carrera de la otra llega como una nota con alfiler y, al tocarla, se borda en vuestro bastidor."
+    ],
+    "companera": "Un gusano de seda regordete, bordado en satén blanco, con mofletes rosas y una flor de azahar en la cabeza. Va delante del camino dejando un hilo de seda hasta la última puntada; cuando llega una carrera, avanza puntada a puntada. Nunca se pone triste: si no corréis, se queda tejiendo a su ritmo.",
+    "inspiracion": [
+      {"referencia": "Kirby's Epic Yarn (Good-Feel)", "url": "https://en.Wikipedia.com/wiki/Kirby%27s_Epic_Yarn", "que_tomo": "Que el mundo entero esté hecho del material y que ese material se mueva como tal: el hilo dibuja el camino."},
+      {"referencia": "Yoshi's Woolly World: desarrollo con punto real", "url": "https://www.gamesradar.com/obviously-yoshis-woolly-worlds-development-involved-actual-knitting", "que_tomo": "Partir de técnicas reales (satén, cadeneta, nudo francés) en vez de un filtro de textura."},
+      {"referencia": "Bordado en seda de Lorca: dibujo previo y punto español", "url": "", "que_tomo": "(Visto en búsqueda web, en un documento del BORM que no pude atribuir con seguridad). El dibujo previo sobre el lienzo, que aquí es la zona por desbloquear dibujada a lápiz, y la seda como tradición murciana."},
+      {"referencia": "La seda en la huerta de Murcia, siglos XVIII y XIX", "url": "", "que_tomo": "(Visto en búsqueda web, en un informe de la Comunidad Autónoma sin URL atribuida con seguridad). El gusano de seda y la morera como guiño a Murcia con historia, no de tópico."},
+      {"referencia": "Reto 'Nieve, diciembre' de Samsung Health (captura de Mei)", "url": "", "que_tomo": "Un camino ilustrado entre hitos; aquí el camino es una línea de pespunte que se va cosiendo."}
+    ],
+    "paleta": ["#25304E", "#EADFC9", "#C9466A", "#E2A02E", "#4E7A45", "#3D73A6", "#C8955E"],
+    "tipografias": ["Meow Script", "Andika"],
+    "skills": [
+      {"skill": "impeccable (SKILL.md + craft-floor.md)", "uso": "Sin eyebrows ni tarjetas iguales: «Lo último» es una lista separada por pespuntes sobre la tela, no tarjetas. Una sola animación de autor (las puntadas que se cosen una a una) en vez de entradas repartidas. Selección de texto, foco y scrollbar tematizados con la paleta."},
+      {"skill": "impeccable (new-work.md)", "uso": "Avisa de que lo familiar e infantil sale por defecto en crema con serif. Por eso el lino queda solo dentro del aro y la pantalla es de algodón índigo saturado. Lo que manda es el material, el hilo y la tela. No ejecuté concept-seed ni escribí el surface brief porque el encargo prohíbe escribir en .impeccable/; las direcciones vienen del territorio asignado."},
+      {"skill": "ui-ux-pro-max (search.py)", "uso": "La búsqueda de tipografía 'handmade craft' devolvió Amatic SC + Cabin y Fredoka + Nunito: las descarté por ser el cozy por defecto (y Fredoka y Nunito están vetadas). De la búsqueda UX me quedé con 'reduced motion' (respetado: las puntadas aparecen de golpe) y 'excessive motion' (animar 1 o 2 cosas por vista)."},
+      {"skill": "frontend-design", "uso": "Una sola apuesta llamativa (el bastidor) y el resto contenido; nada de acentuar una palabra del titular; el subtítulo de lugar en vez de una etiqueta en versalitas."},
+      {"skill": "mobile-design", "uso": "La acción principal fija abajo, en la zona del pulgar; todo lo táctil mide al menos 48 px (nota, patrones, botón); nada depende de hover."},
+      {"skill": "mobile-android-design", "uso": "Objetivos de 48 dp y contentDescription (aria-label) en todo lo gráfico. Descarté Material 3 visual porque el brief pide que mande el mundo; anoté que todo se hace en Compose con Canvas: líneas, elipses y círculos generados."}
+    ],
+    "por_que_no_es_ia": "Las texturas no son un filtro: cada relleno se genera como cientos de puntadas de satén paralelas, con temblor y tonos de hilo distintos, y el camino se cose de verdad puntada a puntada sobre el lápiz. El progreso es una cinta métrica con alfiler, no una barra redondeada."
+  },
+  {
+    "archivo": "2.html",
+    "titulo": "La huerta de papel",
+    "en_una_frase": "Vuestro mundo es un acordeón de papel recortado: cada kilómetro recorta un trozo de camino y, al llegar a 40, la pajarita despliega una hoja nueva.",
+    "concepto": "La pantalla es un libro acordeón de cartulina, abierto en zigzag sobre un tapete de corte verde, visto de lado como un teatrillo de capas de papel. De izquierda a derecha: la casa de Mei con balcones y geranios, un limonero, la noria de la huerta girando sobre la acequia, olivos y el carmen de Cristina con Sierra Nevada detrás. A la derecha queda un taco de hojas aún plegadas: el Mar Menor. La compañera es la pajarita de papel, la figura de papiroflexia más española, que va a saltitos por un camino de papel kraft que se recorta a medida que corréis.",
+    "jugabilidad": "Cada carrera da estrellitas de papel para el tarro común (10 por km y 20 por salir). Las estrellitas compran láminas de recortables para vestir a la pajarita (corona de azahar, sombrero de paja, pañuelo de lunares, farolillo), como las muñecas recortables de siempre, con sus pestañas. Los km de las dos recortan el mismo camino kraft; lo que falta es una línea de puntos de 'recortar por aquí' y a los 40 km se despliega la siguiente hoja del acordeón. Si salís el mismo día, la pajarita recorta una pareja de muñecas cogidas de la mano y la cuelga en la guirnalda del cielo: una colección de días juntas.",
+    "estetica": "Papel recortado a tijera en capas con sombra entre ellas, bordes temblorosos generados punto a punto, grano de fibra, pliegues del acordeón con luz alterna y un tapete de corte verde de fondo. Bagel Fat One para rótulos de cartulina gruesa y cinta washi para pegar las notas.",
+    "como_funciona": [
+      "Correr: estrellitas de papel al tarro común y una flor pop-up que brota junto al camino.",
+      "El camino: cada km recorta un trozo de camino kraft; a los 40 km se despliega la hoja del Mar Menor.",
+      "Las casitas y el mundo: con estrellitas compráis láminas de recortables y vestís a la pajarita.",
+      "Compartir: la carrera de la otra llega como carta rosa; al abrirla, la pajarita salta y recorta camino."
+    ],
+    "companera": "La pajarita de papel rosa, con mofletes y su corona de flores de azahar. Va a saltitos por el camino y lleva las tijeras al final de lo recortado. Se viste con lo que recortéis de las láminas. Nunca se arruga ni se pone triste: si no corréis, espera sentada en el último trozo recortado.",
+    "inspiracion": [
+      {"referencia": "Tearaway (Media Molecule)", "url": "https://gamesbeat.com/tearaway-is-a-love-letter-to-paper/", "que_tomo": "Celebrar las propiedades del papel (bordes de tijera, sombras entre capas, pliegues) en vez de imitarlo con polígonos planos."},
+      {"referencia": "Tearaway: concept art hecho con papel real", "url": "https://www.gameinformer.com/b/news/archive/2013/03/28/media-molecule-talks-about-crafting-the-world-of-tearaway.aspx", "que_tomo": "Que cada pieza parezca recortada y pegada a mano, con su grosor y su sombra."},
+      {"referencia": "Noria de La Ñora, huerta de Murcia", "url": "https://patrimoniocultural.carm.es/documents/1806272/1815032/noriayacueductodelanora.pdf/5b1a5c7e-dd5f-43e8-b364-938633c91938", "que_tomo": "La rueda movida por la acequia, con sus cangilones, como corazón murciano del acordeón; gira despacio."},
+      {"referencia": "Reto 'Nieve, diciembre' de Samsung Health (captura de Mei)", "url": "", "que_tomo": "El camino entre hitos con escenas alrededor, convertido aquí en panorama lateral."}
+    ],
+    "paleta": ["#2C6A5B", "#BFE1E4", "#F2B33D", "#D9482F", "#F29BB0", "#3F9A5B", "#C99A68", "#FBF8F1"],
+    "tipografias": ["Bagel Fat One", "Kumbh Sans"],
+    "skills": [
+      {"skill": "impeccable (SKILL.md + craft-floor.md)", "uso": "La sombra entre capas tiene desplazamiento y desenfoque, que es lo que pide craft-floor, y no un halo. Nada de tarjetas blancas iguales: las notas son tiras de papel torcidas con washi y la lámina de recortables es una hoja con líneas de corte. Hay un solo momento animado: la pajarita salta mientras se recorta el camino."},
+      {"skill": "impeccable (new-work.md)", "uso": "Elegí un fondo saturado (tapete de corte verde) en vez de papel crema, porque new-work.md avisa de que el crema sale por defecto en temas familiares. Evité Outfit e Instrument Sans, que están en su lista de fuentes por defecto, y por eso el texto va en Kumbh Sans."},
+      {"skill": "ui-ux-pro-max (search.py)", "uso": "La paleta 'cottagecore nature cozy' devolvió verde de app de plantas y rosa+violeta de puzle casual: descarté ambas por genéricas y saqué los colores de cartulinas reales (mostaza, tomate, kraft). De UX apliqué 'reduced motion' y 'progress indicators' (km y lo que falta siempre en texto)."},
+      {"skill": "frontend-design", "uso": "El tipo como objeto: el título es una tira de cartulina mostaza recortada y pegada con washi, no un h1 neutro."},
+      {"skill": "mobile-design", "uso": "Botón principal abajo, en la zona del pulgar, de 62 px de alto; los recortables y la carta miden 48 px o más; sin gestos sin alternativa con botón."},
+      {"skill": "mobile-android-design", "uso": "Comprobé que el zigzag es implementable en Compose: cada hoja es el mismo Canvas con clipRect y una matriz de sesgo, sin 3D real."}
+    ],
+    "por_que_no_es_ia": "El acordeón no es una ilustración plana: el mismo dibujo se reparte entre cinco hojas, cada una sesgada y con su luz, como un leporello de verdad; los bordes se generan a pulso, y el progreso es literalmente una línea de 'recortar por aquí' que se convierte en papel."
+  },
+  {
+    "archivo": "3.html",
+    "titulo": "Limoncita de plastilina",
+    "en_una_frase": "Vuestro mundo es una tabla de madera con casitas de plastilina, y Limoncita va rodando un churro rosa y amarillo que une vuestras casas.",
+    "concepto": "La pantalla es una tabla de cortar vista desde arriba sobre un hule de lunares, con todo modelado en plastilina: el tejado de Mei con buhardillas madrileñas, el carmen de Cristina con patio, fuente y ciprés, y en el centro la barraca de la huerta, un limonero y bancales. La compañera, Limoncita, es un limón murciano con patitas que rueda un churro de plastilina hecho de los dos colores trenzados, el de Mei y el de Cristina. Lo que aún no se ha desbloqueado es un pegote de barro sin modelar: la orilla del Segura. Es el juego más de construir de los tres, el más cercano a la app de estudio de Cristina.",
+    "jugabilidad": "Cada carrera da monedas de barro al botijo común (10 por km y 20 por salir) y deja en la tabla una florecita con la huella de quien corrió: rosa si fue Mei, amarilla si fue Cristina. Con las monedas modeláis piezas (pozo, banco, gallinero...) y las colocáis donde queráis en el solar de la tabla, marcado con hoyitos de palillo. Los km de las dos alargan el churro, bolita a bolita, hacia el pegote de barro; a los 40 km Limoncita lo modela y aparece la orilla del Segura. Si salís el mismo día, vuestros barros se amasan juntos y sale una bolita melocotón; con tres se modela una pieza que solo existe así, el melocotonero.",
+    "estetica": "Plastilina con volumen real: luz difusa y brillo especular calculados sobre cada forma, contornos blanditos generados a pulso y huellas dactilares en el barro. Tabla de pino con vetas, hule de lunares menta y Modak, una letra gordita como de plastilina, para los rótulos.",
+    "como_funciona": [
+      "Correr: monedas de barro al botijo y una florecita con vuestra huella en la tabla.",
+      "El camino: el churro rosa y amarillo crece bolita a bolita; a los 40 km Limoncita modela la orilla del Segura.",
+      "Las casitas y el mundo: con monedas modeláis piezas y las colocáis en el solar de la tabla.",
+      "Compartir: correr el mismo día amasa una bolita melocotón; con tres, una pieza que solo existe juntas."
+    ],
+    "companera": "Limoncita, un limón de la huerta con patitas, botas rosas, una hoja en la cabeza y mofletes. Empuja la punta del churro y, cuando llega una carrera, avanza a botecitos aplastándose como la plastilina. Nunca se pone triste: si no corréis, se sienta en la punta del churro a esperar.",
+    "inspiracion": [
+      {"referencia": "Yoshi's Crafted World (Good-Feel)", "url": "https://kotaku.com/yoshis-crafted-world-the-kotaku-review-1833604173", "que_tomo": "Un mundo de manualidades visto como maqueta sobre una mesa, con escala de juguete."},
+      {"referencia": "Tinajería y alfarería de Totana", "url": "https://murciatoday.com/the-historic-traditions-of-pottery-and-ceramics-in-totana_121357-a.html", "que_tomo": "El barro rojo murciano: el botijo de la cabecera es el bote común y el color del barro sin cocer marca la zona pendiente."},
+      {"referencia": "Barraca huertana murciana", "url": "https://oa.upm.es/86661/", "que_tomo": "La casa mínima de la huerta como pieza central de Murcia, vista desde arriba con su cubierta vegetal."},
+      {"referencia": "Reto 'Nieve, diciembre' de Samsung Health (captura de Mei)", "url": "", "que_tomo": "El camino que serpentea entre hitos, aquí convertido en un churro que se va alargando."}
+    ],
+    "paleta": ["#9ED7C4", "#E5C590", "#F4CF3A", "#EE8FA7", "#F5A877", "#4FA3D9", "#5BAA4E", "#B65A36", "#2E1C10"],
+    "tipografias": ["Modak", "Gabarito"],
+    "skills": [
+      {"skill": "impeccable (SKILL.md + craft-floor.md)", "uso": "La sombra de cada pieza tiene desplazamiento y desenfoque, nunca un bloque duro. «Lo último» es una sola plancha de plastilina con cortes de cuchillo, no tarjetas. Hay un único momento de movimiento: Limoncita a botecitos y la flor que se aplasta al brotar."},
+      {"skill": "impeccable (new-work.md)", "uso": "La paleta sale de materiales saturados (plastilina, pino, hule menta) y no de crema y lámpara. Modak es una fuente con punto de vista, porque es una superficie de experiencia; el texto corrido va en Gabarito para que se lea bien."},
+      {"skill": "ui-ux-pro-max (search.py)", "uso": "El estilo 'claymorphism' devolvió pasteles con doble sombra y bordes de 3-4 px, que es el kit de UI genérico: lo descarté y en su lugar calculé la luz de plastilina con feDiffuseLighting y feSpecularLighting sobre cada forma. Apliqué 'reduced motion' y animé 1 o 2 cosas por vista."},
+      {"skill": "frontend-design", "uso": "Una sola apuesta (la tabla de plastilina); los controles reutilizan el mismo material (botones como bolitas aplastadas con radios irregulares) en vez de componentes estándar."},
+      {"skill": "mobile-design", "uso": "Salir a correr fijo abajo, con 64 px de alto y respuesta al pulsar (se aplasta); las piezas son botones de 48 px o más con estado elegido visible, y la colocación tiene alternativa con botón, no solo arrastrar."},
+      {"skill": "mobile-android-design", "uso": "La luz de plastilina se puede hacer en Compose con Brush radial más una capa de brillo; el churro es un Path con PathEffect de trazos y un recorte por longitud. Todo con contentDescription y 48 dp."}
+    ],
+    "por_que_no_es_ia": "No es claymorphism de UI: cada forma tiene contorno amasado a pulso, luz y brillo calculados como un material, y huellas dactilares; y el progreso son 40 bolitas, unas modeladas y otras de barro crudo, que podrías contar con el dedo."
+  }
+]

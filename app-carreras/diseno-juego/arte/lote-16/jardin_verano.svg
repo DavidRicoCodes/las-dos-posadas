@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g opacity="0.12">
+<ellipse cx="60" cy="108" rx="22" ry="4" fill="#4A2832" stroke="none"/>
+</g>
+<g transform="translate(36 0)">
+<path d="M20 108L28 63" fill="none" stroke="#4A2832"/>
+<path d="M2 74Q23 41 46 80Z" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M12 74L28 60L34 77Z" fill="#EE6F87" stroke="none"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g id="icono">
+<path d="M12 19Q136 84 288 23" fill="none" stroke="#4A2832"/>
+<g transform="translate(42 33)">
+<g transform="rotate(20)">
+<path d="M-7 0H7L1 14Z" fill="#B5E3CC" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(73 43)">
+<g transform="rotate(12)">
+<path d="M-7 0H7L1 14Z" fill="#D4C6F0" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(106 49)">
+<g transform="rotate(6)">
+<path d="M-7 0H7L1 14Z" fill="#B5E3CC" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(140 52)">
+<g transform="rotate(2)">
+<path d="M-7 0H7L1 14Z" fill="#D4C6F0" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(174 52)">
+<g transform="rotate(-4)">
+<path d="M-7 0H7L1 14Z" fill="#B5E3CC" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(208 48)">
+<g transform="rotate(-10)">
+<path d="M-7 0H7L1 14Z" fill="#D4C6F0" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(142 52)">
+<path d="M0 -1C-14 -14 -16 8 -6 5L0 2C16 14 16 -14 0 -1Z" fill="#F4A3A0" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="3" ry="3" fill="#F4A3A0" stroke="#4A2832"/>
+</g>
+</g>
+</svg>

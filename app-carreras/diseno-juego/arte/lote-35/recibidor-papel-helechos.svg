@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="recibidor-papel-helechos" patternUnits="userSpaceOnUse" width="64" height="64">
+<rect x="0" y="0" width="64" height="64" rx="0" fill="#B5E3CC" stroke="none"/>
+<g opacity="0.28">
+<g transform="translate(17 16)">
+<g transform="rotate(24)">
+<path d="M0 4Q-9 4 -8 -4Q-2 -5 0 2Q3 -6 8 -4Q7 4 0 4" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+<g transform="translate(49 44)">
+<path d="M0 4Q-9 4 -8 -4Q-2 -5 0 2Q3 -6 8 -4Q7 4 0 4" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+</pattern>
+</svg>

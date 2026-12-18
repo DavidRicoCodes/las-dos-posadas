@@ -1,0 +1,95 @@
+[
+  {
+    "archivo": "1.html",
+    "titulo": "El cuento de las dos",
+    "en_una_frase": "Vuestro mundo es la página de un cuento impreso en risografía: cada km es una página, y lo que corréis el mismo día sale en un color que solo existe si salís las dos.",
+    "concepto": "La pantalla es una página de libro ilustrado infantil impresa en tres tintas de risografía, con su trama de puntos, sus motas y el desregistro de cuando una tinta no casa del todo con la otra. Es un objeto gráfico que se puede imprimir de verdad, con los colores separados por pases como en la máquina. Mei imprime en rosa fluorescente y Cristina en amarillo; cuando las dos tintas caen una encima de otra sale el naranja. Encaja con ellas porque es tierno y artesanal sin ser manualidad, y porque convierte su distancia en un libro que van escribiendo juntas.",
+    "como_funciona": [
+      "Correr → caen gotas de tinta al bote (10 por km y 20 por salir) y brota una flor impresa junto a la piedra del km en que acabó la carrera",
+      "El camino/progreso → un sendero de 40 piedras, una por km (las páginas del capítulo); Limoncita va saltando de piedra en piedra hasta la esquina doblada, donde empieza el capítulo II",
+      "Las casitas/el mundo → la casa de Mei con su madroño, la de Cristina con su granado y la sierra, y la barraca de Murcia con el limonero junto al Segura; las planchas que compráis se imprimen en la página",
+      "Compartir → el texto del cuento cuenta lo último que ha pasado y la semana se ve en gotas de color: rosa Mei, amarillo Cristina, naranja las dos"
+    ],
+    "jugabilidad": "Cada carrera da gotas de tinta al bote común y una página del cuento (1 km = 1 página); además imprime una flor cuya forma depende de los km (brote, amapola o malva) y cuyo color depende de quién corrió. Las gotas se gastan en planchas para imprimir cosas en la página (un farolillo, un erizo, una noria), y lo que se imprime se queda. Al llegar a la página 40 entre las dos se pasa la página y se abre un capítulo nuevo: otra doble página con otro paisaje. Si corréis el mismo día, vuestras dos tintas se superponen y lo que brota sale en naranja, un color que no se puede comprar: la colección de cosas naranjas es la prueba de los días de lazo.",
+    "estetica": "Risografía de tres tintas (verde cazador, rosa fluorescente y amarillo) sobre papel blanco, con tramas de puntos en ángulos distintos, motas donde la tinta no agarra y un desregistro de un par de píxeles entre pases. Tipografía gorda de cartel infantil para los titulares y una de lectoescritura para el texto del cuento.",
+    "companera": "Limoncita, un limón con hojita y bufanda rosa. Se balancea en su piedra, salta de piedra en piedra cuando alguna corre y espera en la última página a que la paséis. Nunca se aburre ni se pone triste: si no corréis, sigue ahí, leyendo.",
+    "inspiracion": [
+      {"referencia": "Grilled Cheese, revista infantil bilingüe impresa en risografía a dos tintas (reseña en FPO / UnderConsideration)", "url": "https://underconsideration.com/fpo/archives/2014/07/grilled-cheese-magazine.php", "que_tomo": "Que la risografía a dos o tres tintas funciona para un público infantil y que la superposición de tintas es parte del encanto."},
+      {"referencia": "Guía 'Design for Riso' de Oxford Green Print", "url": "https://oxfordgreenprint.com/home/design-for-riso/", "que_tomo": "Que las tintas no casan nunca del todo (1-2 mm), así que el desregistro se diseña a propósito en vez de esconderlo."},
+      {"referencia": "Creative Bloq, cómo diseñar una risografía de tres colores", "url": "https://www.creativebloq.com/print-design/three-colour-risograph-print-5128047", "que_tomo": "Pensar el arte por separaciones: cada tinta en su capa y los colores nuevos salen de solaparlas (rosa + amarillo = naranja, rosa + verde = ciruela)."},
+      {"referencia": "Reto 'Nieve, diciembre' de Samsung Health que propuso Mei (inspiracion/samsung-health-reto-nieve.jpg)", "url": "", "que_tomo": "El camino ilustrado con hitos que serpentea por la escena; aquí son 40 piedras y el hito final es la esquina doblada de la página."}
+    ],
+    "paleta": ["#FBFAF6", "#3B6A5A", "#FF48B0", "#FFE24A", "#FF4A1C", "#2A4E42"],
+    "tipografias": ["Bagel Fat One", "Andika"],
+    "por_que_no_es_ia": "El color no se elige, se fabrica: el arte está separado en tres tintas que se multiplican entre sí con un desregistro de un par de píxeles, como sale de una máquina riso. El naranja solo aparece donde se pisan el rosa y el amarillo, y eso mismo es la mecánica del lazo. Nada de degradados ni tarjetas: tramas de puntos y motas de papel.",
+    "skills": [
+      {"skill": "impeccable (SKILL.md, reference/craft-floor.md, reference/new-work.md)", "uso": "De new-work tomé el aviso de que en temas cálidos e infantiles el primer impulso es fondo crema, serif e italicas, y lo di por gastado: papel blanco frío y color comprometido (el rosa fluorescente ocupa todo el cielo). Del craft-floor: sin eyebrows ni etiquetas en versalitas, selección y foco tematizados con las tintas, un único momento animado (la impresión por pases), y la sombra dura del botón solo se permite porque es el desregistro de la propia tinta rosa. No ejecuté concept-seed ni surface-brief porque escriben en .impeccable/, que el brief prohíbe tocar."},
+      {"skill": "ui-ux-pro-max (scripts/search.py)", "uso": "Busqué tipografía 'playful children's book hand-drawn': devolvió Kalam + Patrick Hand, Fredoka + Nunito y Baloo + Comic Neue; descarté las tres (las dos últimas están vetadas en el brief y la primera es letra de diario). Del dominio ux me quedé con dos reglas que apliqué: respetar prefers-reduced-motion y animar uno o dos elementos por vista como mucho."},
+      {"skill": "frontend-design", "uso": "Revisé el plan contra sus rasgos de IA (crema + serif + terracota, mayúsculas en etiquetas, '→' en botones, puntos medios en metadatos) y los quité todos; la boldness se gasta en un sitio, la ilustración, y el pie es tranquilo."},
+      {"skill": "mobile-design (touch-psychology.md)", "uso": "La acción principal va abajo, en la zona del pulgar, a 58 px de alto (por encima de los 56 dp recomendados para CTA); todos los demás controles miden 48 px o más, incluida la esquina doblada, que es un botón de unos 70 px."},
+      {"skill": "mobile-android-design", "uso": "Solo apliqué los mínimos de Android (objetivos de 48 dp, margen inferior para la barra de gestos con safe-area). Descarté a propósito Material 3 y sus tarjetas: el brief pide que mande el mundo. Todo es dibujable en Compose con Canvas y BlendMode.Multiply."}
+    ]
+  },
+  {
+    "archivo": "2.html",
+    "titulo": "Al sol",
+    "en_una_frase": "Vuestro mapa es una cianotipia: cada vez que salís a correr al sol se revela en blanco una planta sobre el azul, y lo que aún no habéis recorrido sigue en papel amarillo esperando la luz.",
+    "concepto": "La cianotipia es la impresión al sol de las láminas botánicas de Anna Atkins: se pone una planta encima de un papel sensibilizado, le da el sol, y la silueta queda en blanco sobre azul de Prusia. Aquí el papel es un mapa de vuestra España (Madrid, Granada y Murcia en medio) y correr al aire libre es literalmente exponerlo. La zona que todavía no habéis abierto, el Mar Menor, sigue con la emulsión amarilla verdosa y el dibujo a lápiz debajo. Es cottagecore de herbario y sello de algodón, sin parecer manualidad: es una técnica de impresión.",
+    "como_funciona": [
+      "Correr → entran soles al bote (10 por km y 20 por salir) y se revela una planta junto a tu casa: espiga si fue corta, rama de olivo si fue media, helecho si fue larga",
+      "El camino/progreso → la estela de Concha baja de Murcia al Mar Menor con hitos a 10, 20 y 30 km; según sumáis km la mancha amarilla sin revelar se encoge",
+      "Las casitas/el mundo → las casas y los árboles son siluetas al trasluz; los objetos que compráis (encaje, pluma de abubilla, barca) se exponen y quedan en el mapa",
+      "Compartir → la notita pegada debajo cuenta lo último revelado y el herbario cuenta cuántas plantas lleváis"
+    ],
+    "jugabilidad": "Cada carrera da soles al bote común y una planta para el herbario, que se revela en el mapa al lado de la casa de quien corrió; la especie depende de la distancia, así que el herbario es un diario de cómo habéis corrido. Los soles se gastan en objetos para poner al sol (un pañito de encaje, una pluma de abubilla, una barca para el Mar Menor), que quedan impresos en el mapa para siempre. Los km de las dos juntas hacen avanzar a Concha por su estela y van revelando la zona siguiente: a los 40 km el Mar Menor sale del amarillo y pasa a azul. Si corréis el mismo día es una doble exposición: las dos plantas se revelan una encima de otra en Murcia, una pieza rara que solo existe así.",
+    "estetica": "Cianotipia: un solo azul de Prusia pasado a brocha sobre papel de algodón, con vetas y bordes irregulares, siluetas blancas con zonas translúcidas al trasluz y la emulsión amarilla verdosa de lo que aún no ha visto el sol. Rótulos de mapa en una romana antigua cursiva y una sans sobria para leer.",
+    "companera": "Concha, una caracola con una flor de azahar en la concha. Va despacio a propósito: deja una estela brillante que es el camino conjunto, y cuando una de las dos corre avanza su tramo. Nunca tiene prisa ni os la mete.",
+    "inspiracion": [
+      {"referencia": "Anna Atkins, Photographs of British Algae: Cyanotype Impressions (Natural History Museum)", "url": "https://www.nhm.ac.uk/discover/anna-atkins-cyanotypes-the-first-book-of-photographs", "que_tomo": "La planta puesta directamente sobre el papel: silueta blanca sobre azul, con las partes finas medio transparentes. Es la base de cómo se dibuja todo el mapa."},
+      {"referencia": "Cyanotypes of British Algae by Anna Atkins (The Public Domain Review)", "url": "https://publicdomainreview.org/collections/cyanotypes-of-british-algae-by-anna-atkins-1843/", "que_tomo": "La composición de lámina: una pieza por hoja, mucho azul alrededor y rótulos pequeños."},
+      {"referencia": "Cartoteca del Instituto Geográfico Nacional, fichas de mapas antiguos de la península", "url": "https://www.ign.es/web/resources/docs/IGNCnig/SC-Tesoros-Cartograficos.pdf", "que_tomo": "La rosa de los vientos, los ríos y los topónimos en cursiva, y la idea de un mapa que se va completando."},
+      {"referencia": "Reto 'Nieve, diciembre' de Samsung Health que propuso Mei (inspiracion/samsung-health-reto-nieve.jpg)", "url": "", "que_tomo": "Un camino con hitos numerados; aquí es la estela de Concha con 10, 20 y 30 km."}
+    ],
+    "paleta": ["#173F7C", "#0F2C5C", "#3D69AC", "#9DB8DF", "#F6F9FC", "#F1EFE6", "#D5DA8A", "#3E4A12"],
+    "tipografias": ["Sorts Mill Goudy", "Hanken Grotesk"],
+    "por_que_no_es_ia": "Es una pantalla de un solo azul en la que el color no se elige, lo pone el sol: lo blanco es donde había algo encima y lo amarillo es lo que aún no ha recibido luz. La zona por desbloquear no está bloqueada con un candado gris, sino sin revelar, con el dibujo a lápiz debajo de la emulsión.",
+    "skills": [
+      {"skill": "impeccable (SKILL.md, reference/craft-floor.md, reference/new-work.md)", "uso": "New-work avisa de que un mapa antiguo cae en pergamino y lamparita; por eso descarté el mapa sepia y elegí la estrategia 'drenched': toda la superficie es el azul de la cianotipia. Del craft-floor: texto secundario teñido del propio azul (nunca gris), sombras con desplazamiento y desenfoque, un solo momento animado (el destello de sol y el revelado). No ejecuté concept-seed ni surface-brief porque escriben en .impeccable/."},
+      {"skill": "ui-ux-pro-max (scripts/search.py)", "uso": "Busqué 'vintage engraved botanical' en tipografía: devolvió Abril Fatface + Merriweather, Poiret One y Cormorant + Crimson + Cinzel. Descarté Cormorant y Crimson porque impeccable los marca como fuentes por defecto, y el resto por ser cartel o art déco; elegí Sorts Mill Goudy, una romana antigua de rótulo que no está en esas listas."},
+      {"skill": "frontend-design", "uso": "Evité su rasgo 1 (crema + serif + acento terracota) llevando la serif a un fondo azul saturado, y su rasgo 5 (puntos medios, flechas en botones, mayúsculas en etiquetas). La única pieza clara, la notita de papel, existe porque es papel sin emulsión, no una tarjeta."},
+      {"skill": "mobile-design (touch-psychology.md)", "uso": "La acción principal va abajo a 58 px, los objetos comprables son botones de 66 × 62 px y el botón de prueba mide 48 px; nada depende de un hover."},
+      {"skill": "mobile-android-design", "uso": "Solo los mínimos: 48 dp y margen inferior con safe-area para la barra de gestos. Descarté Material 3 visualmente. La cianotipia se hace en Compose con Canvas, un shader de ruido para las vetas y siluetas como ImageVector."}
+    ]
+  },
+  {
+    "archivo": "3.html",
+    "titulo": "El zócalo",
+    "en_una_frase": "Entre las dos vais pintando un panel de azulejos: cada km es un azulejo que pasa del barro al esmalte, y la cenefa de alrededor solo se pinta los días que corréis las dos.",
+    "concepto": "El mundo es un objeto: un panel de 40 azulejos colgado en una pared encalada con su zócalo de añil, como los paneles cerámicos pintados de los patios y las fachadas de Murcia, Granada y Talavera. Los de abajo ya están esmaltados con vuestras casas y la barraca; los de arriba siguen en barro con el dibujo marcado a puntitos de carbón, que es como se calca el dibujo antes de pintar un azulejo. Es tierno porque se ve venir lo que falta, y es vuestro porque nunca hay dos paneles iguales.",
+    "como_funciona": [
+      "Correr → entran monedas (10 por km y 20 por salir) y se pintan tantos azulejos como km, de abajo arriba; si sobra un poco, el siguiente queda empezado",
+      "El camino/progreso → los 40 azulejos son el camino: Brocha salta de uno a otro pintándolos, y con el panel entero se abre la zona siguiente, los almendros",
+      "Las casitas/el mundo → la casa de Mei y su madroño, la de Cristina con granado y ciprés, la barraca de Murcia con limonero, la huerta y el Segura; con monedas elegís motivos que se pintan encima (golondrinas, un gato) o ropita para Brocha",
+      "Compartir → debajo del panel se cuenta lo último que se ha pintado y quién lo pintó"
+    ],
+    "jugabilidad": "Cada km es un azulejo pintado, sumando los de las dos, así que el panel avanza aunque solo pueda salir una esa semana; lo que sobra de un km deja el siguiente a medio pintar. Cada carrera da monedas al bote común, que se gastan en motivos que se pintan encima del panel (golondrinas, un gato) o en ropa para Brocha (un sombrero de paja). Cuando los 40 azulejos están pintados, el panel se termina y se abre una pared nueva con otro paisaje. Los días que corréis las dos se pinta un trozo de cenefa alrededor del panel, media cuerda con el pincel de cada una; la cenefa no se puede comprar, solo se completa corriendo juntas.",
+    "estetica": "Azulejería pintada: esmalte blanco con cobalto, manganeso, amarillo de antimonio y verde de cobre, con el brillo del vidriado y las llagas entre piezas, sobre una pared encalada con zócalo de añil. Lo que falta está en barro cocido con el dibujo a puntitos de carbón.",
+    "companera": "Brocha, una conejita blanca pintada en cobalto, con bufanda y un pincel más grande que ella. Espera sentada en el siguiente azulejo por pintar y, cuando alguna corre, va saltando y pintándolos uno a uno. Se le puede comprar un sombrero de paja.",
+    "inspiracion": [
+      {"referencia": "Paneles de azulejos de la Alhambra: técnicas y motivos (García Porras y Busto Zapico, en Zenodo)", "url": "https://zenodo.org/records/7596026", "que_tomo": "La azulejería nazarí de Granada, con sus zócalos de lazo; de ahí la cenefa de cuerda que solo se pinta en los días de lazo."},
+      {"referencia": "Museo de Cerámica de Talavera (Castilla-La Mancha), 'Imprescindibles del museo': retablos de azulejos", "url": "https://cultura.castillalamancha.es/sites/default/files/2025-07/Imprescindibles%20del%20Museo.pdf", "que_tomo": "El retablo cerámico hecho de muchos azulejos que forman una sola escena, y la paleta de cobalto, amarillo, verde y manganeso."},
+      {"referencia": "Tesis de Pedro Pina Ruiz sobre la barraca de la huerta de Murcia (UPM)", "url": "https://oa.upm.es/86661/", "que_tomo": "La barraca como casa pequeña de la huerta hecha con materiales del lugar (adobe, paja, barro); la dibujé encalada y con la cubierta de paja muy inclinada."},
+      {"referencia": "Reto 'Nieve, diciembre' de Samsung Health que propuso Mei (inspiracion/samsung-health-reto-nieve.jpg)", "url": "", "que_tomo": "Ver el recorrido entero desde el principio, con lo que falta ya dibujado; aquí lo que falta está estarcido en el barro."}
+    ],
+    "paleta": ["#F2F4F3", "#2A4C9E", "#22489C", "#5E3552", "#E39A2B", "#EFC24E", "#3E8A5B", "#F8F8F3", "#E8D8C3", "#5B4B3E"],
+    "tipografias": ["Caprasimo", "Atkinson Hyperlegible"],
+    "por_que_no_es_ia": "El progreso no es una barra ni un anillo, es una rejilla física de 40 piezas en la que se ve el barro de lo que falta con su dibujo a puntitos, la técnica real del estarcido. La pantalla entera es una pared: la parte de abajo, donde van los botones, es el zócalo de añil, así que los controles viven en el mismo material del mundo.",
+    "skills": [
+      {"skill": "impeccable (SKILL.md, reference/craft-floor.md, reference/new-work.md)", "uso": "New-work pide elegir la estrategia de color antes que los colores: aquí 'committed', el añil se queda un tercio de la pantalla y el cobalto lo pinta todo; y pide que la luz/oscuro salga de la escena de uso (una pared encalada a pleno día), no de la categoría. Del craft-floor: nada de anillos ni barras de progreso como sustituto del contenido; el progreso es el propio panel. No ejecuté concept-seed ni surface-brief porque escriben en .impeccable/."},
+      {"skill": "ui-ux-pro-max (scripts/search.py)", "uso": "Busqué color 'cobalt blue ceramic tile': devolvió paletas genéricas de portfolio y B2B (negro con acento #2563EB); las descarté y saqué la paleta de los pigmentos históricos del azulejo. También consulté la guía de jetpack-compose, que solo daba consejos genéricos de tema."},
+      {"skill": "frontend-design", "uso": "Su consejo de gastar la audacia en un solo sitio: el panel lo lleva todo y el zócalo de abajo es tranquilo, con una sola línea de progreso, una nota y los botones. Revisé y quité flechas en botones, eyebrows y etiquetas en mayúsculas."},
+      {"skill": "mobile-design (touch-psychology.md)", "uso": "Toda la interacción cae en el zócalo, en la zona del pulgar: CTA de 58 px, motivos de 58 × 58 px y botón de prueba de 48 px; el panel de arriba es para mirar, no hay que alcanzarlo."},
+      {"skill": "mobile-android-design", "uso": "Solo los mínimos de 48 dp y safe-area; nada de Material. La rejilla de azulejos es un LazyVerticalGrid o un Canvas con 40 recortes, y el barrido de brillo es un gradiente animado."}
+    ]
+  }
+]

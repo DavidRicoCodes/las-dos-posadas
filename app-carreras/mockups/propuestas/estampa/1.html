@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El cuento de las dos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Bagel+Fat+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#FBFAF6;
+    --verde:#3B6A5A;      /* tinta riso verde cazador: texto y línea */
+    --verde-hondo:#2A4E42;
+    --rosa:#FF48B0;       /* fluorescente: la tinta de Mei */
+    --amarillo:#FFE24A;   /* la tinta de Cristina */
+    --naranja:#FF4A1C;    /* rosa sobre amarillo: el color de lazo */
+    --display:"Bagel Fat One", system-ui, sans-serif;
+    --texto:"Andika", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--papel); color:var(--verde);
+    font-family:var(--texto); font-size:16px; line-height:1.45;
+    display:flex; flex-direction:column; min-height:100dvh; overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  ::selection{background:var(--amarillo);color:var(--verde-hondo)}
+  :focus-visible{outline:3px solid var(--rosa);outline-offset:3px;border-radius:6px}
+
+  /* ---------- la página ilustrada ---------- */
+  .pagina{position:relative;flex:1 1 auto;min-height:0}
+  .pagina svg.mundo{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .ink{mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .3s ease-out}
+  .iy{transform:translate(1.4px,-.9px)}
+  .ip{transform:translate(-1.1px,1.2px)}
+
+  .cabecera{position:absolute;left:18px;top:16px;right:96px;pointer-events:none}
+  .titulo{
+    font-family:var(--display);font-weight:400;font-size:27px;line-height:1.02;letter-spacing:-.01em;
+    color:var(--verde);position:relative;
+  }
+  .titulo span{display:block}
+  .titulo::before{ /* el pase rosa, desregistrado */
+    content:attr(data-t);position:absolute;left:-1.6px;top:1.6px;color:var(--rosa);
+    mix-blend-mode:multiply;white-space:pre;z-index:-1;opacity:.9
+  }
+  .bote{
+    margin-top:10px;display:inline-flex;align-items:center;gap:8px;pointer-events:auto;
+    background:var(--papel);border:2px solid var(--verde);border-radius:999px;
+    padding:4px 14px 4px 6px;min-height:44px;
+  }
+  .bote svg{width:30px;height:30px;flex:none}
+  .bote b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+  .bote small{font-size:14px;line-height:1.1}
+  .mas{
+    position:absolute;left:100%;top:2px;margin-left:8px;font-family:var(--display);font-size:20px;color:var(--naranja);
+    opacity:0;transform:translateY(6px);transition:opacity .3s,transform .6s cubic-bezier(.16,1,.3,1);white-space:nowrap
+  }
+  .mas.ver{opacity:1;transform:none}
+  .bote-wrap{position:relative;display:inline-block}
+
+  .esquina{cursor:pointer}
+  .esquina:focus{outline:none}
+  .esquina:focus-visible .esq-borde{stroke:var(--rosa);stroke-width:3}
+
+  /* ---------- pie de página ---------- */
+  .pie{flex:none;padding:10px 18px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+  .folio-fila{display:flex;align-items:center;gap:14px}
+  .folio{display:flex;align-items:baseline;gap:7px;flex:none}
+  .folio b{font-family:var(--display);font-weight:400;font-size:38px;line-height:.9;font-variant-numeric:tabular-nums}
+  .folio span{font-size:14px;line-height:1.15;max-width:7.4em}
+  .semana{margin-left:auto;display:grid;grid-template-columns:repeat(7,22px);gap:3px;text-align:center}
+  .semana i{font-style:normal;font-size:13px;font-weight:700;line-height:1}
+  .semana svg{width:22px;height:16px;display:block;margin-top:2px}
+
+  .cuento{font-size:16px;line-height:1.42;text-wrap:pretty;min-height:4.26em}
+  .cuento .capital{font-family:var(--display);font-size:1.2em;line-height:1;color:var(--verde)}
+
+  .planchas{display:flex;align-items:center;gap:8px}
+  .planchas p{font-size:14px;line-height:1.2;flex:1;min-width:0}
+  .plancha{
+    flex:none;width:62px;height:58px;border:2px solid var(--verde);border-radius:10px;background:var(--papel);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;
+    font:700 13px/1 var(--texto);color:var(--verde);position:relative;
+  }
+  .plancha svg{width:30px;height:28px}
+  .plancha:active{transform:translateY(1px)}
+  .plancha[aria-disabled="true"]{border-style:dashed;cursor:default}
+  .plancha[aria-disabled="true"] svg{opacity:.45}
+  .plancha.hecha{border-color:transparent;background:#EEF3EF}
+
+  .acciones{display:flex;flex-direction:column;gap:6px}
+  .correr{
+    position:relative;height:58px;border:0;border-radius:16px;cursor:pointer;box-shadow:2.5px 2.5px 0 var(--rosa);
+    background:var(--verde);color:var(--papel);font:400 23px/1 var(--display);letter-spacing:.005em;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+  }
+  .correr svg{width:30px;height:30px}
+  .correr:active{transform:translate(1px,1px);box-shadow:1.5px 1.5px 0 var(--rosa)}
+  .probar{
+    min-height:48px;border:0;background:none;cursor:pointer;color:var(--verde);
+    font:700 15px/1.2 var(--texto);text-decoration:underline;text-decoration-color:var(--rosa);
+    text-decoration-thickness:2px;text-underline-offset:4px;
+  }
+
+  .aviso{
+    position:absolute;left:50%;bottom:12px;transform:translate(-50%,10px);opacity:0;pointer-events:none;
+    background:var(--verde);color:var(--papel);font-size:14px;line-height:1.3;padding:9px 14px;border-radius:12px;
+    width:max-content;max-width:86%;transition:opacity .25s,transform .5s cubic-bezier(.16,1,.3,1)
+  }
+  .aviso.ver{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-height:780px){
+    .cuento{font-size:15px}
+    .plancha{height:52px}
+    .correr{height:54px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ink,.mas,.aviso{transition:opacity .2s linear !important}
+    .limoncita-cuerpo{animation:none !important}
+  }
+  .limoncita-cuerpo{animation:balanceo 2.6s ease-in-out infinite;transform-origin:0 0;transform-box:view-box}
+  @keyframes balanceo{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+</style>
+</head>
+<body>
+
+<main class="pagina" aria-label="La página de este mes del cuento de Mei y Cristina">
+  <svg class="mundo" viewBox="0 0 390 480" preserveAspectRatio="xMidYMid slice" role="img"
+       aria-labelledby="mundo-desc">
+    <desc id="mundo-desc">Ilustración impresa en tres tintas. Arriba a la izquierda, la casa de Mei en Madrid con un madroño; a la derecha, la casa de Cristina en Granada con un granado y la sierra nevada detrás; abajo, la barraca de Murcia con un limonero junto al río Segura. Un sendero de cuarenta piedras sube desde la barraca hasta la esquina doblada de la página.</desc>
+    <defs>
+      <pattern id="tramaRosa" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+        <circle cx="2.5" cy="2.5" r="1.35" fill="var(--rosa)"/>
+      </pattern>
+      <pattern id="tramaRosaFina" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+        <circle cx="2" cy="2" r=".85" fill="var(--rosa)"/>
+      </pattern>
+      <pattern id="tramaVerde" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <circle cx="2.1" cy="2.1" r="1.05" fill="var(--verde)"/>
+      </pattern>
+      <pattern id="tramaVerdeDensa" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <circle cx="1.8" cy="1.8" r="1.3" fill="var(--verde)"/>
+      </pattern>
+      <pattern id="tramaAmarilla" width="4.4" height="4.4" patternUnits="userSpaceOnUse">
+        <circle cx="2.2" cy="2.2" r="1.6" fill="var(--amarillo)"/>
+      </pattern>
+      <pattern id="surcos" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+        <path d="M0 4.5h6" stroke="var(--verde)" stroke-width="1.3" stroke-linecap="round"/>
+      </pattern>
+      <linearGradient id="fundido" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="mCielo"><rect width="390" height="215" fill="url(#fundido)"/></mask>
+      <!-- reserva: lo que va detrás no se imprime bajo las casas -->
+      <mask id="reserva">
+        <rect width="390" height="480" fill="#fff"/>
+        <path d="M24 160 L60 132 L98 160 V252 H24Z" fill="#000"/>
+        <path d="M286 214 h72 v52 h-72Z M282 216 L322 196 L362 216Z" fill="#000"/>
+        <path d="M154 408 L196 350 L238 408 V442 H154Z" fill="#000"/>
+      </mask>
+      <filter id="motas" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="1" seed="7"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .984  0 0 0 0 .98  0 0 0 0 .965  10 0 0 0 -6.9"/>
+      </filter>
+      <filter id="fibra" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".035 .6" numOctaves="2" seed="2"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .55  0 0 0 0 .5  0 0 0 .09 0"/>
+      </filter>
+    </defs>
+
+    <!-- ===== FONDO (con reserva) ===== -->
+    <g mask="url(#reserva)">
+      <g class="ink ip"><rect width="390" height="215" fill="url(#tramaRosa)" mask="url(#mCielo)"/></g>
+      <g class="ink iy"><circle cx="214" cy="66" r="27" fill="var(--amarillo)"/></g>
+      <!-- sierra nevada detrás de Cristina -->
+      <g class="ink">
+        <path d="M232 196 L276 128 L296 150 L322 104 L356 156 L372 140 L400 190 V200 H232Z" fill="url(#tramaVerde)"/>
+        <path d="M265 145 L276 128 L287 142 L281 139 L276 146 L270 141Z M310 122 L322 104 L336 126 L329 121 L322 130 L315 121Z" fill="var(--papel)"/>
+        <path d="M232 196 L276 128 L296 150 L322 104 L356 156 L372 140 L400 190" fill="none" stroke="var(--verde)" stroke-width="1.6" stroke-linejoin="round"/>
+      </g>
+      <!-- lomas -->
+      <g class="ink">
+        <path d="M-10 196 C50 168 110 182 160 176 C200 171 226 182 250 196 V214 H-10Z" fill="url(#tramaVerde)"/>
+        <path d="M-10 196 C50 168 110 182 160 176 C200 171 226 182 250 196" fill="none" stroke="var(--verde)" stroke-width="1.6"/>
+      </g>
+      <!-- ciprés -->
+      <g class="ink"><path d="M352 262 C344 230 348 200 356 176 C364 200 368 230 360 262Z" fill="var(--verde)"/></g>
+    </g>
+
+    <!-- huerta: bancales -->
+    <g class="ink iy"><path d="M8 300 C40 292 74 296 96 304 L88 346 C60 340 30 342 4 348Z" fill="url(#tramaAmarilla)"/></g>
+    <g class="ink"><path d="M8 300 C40 292 74 296 96 304 L88 346 C60 340 30 342 4 348Z" fill="url(#surcos)"/></g>
+    <g class="ink iy"><path d="M282 330 C318 322 352 326 392 334 L392 376 C354 370 318 372 290 378Z" fill="url(#tramaAmarilla)"/></g>
+    <g class="ink"><path d="M282 330 C318 322 352 326 392 334 L392 376 C354 370 318 372 290 378Z" fill="url(#surcos)"/></g>
+
+    <!-- río Segura -->
+    <g class="ink">
+      <path d="M-10 452 C40 440 90 462 150 456 C210 450 250 466 300 458 C340 452 370 462 400 456 V490 H-10Z" fill="url(#tramaVerde)" opacity=".8"/>
+      <path d="M-10 452 C40 440 90 462 150 456 C210 450 250 466 300 458 C340 452 370 462 400 456" fill="none" stroke="var(--verde)" stroke-width="1.8"/>
+      <path d="M30 468 q6 -4 12 0 t12 0 M120 472 q6 -4 12 0 t12 0 M236 474 q6 -4 12 0 t12 0 M330 470 q6 -4 12 0" fill="none" stroke="var(--papel)" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <text x="356" y="447" font-family="Andika" font-size="11.5" font-style="italic" fill="var(--verde)" text-anchor="middle">el Segura</text>
+
+    <!-- ===== CASA DE MEI (Madrid) ===== -->
+    <g transform="translate(0 18)">
+    <g aria-hidden="true">
+      <g class="ink iy"><rect x="26" y="142" width="70" height="92" fill="url(#tramaAmarilla)"/><path d="M22 143 L60 114 L100 143Z" fill="var(--amarillo)"/></g>
+      <g class="ink ip"><path d="M22 143 L60 114 L100 143Z" fill="var(--rosa)"/>
+        <!-- geranios -->
+        <g fill="var(--rosa)"><circle cx="36" cy="171" r="2.4"/><circle cx="41" cy="170" r="2.1"/><circle cx="46" cy="171.5" r="2.3"/><circle cx="74" cy="171" r="2.3"/><circle cx="79" cy="169.8" r="2.1"/><circle cx="84" cy="171.3" r="2.4"/></g>
+        <path d="M54 234 v-20 a6 6 0 0 1 12 0 v20Z" fill="var(--rosa)"/>
+      </g>
+      <g class="ink">
+        <rect x="26" y="142" width="70" height="92" fill="none" stroke="var(--verde)" stroke-width="2"/>
+        <path d="M22 143 L60 114 L100 143" fill="none" stroke="var(--verde)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M60 114 v-6 M80 128 v-14 h6 v18" fill="none" stroke="var(--verde)" stroke-width="2"/>
+        <!-- ventanas con contraventanas -->
+        <g fill="var(--verde)">
+          <rect x="35" y="150" width="14" height="18" rx="1"/><rect x="73" y="150" width="14" height="18" rx="1"/>
+          <rect x="35" y="186" width="14" height="18" rx="1"/><rect x="73" y="186" width="14" height="18" rx="1"/>
+        </g>
+        <g stroke="var(--papel)" stroke-width="1.4"><path d="M42 150v18M80 150v18M42 186v18M80 186v18"/></g>
+        <path d="M32 173.5 h22 M70 173.5 h22 M32 173.5 v-5 M37 173.5 v-5 M42 173.5 v-5 M47 173.5 v-5 M54 173.5 v-5 M70 173.5 v-5 M75 173.5v-5 M80 173.5v-5 M85 173.5v-5 M92 173.5v-5" stroke="var(--verde)" stroke-width="1.3"/>
+        <path d="M54 234 v-20 a6 6 0 0 1 12 0 v20" fill="none" stroke="var(--verde)" stroke-width="1.6"/>
+      </g>
+      <!-- madroño -->
+      <g class="ink"><path d="M118 234 C118 222 116 214 120 204" stroke="var(--verde)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M104 206 C98 190 110 176 122 180 C130 170 146 178 144 192 C152 200 142 214 128 210 C120 218 106 216 104 206Z" fill="url(#tramaVerdeDensa)" stroke="var(--verde)" stroke-width="1.6"/></g>
+      <g class="ink iy" fill="var(--amarillo)"><circle cx="113" cy="196" r="2.6"/><circle cx="125" cy="189" r="2.6"/><circle cx="135" cy="199" r="2.6"/><circle cx="120" cy="205" r="2.6"/><circle cx="138" cy="186" r="2.4"/></g>
+      <g class="ink ip" fill="var(--rosa)"><circle cx="113" cy="196" r="2.6"/><circle cx="125" cy="189" r="2.6"/><circle cx="135" cy="199" r="2.6"/><circle cx="120" cy="205" r="2.6"/><circle cx="138" cy="186" r="2.4"/></g>
+    </g>
+    <text x="61" y="252" text-anchor="middle" font-family="Bagel Fat One" font-size="15" fill="var(--verde)">Mei</text>
+    <text x="61" y="265" text-anchor="middle" font-family="Andika" font-size="11.5" fill="var(--verde)">en Madrid</text>
+    </g>
+
+    <!-- ===== CASA DE CRISTINA (Granada) ===== -->
+    <g aria-hidden="true">
+      <g class="ink ip"><path d="M282 216 L322 196 L362 216Z" fill="url(#tramaRosa)"/>
+        <path d="M314 266 v-16 a8 8 0 0 1 16 0 v16Z" fill="var(--rosa)"/></g>
+      <g class="ink">
+        <path d="M286 216 h72 v50 h-72Z" fill="none" stroke="var(--verde)" stroke-width="2"/>
+        <path d="M282 216 L322 196 L362 216Z" fill="none" stroke="var(--verde)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M296 238 v-8 a5 5 0 0 1 10 0 v8Z M338 238 v-8 a5 5 0 0 1 10 0 v8Z" fill="var(--verde)"/>
+        <path d="M314 266 v-16 a8 8 0 0 1 16 0 v16" fill="none" stroke="var(--verde)" stroke-width="1.6"/>
+        <path d="M292 244 h18 M334 244 h18" stroke="var(--verde)" stroke-width="1.4"/>
+      </g>
+      <!-- granado -->
+      <g class="ink"><path d="M268 270 C268 258 270 252 268 244" stroke="var(--verde)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M252 244 C246 232 256 222 266 226 C274 216 290 224 286 236 C292 246 280 254 270 250 C262 256 252 252 252 244Z" fill="url(#tramaVerdeDensa)" stroke="var(--verde)" stroke-width="1.6"/></g>
+      <g class="ink iy" fill="var(--amarillo)"><circle cx="260" cy="238" r="3.6"/><circle cx="276" cy="232" r="3.6"/><circle cx="278" cy="245" r="3.4"/></g>
+      <g class="ink ip" fill="var(--rosa)"><circle cx="260" cy="238" r="3.6"/><circle cx="276" cy="232" r="3.6"/><circle cx="278" cy="245" r="3.4"/>
+        <path d="M258 234.5 l2 -2 l2 2 M274 228.5 l2 -2 l2 2" stroke="var(--rosa)" stroke-width="1.2" fill="none"/></g>
+    </g>
+    <text x="322" y="284" text-anchor="middle" font-family="Bagel Fat One" font-size="15" fill="var(--verde)">Cristina</text>
+    <text x="322" y="297" text-anchor="middle" font-family="Andika" font-size="11.5" fill="var(--verde)">en Granada</text>
+
+    <!-- ===== BARRACA DE MURCIA ===== -->
+    <g aria-hidden="true">
+      <g class="ink iy"><path d="M152 410 L196 348 L240 410Z" fill="var(--amarillo)"/></g>
+      <g class="ink">
+        <path d="M152 410 L196 348 L240 410Z" fill="url(#tramaVerde)" opacity=".35"/>
+        <path d="M152 410 L196 348 L240 410" fill="none" stroke="var(--verde)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M172 382 l8 6 M186 368 l8 6 M200 380 l8 6 M178 398 l8 6 M206 396 l8 6 M192 392 l6 5 M214 384 l6 5" stroke="var(--verde)" stroke-width="1.3" stroke-linecap="round"/>
+        <rect x="160" y="410" width="72" height="32" fill="none" stroke="var(--verde)" stroke-width="2"/>
+        <path d="M188 442 v-16 a8 8 0 0 1 16 0 v16Z" fill="var(--verde)"/>
+        <rect x="168" y="418" width="10" height="10" fill="var(--verde)"/>
+      </g>
+      <g class="ink ip"><path d="M213 418 h12 v10 h-12Z" fill="url(#tramaRosa)"/></g>
+      <!-- limonero -->
+      <g class="ink"><path d="M262 446 C262 432 260 424 262 414" stroke="var(--verde)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M240 410 C232 394 246 378 260 384 C270 372 292 380 288 396 C298 408 284 420 270 416 C258 424 242 420 240 410Z" fill="url(#tramaVerdeDensa)" stroke="var(--verde)" stroke-width="1.6"/></g>
+      <g class="ink iy" fill="var(--amarillo)">
+        <ellipse cx="252" cy="400" rx="4.2" ry="3.2" transform="rotate(-20 252 400)"/>
+        <ellipse cx="268" cy="392" rx="4.2" ry="3.2" transform="rotate(15 268 392)"/>
+        <ellipse cx="280" cy="405" rx="4.2" ry="3.2" transform="rotate(-10 280 405)"/>
+        <ellipse cx="263" cy="410" rx="4.2" ry="3.2" transform="rotate(25 263 410)"/>
+      </g>
+    </g>
+    <text x="114" y="396" text-anchor="end" font-family="Bagel Fat One" font-size="15" fill="var(--verde)">Murcia</text>
+    <text x="114" y="409" text-anchor="end" font-family="Andika" font-size="11.5" fill="var(--verde)">donde empezó todo</text>
+
+    <!-- sendero de 40 piedras: lo pinta el JS -->
+    <path id="senda" d="M196 452 C150 460 112 448 120 428 C130 404 138 384 136 362 C134 336 112 322 128 302 C146 280 184 290 206 300 C232 312 246 316 252 300 C258 282 232 262 214 250 C196 238 176 236 172 218 C168 196 192 186 214 190 C236 194 250 172 256 156 C262 136 288 124 306 108 C322 94 336 76 344 54"
+          fill="none" stroke="none"/>
+    <g id="piedras"></g>
+    <g id="plantas"></g>
+    <g id="sellos"></g>
+
+    <!-- esquina doblada: el capítulo siguiente -->
+    <g class="esquina" id="esquina" role="button" tabindex="0" aria-label="Capítulo dos, el soto del río. Se abre a las 40 páginas, cuando sumáis 40 kilómetros.">
+      <rect x="318" y="0" width="72" height="72" fill="transparent"/>
+      <g id="esq-dibujo" transform="translate(390 0) scale(1)">
+        <path d="M-58 0 L0 58 L0 0Z" fill="var(--papel)"/>
+        <g class="ink"><path d="M-58 0 L0 58 L0 0Z" fill="url(#tramaVerde)"/></g>
+        <g class="ink ip"><path d="M-58 0 L-58 58 L0 58Z" fill="url(#tramaRosaFina)"/></g>
+        <path class="esq-borde" d="M-58 0 L-58 58 L0 58Z" fill="none" stroke="var(--verde)" stroke-width="2" stroke-linejoin="round"/>
+        <text x="-37" y="48" font-family="Bagel Fat One" font-size="15" fill="var(--verde)">II</text>
+      </g>
+    </g>
+
+    <!-- la compañera -->
+    <g id="limoncita" aria-label="Limoncita, la compañera" role="img">
+      <g class="limoncita-cuerpo">
+        <g class="ink" stroke="var(--verde)" stroke-width="1.7" stroke-linecap="round" fill="none">
+          <path d="M-4 -6 L-6 0 M4 -6 L6 0"/>
+          <path d="M-10 -17 L-15 -13 M10 -17 L15 -21"/>
+        </g>
+        <g class="ink iy"><path d="M0 -33 C9 -33 13 -24 12 -17 C11 -9 6 -5 0 -5 C-6 -5 -11 -9 -12 -17 C-13 -24 -9 -33 0 -33Z M-1 -34 l2 0 l1 -2 l-4 0Z" fill="var(--amarillo)"/></g>
+        <g class="ink">
+          <path d="M0 -33 C9 -33 13 -24 12 -17 C11 -9 6 -5 0 -5 C-6 -5 -11 -9 -12 -17 C-13 -24 -9 -33 0 -33Z" fill="none" stroke="var(--verde)" stroke-width="1.6"/>
+          <path d="M0 -33 C2 -38 7 -41 12 -40 C10 -35 5 -33 0 -33Z" fill="var(--verde)"/>
+          <circle cx="-4.2" cy="-20" r="1.5" fill="var(--verde)"/><circle cx="4.2" cy="-20" r="1.5" fill="var(--verde)"/>
+          <path d="M-2.2 -15.6 q2.2 2 4.4 0" stroke="var(--verde)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="ink ip" fill="var(--rosa)"><ellipse cx="-7.4" cy="-16.5" rx="2.4" ry="1.6"/><ellipse cx="7.4" cy="-16.5" rx="2.4" ry="1.6"/>
+          <path d="M-9 -29 q9 5 18 0 l1 3 q-10 5 -20 0Z"/></g>
+      </g>
+    </g>
+
+    <!-- papel: motas donde la tinta no agarra y fibra -->
+    <rect width="390" height="480" filter="url(#fibra)" style="mix-blend-mode:multiply" pointer-events="none"/>
+    <rect width="390" height="480" filter="url(#motas)" pointer-events="none"/>
+  </svg>
+
+  <header class="cabecera">
+    <h1 class="titulo" data-t="El cuento&#10;de las dos"><span>El cuento</span><span>de las dos</span></h1>
+    <div class="bote-wrap">
+      <div class="bote" role="status" aria-live="polite" aria-label="240 gotas de tinta en el bote común" id="bote">
+        <svg viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M8 8 h14 v3 c2 1 3 3 3 6 v6 c0 3 -2 5 -5 5 h-10 c-3 0 -5 -2 -5 -5 v-6 c0 -3 1 -5 3 -6Z" fill="var(--rosa)" style="mix-blend-mode:multiply" transform="translate(-.8 .8)"/>
+          <path d="M8 8 h14 v3 c2 1 3 3 3 6 v6 c0 3 -2 5 -5 5 h-10 c-3 0 -5 -2 -5 -5 v-6 c0 -3 1 -5 3 -6Z" fill="none" stroke="var(--verde)" stroke-width="2"/>
+          <path d="M7 5 h16" stroke="var(--verde)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M15 14 c-2 3 -3 4.5 -3 6 a3 3 0 0 0 6 0 c0 -1.5 -1 -3 -3 -6Z" fill="var(--verde)"/>
+        </svg>
+        <b id="gotas">240</b><small>gotas<br>en el bote</small>
+      </div>
+      <span class="mas" id="mas" aria-hidden="true">+62</span>
+    </div>
+  </header>
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</main>
+
+<section class="pie">
+  <div class="folio-fila">
+    <div class="folio" aria-label="Vais por la página 23 de 40: 23 kilómetros juntas este mes" id="folio">
+      <b id="pag">23</b><span>páginas de 40, una por km</span>
+    </div>
+    <div class="semana" aria-label="Esta semana: lunes Mei, martes Cristina, jueves las dos" id="semana"></div>
+  </div>
+
+  <p class="cuento" id="cuento" aria-live="polite"><span class="capital">E</span>l jueves salisteis las dos: Mei hizo 2,0 km por Madrid y Cristina 2,6 km por Granada. Por ser el mismo día, lo que brotó salió en naranja, el color que solo existe juntas.</p>
+
+  <div class="planchas">
+    <p>Con las gotas imprimís cosas en la página:</p>
+    <button class="plancha" data-cosa="farolillo" data-precio="60" aria-label="Imprimir un farolillo por 60 gotas">
+      <svg viewBox="0 0 30 28" aria-hidden="true"><path d="M15 2v4" stroke="var(--verde)" stroke-width="2"/><ellipse cx="15" cy="15" rx="8" ry="9" fill="var(--naranja)"/><path d="M8 12h14M7.5 17h15M11 6.5h8M11 23.5h8" stroke="var(--verde)" stroke-width="1.6"/></svg>60
+    </button>
+    <button class="plancha" data-cosa="erizo" data-precio="90" aria-label="Imprimir un erizo por 90 gotas">
+      <svg viewBox="0 0 30 28" aria-hidden="true"><path d="M4 22 C4 12 10 7 17 8 C23 9 27 14 27 22Z" fill="var(--verde)"/><path d="M6 15 l-3 -3 M9 11 l-2 -4 M13 9 l0 -4 M18 8.5 l2 -4 M22 10 l4 -3" stroke="var(--verde)" stroke-width="1.8" stroke-linecap="round"/><path d="M20 22 C20 17 23 15 27 16 L29 21 L27 22Z" fill="var(--amarillo)"/><circle cx="24" cy="18" r="1" fill="var(--verde)"/></svg>90
+    </button>
+    <button class="plancha" data-cosa="noria" data-precio="280" aria-disabled="true" aria-label="Imprimir una noria por 280 gotas. Faltan 40 gotas.">
+      <svg viewBox="0 0 30 28" aria-hidden="true"><circle cx="15" cy="13" r="10" fill="none" stroke="var(--verde)" stroke-width="2"/><path d="M15 3v20M5 13h20M8 6l14 14M22 6L8 20" stroke="var(--verde)" stroke-width="1.3"/><g fill="var(--rosa)"><rect x="13" y="1" width="4" height="4"/><rect x="23" y="11" width="4" height="4"/><rect x="13" y="21" width="4" height="4"/><rect x="3" y="11" width="4" height="4"/></g></svg><span class="precio">280</span>
+    </button>
+  </div>
+
+  <div class="acciones">
+    <button class="correr" id="correr" type="button">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 22 C9 20 12 20 14 22 C16 24 20 24 24 21" stroke="var(--papel)" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="11" rx="3.4" ry="5" fill="var(--amarillo)" transform="rotate(-18 11 11)"/><ellipse cx="20" cy="9" rx="3.4" ry="5" fill="var(--rosa)" transform="rotate(14 20 9)"/></svg>
+      Salir a correr
+    </button>
+    <button class="probar" id="probar" type="button">Probar: Cristina vuelve de correr 4,2 km</button>
+  </div>
+</section>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const senda = document.getElementById("senda");
+  const L = senda.getTotalLength();
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString("es-ES", {minimumFractionDigits:1, maximumFractionDigits:1});
+
+  const estado = { km: 23, gotas: 240, probado: false };
+
+  function punto(km){
+    const t = Math.max(0, Math.min(1, (km - .5) / 40)) * L;
+    const p = senda.getPointAtLength(t), q = senda.getPointAtLength(Math.min(L, t + 1));
+    const dx = q.x - p.x, dy = q.y - p.y, m = Math.hypot(dx, dy) || 1;
+    return { x:p.x, y:p.y, nx:-dy/m, ny:dx/m };
+  }
+
+  /* ---- piedras ---- */
+  function pintarPiedras(){
+    const g = $("piedras"); g.innerHTML = "";
+    for (let i = 1; i <= 40; i++){
+      const p = punto(i);
+      const hecha = i <= Math.floor(estado.km);
+      const e = document.createElementNS(NS, "ellipse");
+      e.setAttribute("cx", p.x.toFixed(1)); e.setAttribute("cy", p.y.toFixed(1));
+      e.setAttribute("rx", i % 10 === 0 ? 6 : 4.6); e.setAttribute("ry", i % 10 === 0 ? 4 : 3.1);
+      e.setAttribute("class", "ink");
+      if (hecha){ e.setAttribute("fill", "var(--verde)"); }
+      else { e.setAttribute("fill", "none"); e.setAttribute("stroke", "var(--verde)"); e.setAttribute("stroke-width", "1.5"); }
+      g.appendChild(e);
+    }
+  }
+
+  /* ---- plantas impresas: forma según km, tinta según quién ---- */
+  const capas = { mei:["ip"], cristina:["iy"], lazo:["iy","ip"] };
+  const tinta = { ip:"var(--rosa)", iy:"var(--amarillo)" };
+  function flor(km, quien){
+    let tallo, petalo;
+    if (km < 3){
+      tallo = `<path d="M0 0 C0 -6 -1 -10 0 -14" stroke="var(--verde)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M0 -6 C-5 -8 -7 -12 -6 -13 C-3 -12 -1 -9 0 -6Z" fill="var(--verde)"/>`;
+      petalo = c => `<ellipse cx="0" cy="-17.5" rx="3.6" ry="4.8" fill="${c}"/>`;
+    } else if (km <= 5){
+      tallo = `<path d="M0 0 C1 -8 -1 -14 0 -20" stroke="var(--verde)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M0 -8 C5 -10 8 -14 7 -15 C3 -14 1 -11 0 -8Z" fill="var(--verde)"/>`;
+      petalo = c => `<g fill="${c}"><circle cx="-3.6" cy="-23" r="4.1"/><circle cx="3.6" cy="-23" r="4.1"/><circle cx="0" cy="-26.6" r="4.1"/><circle cx="0" cy="-19.8" r="3.6"/></g>`;
+    } else {
+      tallo = `<path d="M0 0 C1 -10 -1 -22 0 -33" stroke="var(--verde)" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M0 -9 C-6 -11 -9 -16 -8 -17 C-4 -16 -1 -13 0 -9Z M0 -15 C6 -17 9 -21 8 -22 C4 -21 1 -18 0 -15Z" fill="var(--verde)"/>`;
+      petalo = c => [[0,-33],[-3,-25],[3,-19]].map(([x,y]) => `<g fill="${c}">${[0,72,144,216,288].map(a => `<circle cx="${(x+Math.cos(a*Math.PI/180)*2.8).toFixed(1)}" cy="${(y+Math.sin(a*Math.PI/180)*2.8).toFixed(1)}" r="2.3"/>`).join("")}</g>`).join("");
+    }
+    const centro = km <= 5 && km >= 3 ? `<circle cx="0" cy="-23" r="1.7" fill="var(--verde)"/>` : "";
+    return `<g class="ink">${tallo}</g>` + capas[quien].map(k => `<g class="ink ${k}">${petalo(tinta[k])}</g>`).join("") + `<g class="ink">${centro}</g>`;
+  }
+
+  const carreras = [
+    { km:3.5, quien:"cristina" }, { km:2.9, quien:"mei" }, { km:3.5, quien:"cristina" },
+    { km:3.1, quien:"mei", dia:"L" }, { km:5.4, quien:"cristina", dia:"M" },
+    { km:2.0, quien:"lazo", dia:"J" }, { km:2.6, quien:"lazo", dia:"J" }
+  ];
+  function plantar(acum, run, lado, animar){
+    const p = punto(Math.round(acum));
+    const g = document.createElementNS(NS, "g");
+    const x = p.x + p.nx * 13 * lado, y = p.y + p.ny * 13 * lado + 4;
+    g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    g.innerHTML = flor(run.km, run.quien);
+    $("plantas").appendChild(g);
+    if (animar) imprimir(g);
+    return g;
+  }
+  function plantarTodo(){
+    $("plantas").innerHTML = "";
+    let acum = 0;
+    carreras.forEach((c, i) => { acum += c.km; plantar(acum, c, i % 2 ? 1 : -1, false); });
+  }
+
+  /* el momento: cada tinta entra en su pase, como en la máquina */
+  function imprimir(g){
+    const pases = [...g.querySelectorAll(".ink")];
+    pases.forEach((el, i) => {
+      el.style.transition = "none";
+      el.style.opacity = "0";
+      if (!reduce) el.style.transform = `translate(${(i % 2 ? -9 : 9)}px, ${-12 + i * 3}px)`;
+    });
+    g.getBoundingClientRect();
+    pases.forEach((el, i) => {
+      setTimeout(() => { el.style.transition = ""; el.style.opacity = ""; el.style.transform = ""; }, reduce ? 0 : 140 + i * 240);
+    });
+  }
+
+  /* ---- semana ---- */
+  function pintarSemana(hoy){
+    const dias = ["L","M","X","J","V","S","D"];
+    const marcas = { L:["ip"], M:["iy"], J:["iy","ip"] };
+    if (hoy) marcas.V = ["iy"];
+    $("semana").innerHTML = dias.map(d => {
+      const m = marcas[d];
+      const gota = m ? m.map(k => `<ellipse class="ink ${k}" cx="11" cy="9" rx="${m.length > 1 ? 6 : 5}" ry="${m.length > 1 ? 5.5 : 4.5}" fill="${tinta[k]}"/>`).join("")
+                     : `<circle cx="11" cy="9" r="1.6" fill="var(--verde)"/>`;
+      return `<div><i>${d}</i><svg viewBox="0 0 22 16" aria-hidden="true">${gota}</svg></div>`;
+    }).join("");
+    $("semana").setAttribute("aria-label", "Esta semana: lunes Mei, martes Cristina, jueves las dos" + (hoy ? ", viernes Cristina" : ""));
+  }
+
+  /* ---- compañera ---- */
+  function ponerLimoncita(km, salto = 0){
+    const p = punto(km);
+    $("limoncita").setAttribute("transform", `translate(${(p.x + p.nx * -2).toFixed(1)} ${(p.y - salto).toFixed(1)})`);
+  }
+  function andar(desde, hasta, listo){
+    if (reduce){ ponerLimoncita(hasta); listo(); return; }
+    const dur = (hasta - desde) * 420, t0 = performance.now();
+    (function paso(t){
+      const k = Math.min(1, (t - t0) / dur);
+      const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+      const km = desde + (hasta - desde) * e;
+      ponerLimoncita(km, Math.abs(Math.sin(k * Math.PI * (hasta - desde))) * 7);
+      if (k < 1) requestAnimationFrame(paso); else listo();
+    })(t0);
+  }
+
+  function esquina(){
+    const s = .8 + Math.min(1, estado.km / 40) * .55;
+    $("esq-dibujo").setAttribute("transform", `translate(390 0) scale(${s.toFixed(3)})`);
+  }
+
+  function contar(el, de, a){
+    if (reduce){ el.textContent = a; return; }
+    const t0 = performance.now(), dur = 900;
+    (function f(t){
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = Math.round(de + (a - de) * e);
+      if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+  function actualizarBote(){
+    $("bote").setAttribute("aria-label", `${estado.gotas} gotas de tinta en el bote común`);
+    document.querySelectorAll(".plancha").forEach(b => {
+      if (b.classList.contains("hecha")) return;
+      const precio = +b.dataset.precio, falta = precio - estado.gotas;
+      b.setAttribute("aria-disabled", falta > 0 ? "true" : "false");
+      const nombre = b.dataset.cosa === "noria" ? "una noria" : b.dataset.cosa === "erizo" ? "un erizo" : "un farolillo";
+      b.setAttribute("aria-label", `Imprimir ${nombre} por ${precio} gotas` + (falta > 0 ? `. Faltan ${falta} gotas.` : ""));
+    });
+  }
+
+  let tAviso;
+  function avisar(txt){
+    const a = $("aviso"); a.textContent = txt; a.classList.add("ver");
+    clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove("ver"), 3200);
+  }
+
+  /* ---- planchas: gastar gotas = imprimir algo en la página ---- */
+  const cosas = {
+    farolillo: { x:138, y:338, svg:`<g class="ink"><path d="M0 -26 v8" stroke="var(--verde)" stroke-width="1.6"/><path d="M-12 -26 h24" stroke="var(--verde)" stroke-width="1.6" stroke-linecap="round"/><path d="M0 -26 v-6" stroke="var(--verde)" stroke-width="1.6"/><path d="M-1 0 V-28" stroke="var(--verde)" stroke-width="2"/></g><g class="ink iy"><ellipse cx="9" cy="-12" rx="6" ry="7" fill="var(--amarillo)"/></g><g class="ink ip"><ellipse cx="9" cy="-12" rx="6" ry="7" fill="var(--rosa)"/></g><g class="ink"><path d="M9 -26 v7 M3.5 -14 h11 M3.5 -9.5 h11 M6 -19.5h6 M6 -4.5h6" stroke="var(--verde)" stroke-width="1.3"/></g>` },
+    erizo: { x:150, y:244, svg:`<g class="ink"><path d="M-12 0 C-12 -9 -6 -14 1 -13 C7 -12 11 -7 11 0Z" fill="url(#tramaVerdeDensa)" stroke="var(--verde)" stroke-width="1.4"/><path d="M-10 -6 l-3 -3 M-7 -10 l-2 -4 M-3 -12 l0 -4 M2 -12.5 l2 -4 M6 -10 l4 -3" stroke="var(--verde)" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="-5" r="1" fill="var(--verde)"/><circle cx="14" cy="-2.6" r="1.3" fill="var(--verde)"/></g><g class="ink iy"><path d="M5 0 C5 -5 8 -7 12 -6 L14.5 -2 L12 0Z" fill="var(--amarillo)"/></g><g class="ink ip"><ellipse cx="9" cy="-2.6" rx="1.8" ry="1.2" fill="var(--rosa)"/></g>` },
+    noria: { x:318, y:452, svg:`<g class="ink"><circle cx="0" cy="-18" r="17" fill="none" stroke="var(--verde)" stroke-width="2"/><circle cx="0" cy="-18" r="3" fill="var(--verde)"/><path d="M0 -35 V-1 M-17 -18 H17 M-12 -30 L12 -6 M12 -30 L-12 -6" stroke="var(--verde)" stroke-width="1.3"/><path d="M-8 4 L0 -18 L8 4" stroke="var(--verde)" stroke-width="2" fill="none"/></g><g class="ink ip" fill="var(--rosa)"><rect x="-3" y="-39" width="6" height="6"/><rect x="14" y="-21" width="6" height="6"/><rect x="-3" y="-3" width="6" height="6"/><rect x="-20" y="-21" width="6" height="6"/></g><g class="ink iy" fill="var(--amarillo)"><rect x="-3" y="-3" width="6" height="6"/><rect x="14" y="-21" width="6" height="6"/></g>` }
+  };
+  document.querySelectorAll(".plancha").forEach(b => b.addEventListener("click", () => {
+    if (b.classList.contains("hecha")) { avisar("Ya está impresa en la página."); return; }
+    const precio = +b.dataset.precio;
+    if (estado.gotas < precio){ avisar(`Para la noria faltan ${precio - estado.gotas} gotas. Cada km suma 10.`); return; }
+    const c = cosas[b.dataset.cosa];
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", `translate(${c.x} ${c.y})`); g.innerHTML = c.svg;
+    $("sellos").appendChild(g); imprimir(g);
+    const antes = estado.gotas; estado.gotas -= precio; contar($("gotas"), antes, estado.gotas);
+    b.classList.add("hecha"); b.setAttribute("aria-disabled", "true");
+    b.setAttribute("aria-label", b.getAttribute("aria-label").split(" por")[0].replace("Imprimir", "Impreso") + ", ya en la página");
+    actualizarBote();
+    avisar(`Impreso. Quedan ${estado.gotas} gotas en el bote.`);
+  }));
+
+  /* ---- la simulación ---- */
+  const cuentoInicial = $("cuento").innerHTML;
+  $("probar").addEventListener("click", () => {
+    if (estado.probado){ reiniciar(); return; }
+    estado.probado = true;
+    $("probar").disabled = true;
+    const desde = estado.km, hasta = 27.2;
+    andar(desde, hasta, () => {
+      estado.km = hasta;
+      pintarPiedras();
+      const run = { km:4.2, quien:"cristina" };
+      carreras.push(run);
+      plantar(hasta, run, 1, true);
+      $("pag").textContent = "27";
+      $("folio").setAttribute("aria-label", "Vais por la página 27 de 40: 27,2 kilómetros juntas este mes");
+      esquina();
+      const antes = estado.gotas; estado.gotas += 62;
+      contar($("gotas"), antes, estado.gotas);
+      $("mas").classList.add("ver"); setTimeout(() => $("mas").classList.remove("ver"), 2200);
+      actualizarBote();
+      pintarSemana(true);
+      $("cuento").innerHTML = `<span class="capital">H</span>oy Cristina ha corrido ${fmt(4.2)} km por Granada. En la página 27 se ha impreso una amapola amarilla, y al bote han caído 62 gotas: 42 por los km y 20 por salir.`;
+      $("probar").disabled = false;
+      $("probar").textContent = "Volver a la página 23";
+    });
+  });
+  function reiniciar(){
+    estado.km = 23; estado.probado = false; estado.gotas = 240;
+    carreras.splice(7);
+    $("sellos").innerHTML = "";
+    document.querySelectorAll(".plancha").forEach(b => b.classList.remove("hecha"));
+    pintarPiedras(); plantarTodo(); ponerLimoncita(23); esquina(); pintarSemana(false); actualizarBote();
+    $("gotas").textContent = "240"; $("pag").textContent = "23";
+    $("folio").setAttribute("aria-label", "Vais por la página 23 de 40: 23 kilómetros juntas este mes");
+    $("cuento").innerHTML = cuentoInicial;
+    $("probar").textContent = "Probar: Cristina vuelve de correr 4,2 km";
+  }
+
+  const abrirEsquina = () => {
+    const faltan = (40 - estado.km);
+    avisar(`El capítulo II, el soto del río, se abre en la página 40. Os faltan ${fmt(faltan)} km entre las dos.`);
+  };
+  $("esquina").addEventListener("click", abrirEsquina);
+  $("esquina").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); abrirEsquina(); } });
+  $("correr").addEventListener("click", () => avisar("Aquí empezaría a grabar tu carrera. Limoncita te espera en la página."));
+
+  pintarPiedras(); plantarTodo(); ponerLimoncita(23); esquina(); pintarSemana(false); actualizarBote();
+})();
+</script>
+</body>
+</html>

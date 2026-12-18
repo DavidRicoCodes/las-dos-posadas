@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(188 140)">
+<path d="M8 6L28 5Q27 11 32 14L33 30Q33 36 27 36H9Q3 36 3 31L4 14Q9 11 8 6Z" fill="#CFE4F3" stroke="#4A2832"/>
+<path d="M5 22Q15 18 32 22V31Q31 35 26 35H10Q5 35 5 31Z" fill="#6F9FCF" stroke="none"/>
+<g transform="translate(16 22)">
+<g transform="rotate(0)">
+<ellipse cx="0" cy="-5" rx="3.95" ry="5" fill="#F4A3A0" stroke="none"/>
+</g>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-5" rx="3.95" ry="5" fill="#F4A3A0" stroke="none"/>
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-5" rx="3.95" ry="5" fill="#F4A3A0" stroke="none"/>
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-5" rx="3.95" ry="5" fill="#F4A3A0" stroke="none"/>
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-5" rx="3.95" ry="5" fill="#F4A3A0" stroke="none"/>
+</g>
+<ellipse cx="0" cy="0" rx="3.4000000000000004" ry="3.4000000000000004" fill="#EBB574" stroke="none"/>
+</g>
+<ellipse cx="25" cy="16" rx="2" ry="2" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="24" cy="28" rx="2" ry="2" fill="#FFF5E3" stroke="none"/>
+<rect x="5" y="2" width="26" height="7" rx="2" fill="#B5E3CC" stroke="#4A2832"/>
+</g>
+</g>
+</svg>

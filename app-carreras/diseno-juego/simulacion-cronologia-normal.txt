@@ -1,0 +1,45 @@
+Cronología · pareja normal · semilla 3
+
+-- Mei: 187.9 km, 50 salidas, estilo favorito bosque
+  06-01  abre la habitación 1 (cordones 0.0 km)
+  06-01  abre la habitación 2 (primera salida)
+  09-01  abre la habitación 3 (cordones 7.7 km)
+  15-01  abre la habitación 4 (cordones 16.1 km)
+  29-01  abre la habitación 5 (cordones 32.5 km)
+  10-02  permiso de obra nivel 2
+  01-04  abre la habitación 6 (cordones 71.4 km)
+  20-06  permiso de obra nivel 3
+  20-08  Tula se despierta en el lazo tras 60 días (el que llega trae pelaje raro)
+  13-09  abu espera en el sillón de la posadera
+  15-09  abu deja el sillón: alguien de casa le cede su cuarto
+  11-11  ilustre_cordon espera en el sillón de la posadera
+  11-11  ilustre_cordon deja el sillón: alguien de casa le cede su cuarto
+  13-12  Tula se despierta en el lazo tras 21 días (el que llega trae pelaje raro)
+
+-- Cristina: 170.2 km, 44 salidas, estilo favorito huerta
+  06-01  abre la habitación 1 (cordones 0.0 km)
+  07-01  abre la habitación 2 (primera salida)
+  10-01  abre la habitación 3 (cordones 9.0 km)
+  18-01  abre la habitación 4 (cordones 17.1 km)
+  04-02  abre la habitación 5 (cordones 34.0 km)
+  10-02  permiso de obra nivel 2
+  21-03  Tula se despierta en el lazo tras 21 días (el que llega trae pelaje raro)
+  30-03  abre la habitación 6 (cordones 73.2 km)
+  06-04  ¡llega un ilustre: bartolo (buho)!
+  06-04  bartolo espera en el sillón de la posadera
+  06-04  bartolo deja el sillón: alguien de casa le cede su cuarto
+  28-04  Tula se despierta en el lazo tras 22 días (el que llega trae pelaje raro)
+  21-06  Tula se despierta en el lazo tras 27 días (el que llega trae pelaje raro)
+  12-07  ¡llega un ilustre: cayetano (caracol)!
+  12-07  cayetano espera en el sillón de la posadera
+  12-07  cayetano deja el sillón: alguien de casa le cede su cuarto
+  02-08  permiso de obra nivel 3
+  02-08  Tula se despierta en el lazo tras 21 días (el que llega trae pelaje raro)
+  17-08  ¡llega un ilustre: nieves (nutria)!
+  17-08  nieves espera en el sillón de la posadera
+  17-08  nieves deja el sillón: alguien de casa le cede su cuarto
+  20-11  Tula se despierta en el lazo tras 28 días (el que llega trae pelaje raro)
+  06-12  ilustre_cordon espera en el sillón de la posadera
+  06-12  ilustre_cordon deja el sillón: alguien de casa le cede su cuarto
+
+Proyectos: [('Farolillos del lazo', '11-02'), ('Columpio doble', '26-05'), ('La noria de la huerta', '08-11')]

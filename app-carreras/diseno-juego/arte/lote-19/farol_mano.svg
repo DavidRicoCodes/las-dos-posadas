@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="accesorio">
+<path d="M7 43Q10 26 19 43" fill="none" stroke="#4A2832"/>
+<rect x="6" y="43" width="15" height="15" rx="2" fill="#FCE0B8" stroke="#4A2832"/>
+<path d="M13 57Q6 54 14 46Q21 55 13 57" fill="#FFB574" stroke="none"/>
+<path d="M4 44L10 39H17L23 44ZM5 57H22V60H5Z" fill="#414974" stroke="#4A2832"/>
+</g>
+</svg>

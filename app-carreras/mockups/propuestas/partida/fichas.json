@@ -1,0 +1,103 @@
+[
+  {
+    "archivo": "1.html",
+    "titulo": "Brotita de bolsillo",
+    "en_una_frase": "La app es una consolita de limón con una mascota-brote que vive en una pantallita de cristal líquido rosa y camina con vuestros kilómetros.",
+    "concepto": "La pantalla entera es un aparatito de plástico amarillo, como los de mascota virtual que se llevaban colgados de la mochila, con una pantalla de cuatro tonos rosados y botones de verdad. Dentro vive Brotita, una semilla con dos hojas, en un jardín de píxeles: la casa de Mei con su madroño, la barraca y el limonero de Murcia en medio y el carmen de Cristina con su granado. Es un juego de tenerlo en la mano y mirarlo un momento cada día, sin menús ni mapas: un solo mundo pequeño que se va llenando de flores. Encaja con ellas porque es tierno, coleccionable y muy de 'cuidar algo juntas'.",
+    "como_funciona": [
+      "Correr → monedas (10 por km y 20 por salir) y una flor de píxeles que brota en el jardín.",
+      "El camino/progreso → cada km de las dos es un paso de Brotita por el podómetro de la pantalla; a los 40 pasos llega al borde y se pasa a la pantalla siguiente, el río.",
+      "Las casitas/el mundo → el jardín se llena de flores, una por carrera, y las monedas se gastan en el armario de Brotita.",
+      "Compartir → los avisos se leen en la pantallita con los botones de antes y después: carreras de la otra, lazos y notitas del buzón."
+    ],
+    "jugabilidad": "Cada carrera da monedas al bote común y planta automáticamente una flor en el jardín, distinta para cada una, así que la pantalla acaba siendo el diario de lo corrido. Las monedas se gastan en el armario de Brotita: bufandas, gorros con agujero para el brote, mochilitas (entre 30 y 300). Los kilómetros sumados son los pasos de Brotita por el podómetro; a los 40 se 'pasa de pantalla' y aparece un escenario nuevo con ropa nueva. Si las dos corren el mismo día hay lazo: sus dos flores brotan entrelazadas en una flor gemela que solo se consigue así y que se colecciona en Murcia.",
+    "estetica": "Objeto físico de juguete (carcasa amarilla con línea de molde, botones de goma, rejilla de altavoz) con una pantalla de cristal líquido de verdad: 84 píxeles de ancho, cuatro tonos ciruela sobre papel rosado y su matriz de puntos visible.",
+    "companera": "Brotita, una semilla redonda con dos hojitas y bufanda. Respira en dos fotogramas como las mascotas de cristal líquido, camina por el podómetro paso a paso y se viste con lo que compran. No tiene barras de hambre ni se pone triste: si no corren, se queda en el jardín mirando las flores.",
+    "inspiracion": [
+      {"referencia": "Tamagotchi original (1996)", "url": "https://tamagotchi.fandom.com/wiki/Tamagotchi_(1996_Pet)", "que_tomo": "La pantalla diminuta (32×16 en el original) con iconos alrededor y el aparato como objeto: aquí la app es la carcasa. Descarto el hambre y la muerte de la mascota."},
+      {"referencia": "Tamagotchi Uni (reseña de T3)", "url": "https://www.t3.com/us/news/i-tried-the-tamagotchi-uni-and-it-makes-my-pet-free-existence-less-sad", "que_tomo": "Pantalla cuadrada pequeña con tres botones debajo; por eso el mando es antes / ver / después."},
+      {"referencia": "Reto 'Nieve, diciembre' de Samsung Health (captura de Mei)", "url": "", "que_tomo": "La idea de hitos en un recorrido; aquí el recorrido se vuelve un podómetro de 40 puntos con marcas cada 10."},
+      {"referencia": "Ruta de la acequia de Benetúcer (folleto de senderos de la Región de Murcia)", "url": "https://nexo.carm.es/nexo/senderos/documentos/FOLLETO_135.pdf", "que_tomo": "La acequia que cruza la huerta bajo la barraca, dibujada como raya discontinua en el suelo del jardín."},
+      {"referencia": "Animal Crossing (motivación del que regala)", "url": "", "que_tomo": "Solo el ritmo: mirar un ratito cada día y que algo haya cambiado. Nada de su estética."}
+    ],
+    "paleta": ["#F4D04E", "#5B2142", "#B8456A", "#9ED7BC", "#F2E1D1", "#E3B3A6", "#C97F8A", "#83395B", "#3B1531"],
+    "tipografias": ["Rampart One", "DotGothic16"],
+    "por_que_no_es_ia": "La app no imita una app: es un juguete de plástico con una pantalla de cristal líquido de cuatro tonos dibujada píxel a píxel (rectángulos sobre una rejilla de 84×52), y el color de la pantalla es ciruela sobre rosa en vez del verde de Game Boy de siempre.",
+    "skills": [
+      {"skill": "impeccable (SKILL.md + craft-floor.md)", "uso": "Por el suelo de calidad: iconos dibujados como sprites propios (moneda, lazo, zapatilla, prendas) y no glifos ni emojis; selección, foco y cursor del texto tematizados; una sola animación con autor (Brotita caminando y el parpadeo de la pantalla) y prefers-reduced-motion respetado."},
+      {"skill": "impeccable (new-work.md)", "uso": "Apliqué el aviso del 'rendition prior' (crema + serif para temas tiernos): la base es amarillo limón saturado y la pantalla rosa-ciruela. No ejecuté concept-seed ni surface-brief porque escriben en .impeccable/, que el brief prohíbe."},
+      {"skill": "ui-ux-pro-max (scripts/search.py)", "uso": "Busqué 'pixel retro game handheld' y 'pixel game retro playful': descarté Press Start 2P + VT323 (el par por defecto) y la paleta NES de colores brillantes; me quedé con su lista de verificación de pixel art (sin antialias, paleta limitada) y la regla de animar 1-2 elementos por vista."},
+      {"skill": "frontend-design", "uso": "Una sola cosa memorable (el aparato entero) y lo demás callado; quité las cadenas con puntos medios ('Madrid · Murcia · Granada') que señala como tic de plantilla."},
+      {"skill": "mobile-design (touch-psychology.md)", "uso": "La acción principal 'Salir a correr' va abajo, en la zona del pulgar, a 64 px de alto; los botones redondos miden 58 y 70 px."},
+      {"skill": "mobile-android-design", "uso": "Tomé los 48 dp mínimos y la descripción en todo lo gráfico (aria-label = contentDescription). Descarté MaterialTheme y el color dinámico: aquí manda el mundo."}
+    ]
+  },
+  {
+    "archivo": "2.html",
+    "titulo": "Islas de pasaderas",
+    "en_una_frase": "Tres islitas en el agua (la de Mei, la de Cristina y Murcia en medio) y cada kilómetro pone una piedra del camino hacia la siguiente.",
+    "concepto": "Un diorama isométrico de juego de construir: islitas de césped con su canto de tierra flotando sobre agua de acequia. Arriba, la isla de Mei con una casa madrileña de fachada salmón, contraventanas verdes y pizarra, y un madroño; a la derecha, la de Cristina con un carmen blanco, mirador, ciprés y granado; en medio, Murcia con la barraca, los limoneros, la acequia y una abubilla en la cumbrera. Sale de la app de estudio de Cristina, donde las monedas construyen una ciudad: aquí construyen su archipiélago. El camino al Soto se hace literalmente con pasaderas, y cada piedra lleva el color de quien la puso.",
+    "como_funciona": [
+      "Correr → una pasadera por km hacia la próxima isla y monedas al botijo común.",
+      "El camino/progreso → 40 pasaderas hasta el Soto; las de Mei son rosas, las de Cristina azules y las del lazo doradas.",
+      "Las casitas/el mundo → con las monedas se construye en las casillas libres: banco de azulejo, farolillo, palomar…",
+      "Compartir → el bocadillo avisa de la carrera de la otra y el diario muestra los lazos; el buzón guarda las notitas."
+    ],
+    "jugabilidad": "Cada carrera hace dos cosas: coloca una pasadera por kilómetro en el camino hacia la siguiente isla y llena el botijo común de monedas. Las monedas se gastan en construir sobre las casillas libres de las islas (banco 30, farolillo 60, palomar 120… hasta 300), y cada isla crece con lo que elige cada una. Al llegar a 40 pasaderas emerge el Soto, una isla nueva con casillas nuevas. Correr el mismo día da un plano de lazo, que no se puede comprar: con tres planos se construye la noria de la huerta en Murcia. El camino acaba siendo un diario de piedras de colores.",
+    "estetica": "Diorama isométrico vectorial de colores planos y saturados, con cantos de tierra veteados, sombras en el agua y ondas dibujadas a mano; la interfaz es de juego de construir, con piezas de berenjena y botones con labio que se hunde al pulsar.",
+    "companera": "Limoncita, un limón con patitas, hojita y una pala al hombro. Espera en la última pasadera puesta y salta a cada piedra nueva cuando llega una carrera; también es la que 'coloca' las construcciones.",
+    "inspiracion": [
+      {"referencia": "Pokémon Sleep: mapa de islas e isla de investigación", "url": "https://bulbapedia.bulbagarden.net/wiki/Greengrass_Isle", "que_tomo": "Islas con identidad propia que se desbloquean con un hito acumulado y se ven en un mapa; aquí el hito son las pasaderas."},
+      {"referencia": "Pokémon Sleep: zonas de investigación (Serebii)", "url": "https://serebii.net/pokemonsleep/researchareas.shtml", "que_tomo": "Que la zona siguiente se vea antes de abrirse, con su requisito escrito: el Soto entre bruma con 'se abre a los 40 km'."},
+      {"referencia": "Regadío de la huerta de Murcia: acequias Aljufía y Barreras (BORM)", "url": "https://www.borm.es/services/anuncio/ano/2019/numero/6248/pdf", "que_tomo": "El agua del Segura repartida por acequias: el mundo flota sobre agua y una acequia cruza la isla de Murcia."},
+      {"referencia": "Los últimos huertanos de Murcia (El Salto)", "url": "https://www.elsaltodiario.com/agricultura/murcia-ultimos-huertanos-construccion", "que_tomo": "La huerta como sitio vivido y construido; la barraca de techo de paja muy empinado, cal y cruz en la cumbrera."},
+      {"referencia": "App de estudio de Cristina (las monedas construyen una ciudad)", "url": "", "que_tomo": "El bucle de construir con lo ganado, en casillas visibles."},
+      {"referencia": "Animal Crossing (motivación del que regala)", "url": "", "que_tomo": "El placer de ir llenando tu sitio. Nada de su estética."}
+    ],
+    "paleta": ["#2E7A80", "#33203B", "#F7D44C", "#FFF2DC", "#94C463", "#B87A4B", "#EFA391", "#A9C3E0", "#D9B35A"],
+    "tipografias": ["Gluten", "Bricolage Grotesque"],
+    "por_que_no_es_ia": "El progreso no es una barra sino un objeto del mundo: 40 piedras en el agua, cada una del color de quien la puso, de modo que el camino se puede leer como un diario. Además, cada casa es de su ciudad (pizarra madrileña, carmen granadino, barraca murciana) en vez de casitas genéricas.",
+    "skills": [
+      {"skill": "impeccable (SKILL.md + craft-floor.md)", "uso": "Rechacé tarjetas iguales y la plantilla de 'número grande con etiqueta': el progreso vive en el mundo (pasaderas) y el HUD solo lo resume. Los botones llevan un labio inferior que se hunde al pulsar; es una sombra desplazada, que la skill desaconseja fuera del neobrutalismo, y la mantengo porque es la convención de botón físico de los juegos de construir."},
+      {"skill": "impeccable (new-work.md)", "uso": "Estrategia de color 'drenched': el agua ocupa toda la superficie y manda; nada de fondo crema. No ejecuté concept-seed ni surface-brief porque escriben en .impeccable/, que el brief prohíbe."},
+      {"skill": "ui-ux-pro-max (scripts/search.py)", "uso": "La búsqueda de color 'cozy game nature garden' devolvió verde de app de plantas y rosa-violeta de juego casual: los descarté por genéricos. La búsqueda de tipografía propuso Fredoka + Nunito (vetadas en el brief) y elegí Gluten + Bricolage Grotesque."},
+      {"skill": "frontend-design", "uso": "Sin etiquetas en mayúsculas ni cejas sobre los títulos; los textos de la isla son rótulos del propio mapa. La audacia se gasta en el diorama y el panel inferior es sobrio."},
+      {"skill": "mobile-design (touch-psychology.md)", "uso": "La acción principal es el botón más grande de la pantalla y está abajo a la derecha, en la zona del pulgar; el buzón, secundario, queda a su izquierda."},
+      {"skill": "mobile-android-design", "uso": "48 dp mínimos (bocadillo 48, piezas del catálogo 76-84, botones 64) y descripción de todo lo gráfico. Material descartado a propósito."}
+    ]
+  },
+  {
+    "archivo": "3.html",
+    "titulo": "Mapa de tres aldeas",
+    "en_una_frase": "Un mapa de juego de rol en píxeles donde Madrid, Murcia y Granada son aldeas, y vuestras carreras hacen avanzar a la abubilla Abu hacia la siguiente.",
+    "concepto": "Es la pantalla de mapa del mundo de un juego de rol de 16 bits, vista desde arriba y hecha con teselas de 8×8 píxeles: la casa de Mei arriba, la barraca y el huerto de limoneros en medio junto al río Segura, la casa de Cristina abajo con su granado y la sierra detrás. De la plaza de Murcia sale el camino de las dos, que se va abriendo a medida que corren, hasta la verja del Soto entre la niebla. Las ventanas de diálogo, el menú de órdenes y el cursor con forma de mano son del género, para que se sienta como un juego de verdad. Encaja porque convierte la distancia entre Madrid y Granada en un viaje compartido que vuelve siempre a Murcia.",
+    "como_funciona": [
+      "Correr → Abu avanza por el camino, se ganan monedas y se encuentra un objeto (un limón, una pluma…).",
+      "El camino/progreso → el camino se abre a vuestro paso; hay un mojón cada 10 km y a los 40 se abre la verja del Soto.",
+      "Las casitas/el mundo → los encargos de los vecinos piden objetos del camino y dan premios únicos; una flor brota en la cuneta por carrera.",
+      "Compartir → el globo '!' sobre la casa de la otra avisa de su carrera; cartas y diálogos cuentan lo que ha pasado."
+    ],
+    "jugabilidad": "Cada carrera mueve a Abu por el mapa, da monedas y deja caer un objeto del terreno que se guarda en la mochila. Las monedas se gastan en la tienda de la aldea (muebles y accesorios para Abu); los objetos sirven para los encargos de los vecinos, como los tres limones que pide la abuela de la barraca, que dan cosas que no se venden. A los 40 km se abre la verja del Soto: aldea nueva, vecinos nuevos y encargos nuevos. Si las dos corren el mismo día, aparece un cofre del lazo en la plaza de Murcia que solo se abre si lo tocan las dos.",
+    "estetica": "Pixel art de 16 bits en vista cenital, con teselas de 8×8 y unas 30 tintas, dibujado como rectángulos sobre una rejilla con crispEdges; ventanas de juego de rol verde musgo con marco de píxeles crema y oro, y títulos en letra gótica de píxel.",
+    "companera": "Abu, una abubilla pequeña con su cresta de puntas negras y alas a rayas. Es la que lleva el grupo por el mapa, habla en los diálogos y celebra cada carrera. Nunca regaña: si no corren, espera junto al último mojón.",
+    "inspiracion": [
+      {"referencia": "A Short Hike (reseña en The Pixels)", "url": "https://www.the-pixels.com/?p=133104", "que_tomo": "El píxel grande y cariñoso con paleta reducida, y que un juego tranquilo puede tener ventanas y diálogos de juego 'de verdad'."},
+      {"referencia": "Tamagotchi original (1996)", "url": "https://tamagotchi.fandom.com/wiki/Tamagotchi_(1996_Pet)", "que_tomo": "El parpadeo en dos fotogramas para dar vida a los sprites (Abu, el cursor, el globo)."},
+      {"referencia": "Ruta de la acequia de Benetúcer (folleto de senderos de la Región de Murcia)", "url": "https://nexo.carm.es/nexo/senderos/documentos/FOLLETO_135.pdf", "que_tomo": "La abubilla citada entre la fauna que se ve en la huerta: por eso la compañera es una abubilla."},
+      {"referencia": "Los últimos huertanos de Murcia (El Salto)", "url": "https://www.elsaltodiario.com/agricultura/murcia-ultimos-huertanos-construccion", "que_tomo": "La barraca y el huerto como centro del mapa, el sitio al que vuelven las dos."},
+      {"referencia": "Reto 'Nieve, diciembre' de Samsung Health (captura de Mei)", "url": "", "que_tomo": "Camino ilustrado con hitos; aquí los hitos son mojones de piedra que se encienden."},
+      {"referencia": "Animal Crossing (motivación del que regala)", "url": "", "que_tomo": "Los vecinos con encargos pequeños y el mundo que se va llenando. Nada de su estética."}
+    ],
+    "paleta": ["#24352B", "#F3E6C4", "#E0B04F", "#7DB24A", "#E9D29A", "#4A8FC7", "#B04A5E", "#C9683F", "#D8B45A", "#E8A27A"],
+    "tipografias": ["Jacquard 24", "Pixelify Sans"],
+    "por_que_no_es_ia": "Todo el mapa está hecho con teselas y sprites píxel a píxel (casas de 24×21, barraca triangular, abubilla de 14×13), con las ventanas de diálogo, el menú de órdenes y la mano-cursor del género en vez de tarjetas de app. Las ventanas son verde musgo y oro, no el azul de siempre de los juegos de rol, y los títulos van en una gótica de píxel.",
+    "skills": [
+      {"skill": "impeccable (SKILL.md + craft-floor.md)", "uso": "Toda la interfaz se rehízo en el vocabulario del género (ventanas con marco de píxeles en 9 partes, cursor de mano, triángulo de 'seguir'), sin componentes de serie. Respeto prefers-reduced-motion: el texto aparece entero y Abu salta directamente a su sitio."},
+      {"skill": "impeccable (new-work.md)", "uso": "Paleta completa con papeles fijos (musgo para la interfaz, oro para progreso y monedas, verde para el mundo). No ejecuté concept-seed ni surface-brief porque escriben en .impeccable/, que el brief prohíbe."},
+      {"skill": "ui-ux-pro-max (scripts/search.py)", "uso": "Su ficha de pixel art proponía Press Start 2P y bordes con box-shadow: descarté las dos cosas (Pixelify Sans es más legible a 16 px y el marco es una imagen de píxeles). También descarté su 'retro-futurismo' de neón y la tipografía 'Playful Creative' (Fredoka + Nunito)."},
+      {"skill": "frontend-design", "uso": "La estructura visual informa: la barra de 8 tramos son 8 × 5 km reales y los mojones marcan 10, 20 y 30. Nada de numeración decorativa."},
+      {"skill": "mobile-design (touch-psychology.md)", "uso": "Las órdenes van abajo, en la zona del pulgar, con 'Salir a correr' preseleccionada arriba a la izquierda del menú; el globo de aviso es un objetivo de 56 px aunque el dibujo sea pequeño."},
+      {"skill": "mobile-android-design", "uso": "48 dp mínimos (órdenes de 56 px) y descripción de todo lo gráfico. Material descartado: el género manda."}
+    ]
+  }
+]

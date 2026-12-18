@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="detras">
+<path d="M34 59Q53 59 51 41Q45 41 45 47L36 51Z" fill="#A0A0A0" stroke="#4A2832"/>
+</g>
+<g id="cuerpo">
+<ellipse cx="21" cy="59" rx="5" ry="3" fill="#F6E3C3" stroke="#4A2832" />
+<ellipse cx="35" cy="59" rx="5" ry="3" fill="#F6E3C3" stroke="#4A2832" />
+<path d="M18 42C12 54 14 62 28 60Q47 64 38 42Z" fill="#C8C8C8" stroke="#4A2832" />
+<path d="M17 51Q24 62 39 52Q40 62 21 59Z" fill="#A0A0A0" stroke="none" />
+<path d="M11 30C10 10 46 10 45 30Q46 44 28 44Q11 44 11 30Z" fill="#C8C8C8" stroke="#4A2832" />
+</g>
+<g id="delante">
+<path d="M17 19Q7 12 4 29C4 40 14 41 17 19ZM39 19Q48 12 52 28Q52 42 43 36Z" fill="#A0A0A0" stroke="#4A2832"/>
+<path d="M26.5 31Q28 30 29.5 31Q28 34 26.5 31" fill="#4A2832" stroke="none" />
+<path d="M18 48C12 49 12 35 6 39Q2 49 17 54M38 46Q46 53 38 54Q34 54 35 50" fill="#C8C8C8" stroke="#4A2832" />
+</g>
+</svg>

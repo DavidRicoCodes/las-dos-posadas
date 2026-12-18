@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="piso_barro" width="100" height="86" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="100" height="86" rx="0" fill="#F6E3C3" stroke="none"/>
+<g transform="translate(0 0)">
+<path d="M2 4Q2 1 7 2Q27 3 45 2Q49 2 48 7L48 38Q48 42 43 41Q24 40 6 41Q1 41 2 36Q3 20 2 4" fill="#E8996A" stroke="none"/>
+<path d="M4 35Q25 37 44 35L47 4L48 38Q47 42 43 41L5 40Z" fill="#D17F60" stroke="none"/>
+<ellipse cx="11" cy="10" rx="3" ry="1.5" fill="#D17F60" stroke="none"/>
+<ellipse cx="17" cy="13" rx="1.5" ry="1" fill="#D17F60" stroke="none"/>
+</g>
+<g transform="translate(50 0)">
+<path d="M2 4Q2 1 7 2Q27 3 45 2Q49 2 48 7L48 38Q48 42 43 41Q24 40 6 41Q1 41 2 36Q3 20 2 4" fill="#EFA36D" stroke="none"/>
+<path d="M4 35Q25 37 44 35L47 4L48 38Q47 42 43 41L5 40Z" fill="#D17F60" stroke="none"/>
+<ellipse cx="11" cy="10" rx="3" ry="1.5" fill="#D17F60" stroke="none"/>
+<ellipse cx="17" cy="13" rx="1.5" ry="1" fill="#D17F60" stroke="none"/>
+</g>
+<g transform="translate(0 43)">
+<path d="M2 4Q2 1 7 2Q27 3 45 2Q49 2 48 7L48 38Q48 42 43 41Q24 40 6 41Q1 41 2 36Q3 20 2 4" fill="#F2A56E" stroke="none"/>
+<path d="M4 35Q25 37 44 35L47 4L48 38Q47 42 43 41L5 40Z" fill="#D17F60" stroke="none"/>
+<ellipse cx="11" cy="10" rx="3" ry="1.5" fill="#D17F60" stroke="none"/>
+<ellipse cx="17" cy="13" rx="1.5" ry="1" fill="#D17F60" stroke="none"/>
+</g>
+<g transform="translate(50 43)">
+<path d="M2 4Q2 1 7 2Q27 3 45 2Q49 2 48 7L48 38Q48 42 43 41Q24 40 6 41Q1 41 2 36Q3 20 2 4" fill="#E39568" stroke="none"/>
+<path d="M4 35Q25 37 44 35L47 4L48 38Q47 42 43 41L5 40Z" fill="#D17F60" stroke="none"/>
+<ellipse cx="11" cy="10" rx="3" ry="1.5" fill="#D17F60" stroke="none"/>
+<ellipse cx="17" cy="13" rx="1.5" ry="1" fill="#D17F60" stroke="none"/>
+</g>
+</pattern>
+</svg>

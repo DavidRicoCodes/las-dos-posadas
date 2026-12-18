@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El acordeón de papel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Kumbh+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tapete:#2C6A5B;
+  --tapete-linea:#3f8070;
+  --papel:#FBF8F1;
+  --kraft:#C99A68;
+  --tomate:#D9482F;
+  --tomate-hondo:#B8361F;
+  --mostaza:#F2B33D;
+  --rosa:#F29BB0;
+  --hoja:#3F9A5B;
+  --acequia:#3E86C6;
+  --tinta:#1F2B28;
+  --texto-tapete:#E8F3EE;
+  --texto-tapete-suave:#D2E8E0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Kumbh Sans",system-ui,sans-serif;color:var(--texto-tapete);
+  background-color:var(--tapete);
+  /* tapete de corte: cuadrícula de 1 cm y de medio cm */
+  background-image:
+    linear-gradient(var(--tapete-linea) 1px,transparent 1px),
+    linear-gradient(90deg,var(--tapete-linea) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:38px 38px,38px 38px,9.5px 9.5px,9.5px 9.5px;
+  background-position:-1px -1px;
+  overflow:hidden;-webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--mostaza);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--mostaza);outline-offset:3px;border-radius:4px}
+.app{height:100%;overflow-y:auto;padding:12px 14px 116px;scrollbar-width:thin;scrollbar-color:#5c9a89 transparent}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:64px}
+.titulo{
+  position:relative;display:inline-block;transform:rotate(-2deg);
+  padding:8px 16px 10px;
+  font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:25px;line-height:1;color:var(--tinta);
+  background:var(--mostaza);
+  clip-path:polygon(0 6%,8% 0,23% 4%,41% 1%,58% 5%,76% 0,92% 4%,100% 1%,99% 50%,100% 96%,84% 100%,66% 95%,47% 100%,29% 96%,12% 100%,1% 95%,2% 52%);
+}
+.cinta-washi{position:absolute;width:44px;height:16px;background:rgba(242,155,176,.85);top:-2px;left:-8px;transform:rotate(-28deg);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 4px,transparent 4px 8px)}
+.titulo-wrap{position:relative}
+.titulo-wrap .cinta-washi{z-index:2}
+.top small{display:block;font-size:13px;color:var(--texto-tapete-suave);margin-top:8px;padding-left:4px}
+.tarro{display:flex;align-items:center;gap:6px;min-height:56px}
+.tarro svg{width:46px;height:56px}
+.tarro strong{display:block;font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:26px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.tarro span{display:block;font-size:12.5px;color:var(--texto-tapete-suave)}
+
+#acordeon{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
+
+.camino-txt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:2px;padding:0 2px}
+.camino-txt b{font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:24px;color:#fff;white-space:nowrap}
+.camino-txt b small{font-family:"Kumbh Sans";font-size:14px;font-weight:600;color:var(--texto-tapete-suave)}
+.camino-txt > span{font-size:13px;line-height:1.35;color:var(--texto-tapete-suave);text-align:right}
+
+h2{font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:23px;color:#fff;margin:24px 0 2px;line-height:1.1}
+.sub{font-size:14px;line-height:1.45;color:var(--texto-tapete-suave);max-width:40ch}
+
+/* lámina de recortables */
+.lamina{
+  margin-top:12px;background:var(--papel);color:var(--tinta);border-radius:2px;padding:12px 10px 10px;
+  transform:rotate(.6deg);box-shadow:0 3px 0 rgba(0,0,0,.08),0 6px 14px rgba(8,30,24,.35);
+  position:relative;
+}
+.lamina::before{content:"";position:absolute;right:20px;top:-9px;width:58px;height:18px;background:rgba(62,134,198,.75);transform:rotate(4deg);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 3px,transparent 3px 7px)}
+.recortes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.recorte{
+  font:inherit;color:inherit;background:none;border:none;cursor:pointer;
+  border-radius:10px;padding:4px 2px 6px;min-height:48px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Crect x='2' y='2' width='96' height='96' rx='12' fill='none' stroke='%231F2B28' stroke-opacity='.45' stroke-width='1.4' stroke-dasharray='5 4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-size:100% 100%;
+}
+.recorte svg{width:58px;height:50px}
+.recorte .n{font-size:12.5px;font-weight:700;line-height:1.15;text-align:center}
+.recorte .p{font-size:12.5px;display:flex;align-items:center;gap:3px;color:#5a4416}
+.recorte .p svg{width:13px;height:13px}
+.recorte.puesto .p{color:#2e6b43}
+.recorte[aria-pressed="true"]{background-color:#fdeec9}
+.tijeras-nota{display:flex;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1.5px dashed rgba(31,43,40,.3);font-size:13px;line-height:1.4;color:#3d4a46}
+.tijeras-nota svg{flex:none;width:28px;height:20px}
+
+/* lo último: tiras de papel pegadas con washi */
+.feed{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:12px}
+.tira{
+  position:relative;background:var(--papel);color:var(--tinta);padding:10px 14px 10px 12px;
+  display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.35;
+  box-shadow:0 4px 8px rgba(8,30,24,.3);
+}
+.tira:nth-child(odd){transform:rotate(-.7deg)}
+.tira:nth-child(even){transform:rotate(.5deg);margin-left:10px}
+.tira small{display:block;font-size:13px;color:#4b5753}
+.tira svg.ico{flex:none;width:40px;height:40px}
+.tira::after{content:"";position:absolute;top:-7px;left:50%;width:46px;height:15px;margin-left:-23px;background:rgba(242,179,61,.8);transform:rotate(-3deg)}
+.carta{
+  width:100%;font:inherit;text-align:left;cursor:pointer;border:none;
+  background:var(--rosa);color:var(--tinta);min-height:60px;padding:10px 14px 10px 10px;
+  display:flex;gap:12px;align-items:center;margin-top:12px;position:relative;
+  box-shadow:0 4px 8px rgba(8,30,24,.35);transform:rotate(-1deg);
+  clip-path:polygon(0 3%,10% 0,30% 3%,52% 0,73% 3%,90% 0,100% 2%,99% 52%,100% 97%,80% 100%,58% 97%,36% 100%,15% 97%,0 100%,1% 48%);
+}
+.carta svg{flex:none;width:44px;height:36px}
+.carta b{display:block;font-size:15.5px}
+.carta span{font-size:13.5px;color:#4a2430}
+.carta[hidden]{display:none}
+
+.cta-bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,var(--tapete) 72%,rgba(44,106,91,0))}
+.cta{
+  width:100%;min-height:62px;border:none;cursor:pointer;position:relative;
+  font:400 22px/1 "Bagel Fat One",sans-serif;color:#fff;letter-spacing:.01em;
+  background:var(--tomate-hondo);
+  clip-path:polygon(1% 8%,6% 2%,20% 5%,38% 0,55% 4%,72% 1%,88% 5%,99% 1%,100% 50%,98% 95%,82% 100%,64% 96%,45% 100%,27% 95%,10% 100%,0 94%,1% 50%);
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  filter:drop-shadow(0 4px 0 rgba(0,0,0,.18));
+  transition:transform .15s ease-out;
+}
+.cta:active{transform:translateY(2px)}
+.cta svg{width:34px;height:26px}
+
+.velo{position:fixed;inset:0;background:rgba(10,30,24,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{
+  position:fixed;left:10px;right:10px;bottom:10px;background:var(--papel);color:var(--tinta);
+  padding:22px 20px 16px;transform:translateY(120%) rotate(-1deg);transition:transform .55s cubic-bezier(.2,.9,.25,1);
+  clip-path:polygon(0 2%,12% 0,30% 2%,50% 0,70% 2%,88% 0,100% 2%,100% 100%,0 100%);
+  box-shadow:0 -6px 18px rgba(0,0,0,.3);
+}
+.hoja.on{transform:rotate(-.6deg)}
+.hoja h3{font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:26px;line-height:1.1;color:var(--tomate-hondo)}
+.hoja ul{list-style:none;margin:10px 0 14px;font-size:15px;line-height:1.55}
+.hoja li{display:flex;justify-content:space-between;gap:10px}
+.hoja li b{font-variant-numeric:tabular-nums}
+.hoja .total{border-top:1.5px dashed rgba(31,43,40,.35);margin-top:6px;padding-top:6px}
+.hoja button{width:100%;min-height:52px;border:none;cursor:pointer;font:400 19px "Bagel Fat One",sans-serif;background:var(--tapete);color:#fff;border-radius:4px}
+
+@keyframes gira{to{transform:rotate(360deg)}}
+#rueda{transform-box:fill-box;transform-origin:center;animation:gira 18s linear infinite}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="titulo-wrap">
+      <span class="cinta-washi" aria-hidden="true"></span>
+      <h1 class="titulo">La huerta de papel</h1>
+      <small>Mei en Madrid, Cristina en Granada</small>
+    </div>
+    <div class="tarro" role="status" aria-live="polite" aria-label="Estrellitas de papel en el tarro común">
+      <svg viewBox="0 0 46 56" aria-hidden="true" id="tarro-svg">
+        <rect x="11" y="2" width="24" height="8" rx="2" fill="#C99A68"/>
+        <path d="M11 5h24" stroke="#a87a4b" stroke-width="1"/>
+        <path d="M9 12c0-2 2-3 4-3h20c2 0 4 1 4 3v38c0 3-2 5-5 5H14c-3 0-5-2-5-5Z" fill="#d8efea" fill-opacity=".35" stroke="#e8f6f2" stroke-width="1.6"/>
+        <g id="estrellas-tarro"></g>
+        <path d="M13 16v30" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div><strong id="coins">240</strong><span>estrellitas</span></div>
+    </div>
+  </header>
+
+  <svg id="acordeon" viewBox="0 0 362 306" role="img"
+    aria-label="Un acordeón de papel recortado, abierto en cinco hojas: a la izquierda la casita de Mei en Madrid, en el centro la noria de la huerta de Murcia junto a la acequia y un limonero, y a la derecha la casita blanca de Cristina en Granada con Sierra Nevada detrás. Un camino de papel kraft cruza todas las hojas; la pajarita de papel ha recortado 23 de los 40 kilómetros. Al fondo a la derecha, la hoja del Mar Menor sigue plegada."></svg>
+
+  <div class="camino-txt">
+    <b><span id="km">23</span> km <small>de 40 recortados</small></b>
+    <span id="falta">Faltan 17 km para desplegar la hoja del Mar Menor</span>
+  </div>
+
+  <h2>Recortables para la pajarita</h2>
+  <p class="sub">Con las estrellitas del tarro compráis láminas. La pajarita se pone lo que recortéis.</p>
+  <div class="lamina">
+    <div class="recortes">
+      <button class="recorte puesto" aria-label="Corona de azahar, la lleva puesta">
+        <svg viewBox="0 0 58 50" aria-hidden="true">
+          <path d="M10 34c6-8 32-8 38 0" fill="none" stroke="#3F9A5B" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#fff" stroke="#c9c2b0" stroke-width=".8"><circle cx="14" cy="28" r="5"/><circle cx="24" cy="24" r="5.5"/><circle cx="35" cy="24" r="5.5"/><circle cx="45" cy="28" r="5"/></g>
+          <g fill="#F2B33D"><circle cx="14" cy="28" r="1.8"/><circle cx="24" cy="24" r="2"/><circle cx="35" cy="24" r="2"/><circle cx="45" cy="28" r="1.8"/></g>
+          <path d="M8 36h6v6H8zM44 36h6v6h-6z" fill="#e8e1cf" stroke="#1F2B28" stroke-opacity=".35" stroke-dasharray="2 1.5"/>
+        </svg>
+        <span class="n">Corona de azahar</span><span class="p">Puesta</span>
+      </button>
+      <button class="recorte" aria-pressed="false" aria-label="Sombrero de paja, 40 estrellitas">
+        <svg viewBox="0 0 58 50" aria-hidden="true">
+          <ellipse cx="29" cy="32" rx="23" ry="7" fill="#E8C46A"/>
+          <path d="M17 31c0-12 5-17 12-17s12 5 12 17Z" fill="#F0D07C"/>
+          <path d="M17 27c8 3 16 3 24 0" stroke="#D9482F" stroke-width="3.4"/>
+          <path d="M20 22l18 0M19 26l20 0M12 33l34 0" stroke="#c9a14a" stroke-width=".8" stroke-dasharray="2 2"/>
+          <path d="M22 38h6v5h-6zM31 38h6v5h-6z" fill="#efe1b5" stroke="#1F2B28" stroke-opacity=".35" stroke-dasharray="2 1.5"/>
+        </svg>
+        <span class="n">Sombrero de paja</span><span class="p"><svg viewBox="0 0 13 13"><path d="M6.5 1l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7L1.2 4.8l3.7-.4Z" fill="#F2B33D" stroke="#a7741a" stroke-width=".7"/></svg>40</span>
+      </button>
+      <button class="recorte" aria-pressed="false" aria-label="Pañuelo de lunares, 60 estrellitas">
+        <svg viewBox="0 0 58 50" aria-hidden="true">
+          <path d="M8 14h42L29 42Z" fill="#3E86C6"/>
+          <g fill="#fff"><circle cx="18" cy="19" r="2.2"/><circle cx="29" cy="18" r="2.2"/><circle cx="40" cy="19" r="2.2"/><circle cx="24" cy="27" r="2.2"/><circle cx="34" cy="27" r="2.2"/><circle cx="29" cy="35" r="2"/></g>
+          <path d="M4 10h8v6H4zM46 10h8v6h-8z" fill="#cfe1f1" stroke="#1F2B28" stroke-opacity=".35" stroke-dasharray="2 1.5"/>
+        </svg>
+        <span class="n">Pañuelo de lunares</span><span class="p"><svg viewBox="0 0 13 13"><path d="M6.5 1l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7L1.2 4.8l3.7-.4Z" fill="#F2B33D" stroke="#a7741a" stroke-width=".7"/></svg>60</span>
+      </button>
+      <button class="recorte" aria-pressed="false" aria-label="Farolillo de papel, 90 estrellitas">
+        <svg viewBox="0 0 58 50" aria-hidden="true">
+          <path d="M29 4v6" stroke="#1F2B28" stroke-width="1.2"/>
+          <rect x="22" y="9" width="14" height="4" rx="1" fill="#1F2B28"/>
+          <path d="M18 14h22c4 8 4 18 0 26H18c-4-8-4-18 0-26Z" fill="#D9482F"/>
+          <path d="M23 14c-2 8-2 18 0 26M29 14v26M35 14c2 8 2 18 0 26" stroke="#9e2c18" stroke-width="1"/>
+          <rect x="22" y="40" width="14" height="4" rx="1" fill="#1F2B28"/>
+          <path d="M29 44v4" stroke="#F2B33D" stroke-width="2"/>
+        </svg>
+        <span class="n">Farolillo</span><span class="p"><svg viewBox="0 0 13 13"><path d="M6.5 1l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7L1.2 4.8l3.7-.4Z" fill="#F2B33D" stroke="#a7741a" stroke-width=".7"/></svg>90</span>
+      </button>
+    </div>
+    <p class="tijeras-nota">
+      <svg viewBox="0 0 28 20" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="#D9482F" stroke-width="2"/><circle cx="5" cy="15" r="3.6" fill="none" stroke="#D9482F" stroke-width="2"/><path d="M8 7l18 8M8 13l18-8" stroke="#55605c" stroke-width="2" stroke-linecap="round"/></svg>
+      Si salís el mismo día, la pajarita recorta una pareja de muñecas cogidas de la mano para la guirnalda del cielo.
+    </p>
+  </div>
+
+  <h2>Lo último</h2>
+  <button class="carta" id="carta" aria-label="Carta de Cristina: ha vuelto de correr. Toca para abrirla">
+    <svg viewBox="0 0 44 36" aria-hidden="true">
+      <rect x="2" y="6" width="40" height="27" fill="#FBF8F1"/>
+      <path d="M2 6l20 15L42 6" fill="none" stroke="#c9b9a0" stroke-width="1.4"/>
+      <path d="M2 33l15-13M42 33L27 20" stroke="#e2d6c2" stroke-width="1.2"/>
+      <circle cx="22" cy="21" r="5" fill="#D9482F"/><path d="M19.5 21h5M22 18.5v5" stroke="#fbd6cc" stroke-width="1.2"/>
+    </svg>
+    <div><b>Cristina ha vuelto de correr</b><span>Toca para abrir su carta y recortar camino</span></div>
+  </button>
+  <ul class="feed" id="feed">
+    <li class="tira">
+      <svg class="ico" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M4 10q16 6 32 0" fill="none" stroke="#55605c" stroke-width="1"/>
+        <g transform="translate(11 12)"><circle cx="0" cy="3" r="3.4" fill="#F29BB0"/><path d="M-5 16 0 6 5 16Z" fill="#F29BB0"/><path d="M-1 18v4M1 18v4" stroke="#F29BB0" stroke-width="1.8"/></g>
+        <g transform="translate(29 12)"><circle cx="0" cy="3" r="3.4" fill="#F2B33D"/><path d="M-5 16 0 6 5 16Z" fill="#F2B33D"/><path d="M-1 18v4M1 18v4" stroke="#F2B33D" stroke-width="1.8"/></g>
+        <path d="M14 21q6 3 12 0" fill="none" stroke="#1F2B28" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>Jueves, lazo: salisteis las dos<small>Mei 2,0 km y Cristina 2,6 km. Nueva pareja en la guirnalda</small></div>
+    </li>
+    <li class="tira">
+      <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36V20" stroke="#3F9A5B" stroke-width="3"/><g transform="translate(20 15)"><circle r="9" fill="#F2B33D"/><circle r="3.5" fill="#D9482F"/><path d="M-9 0h18M0-9v18" stroke="#d4951f" stroke-width="1"/></g></svg>
+      <div>Martes, Cristina<small>5,4 km por Granada</small></div>
+    </li>
+    <li class="tira">
+      <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36V20" stroke="#3F9A5B" stroke-width="3"/><g transform="translate(20 15)"><circle r="9" fill="#F29BB0"/><circle r="3.5" fill="#F2B33D"/><path d="M-9 0h18M0-9v18" stroke="#d9788f" stroke-width="1"/></g></svg>
+      <div>Lunes, Mei<small>3,1 km por Madrid</small></div>
+    </li>
+  </ul>
+</main>
+
+<div class="cta-bar">
+  <button class="cta" id="cta">
+    <svg viewBox="0 0 34 26" aria-hidden="true">
+      <path d="M3 18c0-5 2-11 6-12l4 4c2 2 6 2 8 1l2-1c4 2 7 4 8 7 .6 2-.4 3.5-2.4 3.5H5.5C4 20.5 3 19.7 3 18Z" fill="#FBF8F1"/>
+      <path d="M3 21h28" stroke="#FBF8F1" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M14 10l2 3M18 9.5l2 3" stroke="#B8361F" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    Salir a correr
+  </button>
+</div>
+
+<div class="velo" id="velo"></div>
+<section class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-t" aria-hidden="true">
+  <h3 id="hoja-t">Cristina ha corrido 4,2 km</h3>
+  <ul>
+    <li><span>Por los kilómetros</span><b>+42 estrellitas</b></li>
+    <li><span>Por salir</span><b>+20 estrellitas</b></li>
+    <li><span>Camino recortado</span><b>4,2 km más</b></li>
+    <li class="total"><span>En el tarro</span><b>302 estrellitas</b></li>
+  </ul>
+  <button id="cerrar">A guardar</button>
+</section>
+
+<script>
+(() => {
+const NS='http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+let seed=21; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+
+/* papel recortado: subdivide los bordes y los mueve un poco, como un corte de tijera a pulso */
+function corte(pts, step=3.2, amp=.55){
+  const out=[]; const n=pts.length;
+  for(let i=0;i<n;i++){
+    const [ax,ay]=pts[i], [bx,by]=pts[(i+1)%n];
+    const len=Math.hypot(bx-ax,by-ay), segs=Math.max(1,Math.round(len/step));
+    const nx=-(by-ay)/(len||1), ny=(bx-ax)/(len||1);
+    for(let k=0;k<segs;k++){ const t=k/segs, j=(rnd()-.5)*2*amp; out.push([(ax+(bx-ax)*t+nx*j).toFixed(1),(ay+(by-ay)*t+ny*j).toFixed(1)]); }
+  }
+  return 'M'+out.map(p=>p.join(' ')).join('L')+'Z';
+}
+function circulo(cx,cy,r,n=28,amp=.5){ const p=[]; for(let i=0;i<n;i++){const a=i/n*Math.PI*2; p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);} return corte(p,2.6,amp); }
+function loma(x0,x1,base,fn,amp=.9){ const p=[[x0,base]]; for(let x=x0;x<=x1;x+=3) p.push([x,fn(x)]); p.push([x1,base]); return corte(p,3,amp); }
+
+const A=document.getElementById('acordeon');
+const defs=el('defs',{},A);
+defs.innerHTML=`
+  <filter id="capa" x="-8%" y="-8%" width="120%" height="125%">
+    <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="5" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  .55 0 0 0 -.2" result="na"/>
+    <feComposite in="na" in2="SourceAlpha" operator="in" result="grano"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b"/>
+    <feOffset in="b" dx=".8" dy="1.8" result="o"/>
+    <feFlood flood-color="#10261f" flood-opacity=".32"/>
+    <feComposite in2="o" operator="in" result="sombra"/>
+    <feMerge><feMergeNode in="sombra"/><feMergeNode in="SourceGraphic"/><feMergeNode in="grano"/></feMerge>
+  </filter>
+  <filter id="fibra" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .18  .4 0 0 0 -.12" result="na"/>
+    <feComposite in="na" in2="SourceAlpha" operator="in" result="g"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+  </filter>
+`;
+
+/* ---------- contenido plano del acordeón (se reparte entre las hojas) ---------- */
+const FW=320, FH=262;          // tamaño del dibujo plano
+const plano=el('g',{id:'plano'},defs);
+const cielo=el('g',{filter:'url(#fibra)'},plano);
+el('rect',{x:0,y:0,width:FW,height:FH,fill:'#BFE1E4'},cielo);
+const flat=el('g',{transform:'translate(0 -26)'},plano);
+// sol
+const sol=el('g',{filter:'url(#capa)'},flat);
+el('path',{d:circulo(222,50,19,40,.6),fill:'#F2B33D'},sol);
+el('path',{d:circulo(222,50,12.5,30,.4),fill:'#F7C95E'},sol);
+// nubes
+[[56,42,1],[150,32,.8]].forEach(([x,y,s])=>{
+  const g=el('g',{filter:'url(#capa)',transform:`translate(${x} ${y}) scale(${s})`},flat);
+  el('path',{d:loma(-26,26,8,xx=>8-Math.max(0,Math.sin((xx+26)/52*Math.PI))*10-Math.max(0,Math.sin((xx+10)/24*Math.PI))*8,1.1),fill:'#FBF8F1'},g);
+});
+// guirnalda de muñecas (lazo del jueves)
+const guir=el('g',{},flat);
+el('path',{d:'M84 52 Q140 76 198 54',fill:'none',stroke:'#55605c','stroke-width':.8},guir);
+function munecas(parent,x,y,c1,c2){
+  const g=el('g',{filter:'url(#capa)',transform:`translate(${x} ${y})`},parent);
+  [[0,c1],[14,c2]].forEach(([dx,c])=>{
+    const d=corte([[dx-1.5,0],[dx+1.5,0],[dx+2.5,3],[dx+7,4],[dx+7,6],[dx+3,6],[dx+6,16],[dx+2.5,16],[dx+2.5,22],[dx+.8,22],[dx+.8,16],[dx-.8,16],[dx-.8,22],[dx-2.5,22],[dx-2.5,16],[dx-6,16],[dx-3,6],[dx-7,6],[dx-7,4],[dx-2.5,3]],2,.25);
+    el('path',{d,fill:c},g);
+    el('path',{d:circulo(dx,-3.5,3.6,16,.2),fill:c},g);
+  });
+  el('path',{d:'M5.5 5h3',stroke:'#1F2B28','stroke-width':.6},g);
+  return g;
+}
+munecas(guir,134,68,'#F29BB0','#F2B33D');
+el('line',{x1:134,y1:63,x2:134,y2:68.5,stroke:'#55605c','stroke-width':.6},guir);
+el('line',{x1:148,y1:63,x2:148,y2:68.5,stroke:'#55605c','stroke-width':.6},guir);
+
+// lejanía: Guadarrama a la izquierda, Sierra Nevada a la derecha
+const lej=el('g',{filter:'url(#capa)'},flat);
+el('path',{d:loma(-4,150,200,x=>150-Math.sin(x/34)*16-Math.sin(x/13)*4),fill:'#9CC0C8'},lej);
+el('path',{d:loma(170,324,200,x=>136-Math.max(0,34-Math.abs(x-262)*.62)-Math.sin(x/9)*2.5),fill:'#8FB0C4'},lej);
+el('path',{d:corte([[236,118],[252,106],[262,101],[274,108],[288,118],[278,116],[268,121],[258,114],[248,121]],2.4,.5),fill:'#FBF8F1'},lej);
+// colinas medias
+const med=el('g',{filter:'url(#capa)'},flat);
+el('path',{d:loma(-4,324,230,x=>176-Math.sin(x/29+1)*10-Math.sin(x/11)*3),fill:'#8CC274'},med);
+
+/* casita de Mei: Madrid, fachada ocre, balcones y geranios */
+const mei=el('g',{filter:'url(#capa)'},flat);
+el('path',{d:corte([[14,128],[56,128],[56,210],[14,210]]),fill:'#E7A74E'},mei);
+el('path',{d:corte([[9,130],[35,104],[61,130]]),fill:'#C2452B'},mei);
+el('path',{d:corte([[44,113],[50,113],[50,121],[44,118]],2,.3),fill:'#9b3420'},mei);
+[[20,140],[38,140],[20,166],[38,166]].forEach(([x,y])=>{
+  el('path',{d:corte([[x,y],[x+12,y],[x+12,y+16],[x,y+16]],2,.3),fill:'#2C4C7A'},mei);
+  el('path',{d:corte([[x-2,y+14],[x+14,y+14],[x+14,y+17],[x-2,y+17]],2,.2),fill:'#1F2B28'},mei);
+  el('path',{d:circulo(x+3,y+12,2.2,10,.2),fill:'#D9482F'},mei);
+  el('path',{d:circulo(x+9,y+12.5,2,10,.2),fill:'#F29BB0'},mei);
+});
+el('path',{d:corte([[28,210],[28,192],[42,192],[42,210]],2,.3),fill:'#6E3F22'},mei);
+// banderita con el nombre
+function banderita(x,y,txt,c){
+  const g=el('g',{filter:'url(#capa)'},flat);
+  el('line',{x1:x,y1:y,x2:x,y2:y+34,stroke:'#a87a4b','stroke-width':1.4},g);
+  const w=txt.length*6.2+10;
+  el('path',{d:corte([[x,y],[x+w,y],[x+w-4,y+7],[x+w,y+14],[x,y+14]],2.2,.3),fill:c},g);
+  const t=el('text',{x:x+4,y:y+10.5,'font-family':'Kumbh Sans','font-weight':700,'font-size':10,fill:'#1F2B28'},g); t.textContent=txt;
+}
+banderita(35,72,'Mei','#FBF8F1');
+
+/* panel 2: limonero */
+const lim=el('g',{filter:'url(#capa)'},flat);
+el('path',{d:corte([[95,214],[99,214],[98,178],[96,178]],2,.3),fill:'#7a5030'},lim);
+el('path',{d:circulo(97,166,20,34,.9),fill:'#3F9A5B'},lim);
+el('path',{d:circulo(90,160,10,20,.5),fill:'#4fae69'},lim);
+[[86,168],[104,158],[100,174],[92,154],[108,170]].forEach(([x,y])=>el('path',{d:corte([[x-3.5,y],[x-1,y-2.6],[x+2.5,y-2.2],[x+4,y],[x+1.5,y+2.6],[x-2,y+2.4]],1.6,.2),fill:'#F7D54A'},lim));
+
+/* panel 3: Murcia, la noria y la acequia */
+const nor=el('g',{},flat);
+el('path',{d:corte([[120,212],[204,212],[204,222],[120,222]],3,.6),fill:'#3E86C6',filter:'url(#capa)'},nor);
+el('path',{d:corte([[128,214],[150,214],[150,216],[128,216]],2,.2),fill:'#8cc0ea'},nor);
+const pal=el('g',{filter:'url(#capa)'},nor);
+el('path',{d:corte([[193,210],[196,210],[192,140],[190,140]],2.4,.4),fill:'#9a6a3c'},pal);
+[[-30,'#3F9A5B'],[-60,'#358a4f'],[-100,'#3F9A5B'],[-140,'#358a4f'],[-170,'#3F9A5B']].forEach(([a,c])=>{
+  el('path',{d:corte([[0,0],[10,-4],[24,0],[10,3]],2,.4),fill:c,transform:`translate(191 140) rotate(${a+90})`},pal);
+});
+const rueda=el('g',{id:'rueda',filter:'url(#capa)'},nor);
+el('circle',{cx:160,cy:178,r:30,fill:'none',stroke:'#8b5a2b','stroke-width':4.5},rueda);
+el('circle',{cx:160,cy:178,r:22,fill:'none',stroke:'#a8713d','stroke-width':2},rueda);
+for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; el('line',{x1:160,y1:178,x2:(160+Math.cos(a)*30).toFixed(1),y2:(178+Math.sin(a)*30).toFixed(1),stroke:'#8b5a2b','stroke-width':2.4},rueda); }
+for(let i=0;i<16;i++){ const a=i/16*Math.PI*2; const x=160+Math.cos(a)*33, y=178+Math.sin(a)*33; el('path',{d:corte([[x-2.6,y-2],[x+2.6,y-2],[x+2,y+2.6],[x-2,y+2.6]],1.5,.15),fill:'#D9482F',transform:`rotate(${(a*180/Math.PI+90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`},rueda); }
+el('circle',{cx:160,cy:178,r:5,fill:'#6b4220'},rueda);
+el('path',{d:corte([[154,180],[166,180],[170,214],[150,214]],2.4,.4),fill:'#c9b089',filter:'url(#capa)'},nor);
+// cartelito Murcia
+banderita(124,176,'Murcia','#F2B33D');
+
+/* panel 4: olivos y bancal */
+const oli=el('g',{filter:'url(#capa)'},flat);
+[[222,190,10],[244,198,8]].forEach(([x,y,r])=>{ el('path',{d:corte([[x-1,y+18],[x+1.5,y+18],[x+1,y],[x-1,y]],2,.3),fill:'#7a5030'},oli); el('path',{d:circulo(x,y-2,r,22,.8),fill:'#7FA36A'},oli); el('path',{d:circulo(x-3,y-4,r*.55,14,.4),fill:'#94b67c'},oli); });
+
+/* casita de Cristina: Granada, blanca, ciprés */
+const cri=el('g',{filter:'url(#capa)'},flat);
+el('path',{d:corte([[304,214],[310,214],[311,150],[307,124],[303,150]],2.4,.5),fill:'#2F6B45'},cri);
+el('path',{d:corte([[260,150],[302,150],[302,212],[260,212]]),fill:'#FBF8F1'},cri);
+el('path',{d:corte([[254,152],[264,138],[298,138],[308,152]]),fill:'#C2452B'},cri);
+el('path',{d:corte([[276,212],[276,192],[278,186],[284,184],[290,186],[292,192],[292,212]],2,.3),fill:'#3F9A5B'},cri);
+[[265,164],[290,164]].forEach(([x,y])=>{ el('path',{d:corte([[x,y+12],[x,y+3],[x+4,y-1],[x+8,y+3],[x+8,y+12]],2,.25),fill:'#2C4C7A'},cri); el('path',{d:corte([[x-1,y+15],[x+9,y+15],[x+8,y+20],[x,y+20]],1.6,.2),fill:'#3E86C6'},cri); el('path',{d:circulo(x+4,y+14,2.4,10,.2),fill:'#D9482F'},cri); });
+banderita(259,104,'Cristina','#FBF8F1');
+
+// primer término: colina delantera
+const del=el('g',{filter:'url(#capa)'},flat);
+el('path',{d:loma(-4,324,FH+40,x=>214-Math.sin(x/37)*5-Math.sin(x/9)*1.5),fill:'#3F9A5B'},del);
+el('path',{d:loma(-4,324,FH+40,x=>258-Math.sin(x/23+2)*4),fill:'#357f4b'},del);
+
+// bancales de la huerta en primer término
+const banc=el('g',{filter:'url(#capa)'},flat);
+for(let x=78;x<300;x+=9){ const y=262+Math.sin(x/13)*1.5+(x%2); el('path',{d:corte([[x,y],[x+3,y-7],[x+6,y]],1.8,.2),fill: x%18? '#5cb56f':'#4aa25f'},banc); }
+for(let x=82;x<296;x+=15){ el('path',{d:circulo(x,276,3.2,10,.25),fill:'#7cc47a'},banc); }
+
+/* ---------- el camino: kraft recortado hasta donde llegan los km ---------- */
+const KM_TOTAL=40, CX0=10, CX1=314;
+const kmX = k => CX0 + k/KM_TOTAL*(CX1-CX0);
+const caminoY = x => 238 + Math.sin(x/31)*3;
+// línea de corte punteada (lo que falta)
+let dCorte='M'+CX0+' '+(caminoY(CX0)-5); for(let x=CX0;x<=CX1;x+=4) dCorte+=' L'+x+' '+(caminoY(x)-5).toFixed(1);
+let dCorte2='M'+CX0+' '+(caminoY(CX0)+7); for(let x=CX0;x<=CX1;x+=4) dCorte2+=' L'+x+' '+(caminoY(x)+7).toFixed(1);
+el('path',{d:dCorte,fill:'none',stroke:'#1F2B28','stroke-opacity':.55,'stroke-width':.9,'stroke-dasharray':'3 2.4'},flat);
+el('path',{d:dCorte2,fill:'none',stroke:'#1F2B28','stroke-opacity':.55,'stroke-width':.9,'stroke-dasharray':'3 2.4'},flat);
+const caminoG=el('g',{filter:'url(#capa)'},flat);
+const caminoPath=el('path',{fill:'#D7AE7C'},caminoG);
+const caminoMarcas=el('g',{},flat);
+function trazarCamino(km){
+  const xe=kmX(km); const top=[], bot=[];
+  for(let x=CX0;x<=xe;x+=3){ top.push([x,caminoY(x)-5]); bot.unshift([x,caminoY(x)+7]); }
+  top.push([xe,caminoY(xe)-5]); bot.unshift([xe,caminoY(xe)+7]);
+  caminoPath.setAttribute('d',corte(top.concat(bot),3,.45));
+  caminoMarcas.innerHTML='';
+  for(let k=5;k<=km;k+=5){ const x=kmX(k); el('path',{d:`M${x} ${caminoY(x)-4} l0 3`,stroke:'#9b6f40','stroke-width':1},caminoMarcas); }
+}
+// tijeras al final de lo recortado
+const tijeras=el('g',{},flat);
+(function(){
+  const g=el('g',{transform:'rotate(-8)'},tijeras);
+  el('path',{d:'M0 0 L13 -4 L13 -2.4 Z',fill:'#9aa5a2'},g);
+  el('path',{d:'M0 0 L13 4 L13 2.4 Z',fill:'#7d8885'},g);
+  el('circle',{cx:-4,cy:-4,r:3.2,fill:'none',stroke:'#D9482F','stroke-width':2},g);
+  el('circle',{cx:-4,cy:4,r:3.2,fill:'none',stroke:'#D9482F','stroke-width':2},g);
+  el('circle',{cx:0,cy:0,r:1,fill:'#55605c'},g);
+})();
+
+/* flores pop-up: una por carrera */
+const flores=el('g',{},flat);
+function flor(km,quien,anim){
+  const x=kmX(km), y=caminoY(x)-4;
+  const c = quien==='mei' ? '#F29BB0' : '#F2B33D';
+  const c2 = quien==='mei' ? '#e77f98' : '#e09a22';
+  const g=el('g',{filter:'url(#capa)'},flores);
+  const inner=el('g',{},g);
+  el('path',{d:corte([[x-.8,y],[x+.8,y],[x+.8,y-17],[x-.8,y-17]],2,.15),fill:'#2F7A45'},inner);
+  el('path',{d:corte([[x,y-8],[x+6,y-12],[x+1,y-6]],1.6,.2),fill:'#4fae69'},inner);
+  // flor plegada en V: dos mitades con distinta luz
+  el('path',{d:corte([[x,y-28],[x-7,y-24],[x-8,y-18],[x-3,y-14],[x,y-15]],1.6,.25),fill:c},inner);
+  el('path',{d:corte([[x,y-28],[x+7,y-24],[x+8,y-18],[x+3,y-14],[x,y-15]],1.6,.25),fill:c2},inner);
+  el('path',{d:circulo(x,y-21,2.4,10,.15),fill: quien==='mei' ? '#F2B33D':'#D9482F'},inner);
+  if(anim && !reduce){ inner.style.transformBox='fill-box'; inner.style.transformOrigin='50% 100%'; inner.animate([{transform:'scaleY(0) skewX(20deg)'},{transform:'scaleY(1.15)'},{transform:'scaleY(1)'}],{duration:800,easing:'cubic-bezier(.2,.9,.25,1)'}); }
+}
+[[4.6,'cri'],[9.9,'mei'],[13.0,'mei'],[18.4,'cri'],[20.4,'mei'],[23.0,'cri']].forEach(([k,q])=>flor(k,q));
+
+/* la pajarita de papel (la compañera), con su corona de azahar */
+const paj=el('g',{},flat);
+const pajIn=el('g',{transform:'translate(-22 -50) scale(1.35)'},paj);
+el('path',{d:corte([[2,20],[11,3],[17,20]],2,.2),fill:'#e77f98'},pajIn);          // cola
+el('path',{d:corte([[6,20],[34,20],[20,33]],2,.2),fill:'#F29BB0'},pajIn);         // cuerpo
+el('path',{d:corte([[11,20],[20,33],[20,20]],2,.15),fill:'#e77f98'},pajIn);
+el('path',{d:corte([[25,20],[29,4],[33,6],[33,20]],2,.2),fill:'#F29BB0'},pajIn);   // cuello
+el('path',{d:corte([[29,4],[38,6],[33,8]],1.5,.15),fill:'#D9482F'},pajIn);        // pico
+el('path',{d:corte([[14,33],[17,33],[15.5,40]],1.4,.1),fill:'#e77f98'},pajIn);
+el('path',{d:corte([[23,33],[26,33],[24.5,40]],1.4,.1),fill:'#e77f98'},pajIn);
+el('circle',{cx:31,cy:9,r:1.1,fill:'#1F2B28'},pajIn);
+el('circle',{cx:30,cy:12.5,r:1.6,fill:'#D9482F',opacity:.45},pajIn);
+[[27.5,3.5],[30.5,1.6],[33.6,2.6]].forEach(([x,y])=>{ el('circle',{cx:x,cy:y,r:1.8,fill:'#fff',stroke:'#d9d2bf','stroke-width':.4},pajIn); el('circle',{cx:x,cy:y,r:.6,fill:'#F2B33D'},pajIn); });
+el('path',{d:'M12 20 L20 26 L28 20',fill:'none',stroke:'#c76179','stroke-width':.5},pajIn);
+paj.setAttribute('filter','url(#capa)');
+
+let km=23;
+function ponerKm(k){
+  trazarCamino(k);
+  const x=kmX(k);
+  tijeras.setAttribute('transform',`translate(${(x+4).toFixed(1)} ${(caminoY(x)+1).toFixed(1)})`);
+  paj.setAttribute('transform',`translate(${(x-6).toFixed(1)} ${(caminoY(x)-2).toFixed(1)})`);
+}
+ponerKm(km);
+
+/* ---------- montaje del acordeón: 5 hojas abiertas en zigzag ---------- */
+const OX=6, OY=10, NP=5, PW=FW/NP;
+const alto=[8,0,8,0,8,0];   // pliegue hacia fuera (8) o hacia dentro (0)
+el('ellipse',{cx:OX+FW/2+10,cy:OY+FH+18,rx:FW/2+16,ry:9,fill:'#0f2a22',opacity:.35},A);
+const hojas=el('g',{},A);
+for(let i=0;i<NP;i++){
+  const x0=i*PW, ya=alto[i], yb=alto[i+1], k=(yb-ya)/PW;
+  const cp=el('clipPath',{id:'h'+i},defs); el('rect',{x:x0-.3,y:0,width:PW+.6,height:FH},cp);
+  const g=el('g',{transform:`translate(${OX} ${OY}) matrix(1 ${k} 0 1 0 ${(ya-k*x0).toFixed(3)})`},hojas);
+  // canto del cartón
+  el('rect',{x:x0,y:FH,width:PW,height:5,fill: i%2? '#b9a98a':'#d7c9ab'},g);
+  el('use',{href:'#plano','clip-path':`url(#h${i})`},g);
+  el('rect',{x:x0,y:0,width:PW,height:FH,fill: i%2? '#0b231c':'#fff',opacity: i%2? .13:.05,'pointer-events':'none'},g);
+  el('line',{x1:x0,y1:0,x2:x0,y2:FH+5,stroke: i%2? 'rgba(255,255,255,.35)':'rgba(0,0,0,.18)','stroke-width':.8},g);
+}
+// borde blanco del cartón por arriba
+for(let i=0;i<NP;i++){ const x0=OX+i*PW; el('line',{x1:x0,y1:OY+alto[i],x2:x0+PW,y2:OY+alto[i+1],stroke:'#fff','stroke-opacity':.7,'stroke-width':1},A); }
+
+/* hojas aún plegadas: el Mar Menor */
+const pila=el('g',{},A);
+const PX=OX+FW;
+[['#d9ccb0',0],['#efe5cf',3.2],['#d9ccb0',6.4],['#efe5cf',9.6]].forEach(([c,dx],i)=>{
+  el('path',{d:corte([[PX+dx,OY+alto[NP]+i*.6],[PX+dx+3.6,OY+alto[NP]+i*.6+2],[PX+dx+3.6,OY+FH+5+i*.6+2],[PX+dx,OY+FH+5+i*.6]],3,.2),fill:c,filter:'url(#capa)'},pila);
+});
+// asoma el mar por el canto
+for(let i=0;i<4;i++) el('path',{d:`M${PX+i*3.2+.4} ${OY+200+i} l3 1 l0 30 l-3 -1Z`,fill:'#3E86C6',opacity:.8},pila);
+// etiqueta colgando
+const et=el('g',{filter:'url(#capa)'},pila);
+el('path',{d:`M${PX+8} ${OY+2} C${PX+16} ${OY+8} ${PX+14} ${OY+14} ${PX+6} ${OY+22}`,fill:'none',stroke:'#55605c','stroke-width':.9},et);
+el('path',{d:corte([[PX-50,OY+20],[PX+18,OY+20],[PX+18,OY+58],[PX-50,OY+58],[PX-56,OY+39]],2.4,.3),fill:'#FBF8F1'},et);
+el('circle',{cx:PX-47,cy:OY+39,r:2.2,fill:'#BFE1E4'},et);
+const t1=el('text',{x:PX-40,y:OY+35,'font-family':'Kumbh Sans','font-weight':700,'font-size':10,fill:'#1F2B28'},et); t1.textContent='Mar Menor';
+const t2=el('text',{x:PX-40,y:OY+49,'font-family':'Kumbh Sans','font-size':9.5,fill:'#3d4a46'},et); t2.textContent='a los 40 km';
+
+/* ---------- tarro: estrellitas de papel ---------- */
+const tarro=document.getElementById('estrellas-tarro');
+const colores=['#F2B33D','#F29BB0','#D9482F','#3E86C6','#8CC274','#FBF8F1'];
+function estrellita(x,y,r,c,parent){ const p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2? r*.5:r; p.push((x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)); } return el('path',{d:'M'+p.join('L')+'Z',fill:c,stroke:'rgba(0,0,0,.25)','stroke-width':.4},parent); }
+let nE=0;
+function llenarTarro(n){ for(;nE<n;nE++){ const row=Math.floor(nE/4), col=nE%4; estrellita(15+col*5.6+(row%2)*2.6+(rnd()-.5)*1.4, 51-row*4.4+(rnd()-.5), 2.9, colores[(nE*7)%colores.length], tarro); } }
+llenarTarro(24);
+
+/* ---------- elegir recortable ---------- */
+document.querySelectorAll('.recorte:not(.puesto)').forEach(b=>b.addEventListener('click',()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  document.querySelectorAll('.recorte:not(.puesto)').forEach(o=>o.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed',String(on));
+}));
+
+/* ---------- interacción: carta de Cristina ---------- */
+const coinsEl=document.getElementById('coins'), kmEl=document.getElementById('km'), faltaEl=document.getElementById('falta');
+const carta=document.getElementById('carta'), hoja=document.getElementById('hoja'), velo=document.getElementById('velo');
+const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1});
+function contar(a,b,ms){ if(reduce){coinsEl.textContent=b;return;} const t0=performance.now(); (function f(t){const k=Math.min(1,(t-t0)/ms); coinsEl.textContent=Math.round(a+(b-a)*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f);})(t0); }
+let hecho=false;
+carta.addEventListener('click',()=>{
+  if(hecho) return; hecho=true;
+  const fin=km+4.2;
+  carta.hidden=true;
+  A.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  const terminar=()=>{
+    flor(fin,'cri',true);
+    contar(240,302,1200); llenarTarro(30);
+    kmEl.textContent=fmt(fin);
+    faltaEl.textContent=`Faltan ${fmt(KM_TOTAL-fin)} km para desplegar la hoja del Mar Menor`;
+    const li=document.createElement('li'); li.className='tira';
+    li.innerHTML='<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36V20" stroke="#3F9A5B" stroke-width="3"/><g transform="translate(20 15)"><circle r="9" fill="#F2B33D"/><circle r="3.5" fill="#D9482F"/><path d="M-9 0h18M0-9v18" stroke="#d4951f" stroke-width="1"/></g></svg><div>Hoy, Cristina<small>4,2 km por Granada. Ha brotado una flor de papel</small></div>';
+    document.getElementById('feed').prepend(li);
+    setTimeout(()=>{velo.classList.add('on');hoja.classList.add('on');hoja.setAttribute('aria-hidden','false');document.getElementById('cerrar').focus();}, reduce?0:900);
+  };
+  if(reduce){ km=fin; ponerKm(km); terminar(); return; }
+  const k0=km, t0=performance.now(), dur=2200;
+  setTimeout(function(){ const t1=performance.now(); (function f(t){
+    const p=Math.min(1,(t-t1)/dur), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    const kk=k0+(fin-k0)*e; ponerKm(kk);
+    // saltitos de la pajarita
+    const hop=Math.abs(Math.sin(p*Math.PI*6))*5;
+    const x=kmX(kk); paj.setAttribute('transform',`translate(${(x-6).toFixed(1)} ${(caminoY(x)-2-hop).toFixed(1)})`);
+    if(p<1) requestAnimationFrame(f); else { km=fin; ponerKm(km); terminar(); }
+  })(t1); }, 500);
+});
+function cerrar(){velo.classList.remove('on');hoja.classList.remove('on');hoja.setAttribute('aria-hidden','true');}
+document.getElementById('cerrar').addEventListener('click',cerrar); velo.addEventListener('click',cerrar);
+})();
+</script>
+</body>
+</html>

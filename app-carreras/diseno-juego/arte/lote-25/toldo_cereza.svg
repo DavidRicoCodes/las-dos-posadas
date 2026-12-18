@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g>
+<path d="M215 286L327 289L343 306L207 306Z" fill="#FFF5E3" stroke="#4A2832"/>
+<g transform="translate(208 0)">
+<path d="M5 288H21L19 305Q10 319 0 305Z" fill="#FFF5E3" stroke="#4A2832"/>
+</g>
+<g transform="translate(227 0)">
+<path d="M5 288H21L19 305Q10 319 0 305Z" fill="#EE6F87" stroke="#4A2832"/>
+</g>
+<g transform="translate(246 0)">
+<path d="M5 288H21L19 305Q10 319 0 305Z" fill="#FFF5E3" stroke="#4A2832"/>
+</g>
+<g transform="translate(265 0)">
+<path d="M5 288H21L19 305Q10 319 0 305Z" fill="#EE6F87" stroke="#4A2832"/>
+</g>
+<g transform="translate(284 0)">
+<path d="M5 288H21L19 305Q10 319 0 305Z" fill="#FFF5E3" stroke="#4A2832"/>
+</g>
+<g transform="translate(303 0)">
+<path d="M5 288H21L19 305Q10 319 0 305Z" fill="#EE6F87" stroke="#4A2832"/>
+</g>
+<g transform="translate(322 0)">
+<path d="M5 288H21L19 305Q10 319 0 305Z" fill="#FFF5E3" stroke="#4A2832"/>
+</g>
+<path d="M200 301L215 300L216 323H201Z" fill="#FCE0B8" stroke="#4A2832"/>
+<path d="M196 302L208 290L221 302Z" fill="#C4874D" stroke="#4A2832"/>
+</g>
+</g>
+</svg>

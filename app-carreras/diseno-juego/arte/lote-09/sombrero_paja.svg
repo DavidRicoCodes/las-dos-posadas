@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="prenda">
+<path d="M12 19L16 8Q28 4 41 8L44 19Z" fill="#EBB574" stroke="#4A2832"/>
+<rect x="12" y="14" width="32" height="5" rx="1" fill="#7FB06A" stroke="#4A2832"/>
+<ellipse cx="28" cy="20" rx="25" ry="4" fill="#F6E3C3" stroke="#4A2832"/>
+<g transform="translate(42 16)">
+<g transform="rotate(0)">
+<ellipse cx="0" cy="-2.4" rx="1.896" ry="2.4" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-2.4" rx="1.896" ry="2.4" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-2.4" rx="1.896" ry="2.4" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-2.4" rx="1.896" ry="2.4" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-2.4" rx="1.896" ry="2.4" fill="#FFF5E3" stroke="none"/>
+</g>
+<ellipse cx="0" cy="0" rx="1.6320000000000001" ry="1.6320000000000001" fill="#EBB574" stroke="none"/>
+</g>
+</g>
+</svg>

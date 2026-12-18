@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(49 66)">
+<ellipse cx="0" cy="0" rx="19" ry="19" fill="#FCE0B8" stroke="#4A2832"/>
+<g transform="rotate(0)">
+<path d="M-3 -15H3" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(45)">
+<path d="M-3 -15H3" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(90)">
+<path d="M-3 -15H3" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(135)">
+<path d="M-3 -15H3" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(180)">
+<path d="M-3 -15H3" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(225)">
+<path d="M-3 -15H3" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(270)">
+<path d="M-3 -15H3" fill="none" stroke="#4A2832"/>
+</g>
+<g transform="rotate(315)">
+<path d="M-3 -15H3" fill="none" stroke="#4A2832"/>
+</g>
+<path d="M-6 7Q-12 0 1 -6Q12 -7 7 5Q-1 13 -6 7Z" fill="#EBB574" stroke="#4A2832"/>
+<path d="M2 -5Q-8 -4 -6 -11Q3 -12 2 -5" fill="#7FB06A" stroke="none"/>
+</g>
+</g>
+</svg>

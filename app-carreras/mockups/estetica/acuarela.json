@@ -1,0 +1,85 @@
+{
+  "archivo": "acuarela.html",
+  "titulo": "La posada en el cuaderno",
+  "estetica": "Una página de cuaderno de naturaleza: tinta sepia fina sobre lavados de acuarela de verdad, con el borde ondulado, el pigmento acumulado en el contorno, el moteado y el granulado, y debajo el grano del papel prensado en frío. Las zapatillas son una casita en corte, al estilo de Brambly Hedge. Lo que aún no existe está solo a lápiz: la habitación cerrada es un boceto sin pintar con su candado, y correr es lo que la pinta. Los personajes tienen la cabeza grande, ojos de punto con brillo y coloretes en flor húmeda, para que sean adorables sin perder lo delicado.",
+  "paleta": {
+    "papel": "#F3F2EA",
+    "tinta_sepia": "#33292B",
+    "tinta_suave": "#5B5052",
+    "grafito": "#7C7A77",
+    "lona_mei_viridiana": "#8CC9B2",
+    "lona_mei_honda": "#5C9F8E",
+    "lona_cristina_violeta_cobalto": "#B3A3DD",
+    "lona_cristina_honda": "#8873C2",
+    "cielo_ceruleo": "#9DC3DB",
+    "amarillo_napoles": "#F4DCA2",
+    "verde_savia": "#A9C780",
+    "verde_savia_hondo_boton": "#3D6C3C",
+    "ocre_monedas": "#E2A93C",
+    "rosa_granza_corazones": "#DE6A80",
+    "siena_ardilla": "#D27A45",
+    "cobalto_foco": "#3F72B5"
+  },
+  "tipografias": {
+    "titulos_y_cifras": "IM Fell English (Google Fonts): letra de imprenta antigua e irregular, la de los libros ilustrados de época. Se usa para «La posada», las monedas, la hoja y el botón.",
+    "interfaz": "Alegreya Sans (400, 500 y 700): una humanista caligráfica, muy legible a 13-16 px, para el aviso, el progreso y la barra.",
+    "notas_a_mano": "Cedarville Cursive: plumilla fina de diario, solo para las anotaciones del dibujo («por abrir», «recién llegado», «propina de la liebre» y los nombres escritos en las suelas)."
+  },
+  "inspiracion": [
+    {
+      "referencia": "Jill Barklem, Brambly Hedge",
+      "url": "https://en.wikipedia.org/wiki/Brambly_Hedge",
+      "que_tomo": "Las casas en corte con cada cuarto amueblado y habitado. De ahí el grosor de la lona pintado en el borde de cada hueco, los suelos de tablas y los detalles de vida: lavanda seca colgada, una vela, un tendedero con calcetines."
+    },
+    {
+      "referencia": "Beatrix Potter: tinta y acuarela sobre lápiz (V&A, «Beatrix Potter: a life drawing nature»)",
+      "url": "https://vam.ac.uk/articles/beatrix-potter-a-life-drawing-nature",
+      "que_tomo": "Las capas de lápiz, pluma y acuarela, y sus dibujos sin terminar, con zonas que solo están a lápiz. Eso da la idea central del estilo: lo que aún no se ha conseguido corriendo está a lápiz y se pinta al abrirse. También la línea de pluma que se interrumpe y el papel que se deja sin pintar."
+    },
+    {
+      "referencia": "Edith Holden, The Country Diary of an Edwardian Lady",
+      "url": "https://en.wikipedia.org/wiki/Edith_Holden",
+      "que_tomo": "La página de diario: la ilustración flota sobre el papel sin marco, con notas a plumilla y flechas que señalan las cosas. Las anotaciones son escasas y siempre explican algo."
+    },
+    {
+      "referencia": "Ilustraciones de casas en corte en álbumes infantiles (recopilación)",
+      "url": "https://www.slaphappylarry.com/cutaway-houses-in-picture-books/",
+      "que_tomo": "Cómo se lee una casa en corte de un vistazo: habitaciones como ventanas recortadas en el volumen, un personaje por cuarto y un objeto que lo define."
+    },
+    {
+      "referencia": "Animal Restaurant y Cats & Soup (capturas de inspiracion/)",
+      "url": "https://play.google.com/store/apps/details?id=droidhang.twgame.restaurant",
+      "que_tomo": "Solo la gramática del juego: el bocadillo con el objeto deseado, el tarro de propinas que se vacía con un toque y la minihabitación decorable. Ni su trazo ni su interfaz."
+    }
+  ],
+  "skills": [
+    {
+      "skill": "impeccable (SKILL.md, reference/craft-floor.md)",
+      "uso": "Con la regla de que manda el brief, mantuve el mundo fijado (acuarela, tinta, papel y notas a mano) y gasté la audacia en un solo sitio: la técnica del lavado y la metáfora de lápiz frente a pintura. Del craft-floor: un único momento animado (colocar la lámpara: se asienta el lavado, la luz se extiende como agua en papel mojado, se va la penumbra, el bocadillo se llena de corazones, aparece el «+» y suena la campanita); sombras con desplazamiento y desenfoque (la notita y la hoja); sin antetítulos ni versalitas; iconos dibujados con la misma pluma; selección, foco y numerales con colores de la paleta; y contraste AA comprobado (tinta sobre papel 13:1, texto suave 7:1, papel sobre el verde del botón por encima de 5:1). No ejecuté init ni escribí en .impeccable/, porque el brief lo prohíbe."
+    },
+    {
+      "skill": "ui-ux-pro-max (scripts/search.py)",
+      "uso": "Para la tipografía, la búsqueda «watercolor storybook handwritten botanical» propuso Caveat + Quicksand (vetada) y Kalam + Patrick Hand. Las descarté por ser de rotulador y no de plumilla, y elegí IM Fell English con una cursiva fina solo para las notas. La de estilos («watercolor nature journal cottagecore») devolvió el terracota de Nature Distilled, que evité. De UX apliqué el estado activo visible en la navegación (un toque de pintura detrás del icono), la confirmación clara del éxito (monedas, corazones y anuncio por aria-live) y touch-action: manipulation en los botones."
+    },
+    {
+      "skill": "frontend-design",
+      "uso": "Partí del material del propio mundo y no de una plantilla: el papel, el lápiz y el lavado son la interfaz. El botón principal es una mancha de verde savia con la letra en papel reservado, y el aviso es una notita con clip. Evité los tics del texto generado: no hay flechas tipo glifo, etiquetas en mayúsculas ni números de sección, y la paleta no es crema, serifa y terracota."
+    },
+    {
+      "skill": "mobile-design",
+      "uso": "Zona del pulgar: el aviso, «Salir a correr» y la barra quedan abajo. Todos los toques miden 48 px o más: el erizo (con su bocadillo) es un área de 92×196, la bolsita de 66×64, el botón mide 56 de alto y la barra 54-58. Al recoger hay una vibración corta y solo después de un toque real. La hoja inferior atrapa el foco, se cierra con Escape o tocando el velo y devuelve el foco al erizo."
+    },
+    {
+      "skill": "mobile-android-design",
+      "uso": "La barra es un NavigationBar de 4 destinos con etiqueta siempre visible y un indicador que no es una píldora Material, sino un toque de acuarela. La hoja es un ModalBottomSheet. El aria-label equivale a contentDescription. En Compose, el lavado se hace con un RuntimeShader (AGSL) que aplique ruido de desplazamiento, erosión del alfa para el borde y grano. Como minSdk es 28 y RuntimeShader exige Android 13, lo práctico es prerrenderizar los lavados estáticos a ImageBitmap y dibujar en Canvas encima solo la tinta y las animaciones."
+    }
+  ],
+  "decisiones_clave": [
+    "Acuarela creíble sin imágenes: cada lavado pasa por un filtro SVG con borde ondulado (turbulencia y desplazamiento), densidad de pigmento moteada (ruido de baja frecuencia en el alfa), granulado (ruido fino) y borde con pigmento acumulado (erosión del alfa y oscurecimiento del contorno). Los colores se superponen por multiplicación, como las veladuras.",
+    "Mezcla húmeda: dentro de la lona, manchas de otro tono desenfocadas y recortadas por la silueta, de modo que el interior se funde y el contorno queda nítido.",
+    "Papel reservado: bajo las zapatillas, el ratón, la bolsita y el erizo hay papel opaco, como cuando se pinta alrededor, para que el cielo no se transparente.",
+    "Lo cerrado está a lápiz: la habitación por abrir es un boceto de grafito sin color, con candado y la nota «por abrir». Correr pinta habitaciones.",
+    "Datos comunes a los 4 estilos: 240 monedas; la lámpara cuesta 60 y deja 180; la propina de la liebre es de 24; la barra va por 6,8 de 10 km (faltan 3,2)."
+  ],
+  "verificacion": "Revisado en http://localhost:8765/estetica/acuarela.html, en una pestaña propia, a 390×844 y 375×812, con una ronda de revisión, una de arreglos y una de confirmación. Comprobado: el erizo abre la hoja; colocar la lámpara pone 180 y muestra la lámpara, la luz y los corazones; la bolsita suma 24 (240 → 264, o 180 → 204 si ya se puso la lámpara); el aviso rodea al ratón. Sin errores en la consola."
+}

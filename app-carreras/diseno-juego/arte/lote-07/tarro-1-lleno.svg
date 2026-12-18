@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<rect x="222" y="320" width="19" height="22" rx="4" fill="#CFE4F3" stroke="#4A2832"/>
+<rect x="220" y="317" width="23" height="5" rx="2" fill="#C4874D" stroke="#4A2832"/>
+<ellipse cx="227" cy="337" rx="4" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="235" cy="337" rx="4" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="231" cy="333" rx="4" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="226" cy="329" rx="4" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="236" cy="329" rx="4" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="231" cy="325" rx="4" ry="3" fill="#FCE0B8" stroke="#4A2832"/>
+</g>
+</svg>

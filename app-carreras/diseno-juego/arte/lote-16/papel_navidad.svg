@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_navidad" patternUnits="userSpaceOnUse" width="136" height="128">
+<rect x="0" y="0" width="136" height="128" rx="0" fill="#EEE2E8" stroke="none"/>
+<g opacity="0.4">
+<g transform="translate(34 32)">
+<g transform="rotate(22)">
+<path d="M2.0 -12.9L4.5 -4.5L12.8 -2.1L5.7 2.9L6.0 11.5L-1.0 6.3L-9.1 9.2L-6.3 1.0L-11.6 -5.8L-2.9 -5.7Z" fill="#414974" stroke="none"/>
+</g>
+</g>
+<g transform="translate(102 96)">
+<g transform="rotate(-19)">
+<path d="M2.0 -12.9L4.5 -4.5L12.8 -2.1L5.7 2.9L6.0 11.5L-1.0 6.3L-9.1 9.2L-6.3 1.0L-11.6 -5.8L-2.9 -5.7Z" fill="#414974" stroke="none"/>
+</g>
+</g>
+</g>
+</pattern>
+</svg>

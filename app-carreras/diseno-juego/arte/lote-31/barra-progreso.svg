@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="24" viewBox="0 0 160 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<g id="tramo">
+<rect x="14" y="8" width="121" height="8" rx="4" fill="#F6E3C3" stroke="#4A2832"/>
+</g>
+<g id="inicio">
+<ellipse cx="11" cy="12" rx="7" ry="7" fill="#EBB574" stroke="#4A2832"/>
+<ellipse cx="11" cy="12" rx="3" ry="3" fill="#4A2832" stroke="none"/>
+</g>
+<g id="nudo">
+<g transform="translate(146 12)">
+<path d="M0 -1C-14 -14 -16 8 -6 5L0 2C16 14 16 -14 0 -1Z" fill="#D4C6F0" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="3" ry="3" fill="#F4A3A0" stroke="#4A2832"/>
+</g>
+<path d="M145 14L140 21M148 14L152 19" fill="none" stroke="#4A2832"/>
+</g>
+</svg>

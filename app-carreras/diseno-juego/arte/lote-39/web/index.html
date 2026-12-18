@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><title>Entre líneas</title>
+<link rel="stylesheet" href="estilo.css"><script defer src="entre-lineas.js"></script></head>
+<body><main id="libro" aria-label="Entre líneas">
+<div id="avance" aria-hidden="true"></div>
+<header><strong>ENTRE LÍNEAS</strong><span id="pagina"></span></header>
+<div id="contenido" aria-live="polite" aria-atomic="true"></div>
+<nav aria-label="Páginas"><button id="anterior" aria-label="Anterior">←</button><button id="archivo">Abrir datos</button><button id="siguiente" aria-label="Siguiente">→</button></nav>
+<input hidden id="json" type="file" accept=".json,application/json">
+<div role="alert" id="aviso" hidden></div></main>
+<dialog id="lista"><form method="dialog"><button>Cerrar</button></form><h2></h2><ol></ol></dialog>
+<noscript>Activa JavaScript para leer el álbum.</noscript></body></html>

@@ -1,0 +1,29 @@
+# Lotes de arte que entran en la app (los mantiene Claude: solo los revisados).
+# Astra trabaja en las demás carpetas; el conversor no las lee hasta que estén aquí.
+lote-01
+lote-02
+lote-03
+lote-04
+lote-05
+lote-06
+lote-07
+lote-08
+lote-09
+lote-11
+lote-10
+lote-12
+lote-19
+lote-13
+lote-25
+lote-26
+lote-27
+lote-29
+lote-30
+lote-31
+lote-32
+lote-41
+lote-36
+lote-43
+lote-44
+lote-45
+lote-46

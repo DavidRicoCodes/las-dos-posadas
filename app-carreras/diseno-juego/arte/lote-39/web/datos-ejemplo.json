@@ -1,0 +1,125 @@
+{
+  "inicio": "2026-01-01",
+  "fin": "2026-12-31",
+  "mensajes": 48210,
+  "fechaMax": "2026-04-14",
+  "totalDia": 720,
+  "horaPunta": 22,
+  "abreYo": 60,
+  "abreTu": 40,
+  "palabras": [
+    {
+      "forma": "vale",
+      "veces": 500
+    },
+    {
+      "forma": "luego",
+      "veces": 400
+    },
+    {
+      "forma": "anda",
+      "veces": 300
+    },
+    {
+      "forma": "aquí",
+      "veces": 200
+    },
+    {
+      "forma": "claro",
+      "veces": 100
+    }
+  ],
+  "favoritos": [
+    {
+      "idDibujo": "gato",
+      "usos": 300
+    },
+    {
+      "idDibujo": "flor",
+      "usos": 200
+    },
+    {
+      "idDibujo": "corazon",
+      "usos": 100
+    }
+  ],
+  "diasSeguidos": 120,
+  "gatos": [
+    {
+      "alias": "Miga",
+      "menciones": 200
+    },
+    {
+      "alias": "Pipa",
+      "menciones": 150
+    }
+  ],
+  "temas": [
+    {
+      "etiqueta": "Planes",
+      "cantidad": 400
+    },
+    {
+      "etiqueta": "Comida",
+      "cantidad": 300
+    },
+    {
+      "etiqueta": "Música",
+      "cantidad": 200
+    },
+    {
+      "etiqueta": "Cine",
+      "cantidad": 100
+    }
+  ],
+  "mes": "2026-06",
+  "diarios": [
+    0,
+    5,
+    12,
+    25,
+    60,
+    10,
+    5,
+    14,
+    30,
+    40,
+    5,
+    20,
+    45,
+    65,
+    0,
+    5,
+    21,
+    30,
+    4,
+    0,
+    12,
+    17,
+    33,
+    56,
+    30,
+    1,
+    4,
+    2,
+    12,
+    20
+  ],
+  "hitos": [
+    {
+      "fecha": "2026-02-10",
+      "titulo": "El paseo"
+    },
+    {
+      "fecha": "2026-05-20",
+      "titulo": "La escapada"
+    },
+    {
+      "fecha": "2026-10-30",
+      "titulo": "El concierto"
+    }
+  ],
+  "fraseDavid": "[Frase final de David]",
+  "meses": 12,
+  "cierre": "Me queda una cosa que decirte. Te la mando ahora."
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(31 165)">
+<g opacity="0.32">
+<ellipse cx="0" cy="0" rx="9" ry="9" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="0" cy="0" rx="6.03" ry="6.03" fill="#EBB574" stroke="none"/>
+</g>
+<path d="M-4 -2Q0 -7 4 -2L3 4H-3Z" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="2" ry="2.5" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="translate(31 234)">
+<g opacity="0.32">
+<ellipse cx="0" cy="0" rx="9" ry="9" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="0" cy="0" rx="6.03" ry="6.03" fill="#EBB574" stroke="none"/>
+</g>
+<path d="M-4 -2Q0 -7 4 -2L3 4H-3Z" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="2" ry="2.5" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="translate(31 303)">
+<g opacity="0.32">
+<ellipse cx="0" cy="0" rx="9" ry="9" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="0" cy="0" rx="6.03" ry="6.03" fill="#EBB574" stroke="none"/>
+</g>
+<path d="M-4 -2Q0 -7 4 -2L3 4H-3Z" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="2" ry="2.5" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="translate(193 165)">
+<g opacity="0.32">
+<ellipse cx="0" cy="0" rx="9" ry="9" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="0" cy="0" rx="6.03" ry="6.03" fill="#EBB574" stroke="none"/>
+</g>
+<path d="M-4 -2Q0 -7 4 -2L3 4H-3Z" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="2" ry="2.5" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="translate(193 234)">
+<g opacity="0.32">
+<ellipse cx="0" cy="0" rx="9" ry="9" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="0" cy="0" rx="6.03" ry="6.03" fill="#EBB574" stroke="none"/>
+</g>
+<path d="M-4 -2Q0 -7 4 -2L3 4H-3Z" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="2" ry="2.5" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="translate(193 303)">
+<g opacity="0.32">
+<ellipse cx="0" cy="0" rx="9" ry="9" fill="#FCE0B8" stroke="none"/>
+</g>
+<g opacity="0.48">
+<ellipse cx="0" cy="0" rx="6.03" ry="6.03" fill="#EBB574" stroke="none"/>
+</g>
+<path d="M-4 -2Q0 -7 4 -2L3 4H-3Z" fill="#FCE0B8" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="2" ry="2.5" fill="#FFF5E3" stroke="none"/>
+</g>
+</g>
+</svg>

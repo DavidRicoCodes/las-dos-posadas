@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(247 302)">
+<path d="M3 13H19M7 14V20L3 18M15 14V20L19 18" fill="none" stroke="#4A2832"/>
+<path d="M11 7Q0 -4 2 13L11 9Q21 19 20 3Z" fill="#F4A3A0" stroke="#4A2832"/>
+<ellipse cx="11" cy="8" rx="3" ry="3" fill="#EE6F87" stroke="#4A2832"/>
+</g>
+</g>
+</svg>

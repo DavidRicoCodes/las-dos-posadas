@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_verano" patternUnits="userSpaceOnUse" width="136" height="128">
+<rect x="0" y="0" width="136" height="128" rx="0" fill="#E7ECEB" stroke="none"/>
+<g opacity="0.4">
+<g transform="translate(34 32)">
+<g transform="rotate(22)">
+<path d="M2.3 -14.8L5.2 -5.2L14.8 -2.4L6.6 3.3L6.9 13.3L-1.1 7.3L-10.5 10.7L-7.3 1.2L-13.4 -6.7L-3.4 -6.5Z" fill="#6F9FCF" stroke="none"/>
+</g>
+</g>
+<g transform="translate(102 96)">
+<g transform="rotate(-19)">
+<path d="M2.3 -14.8L5.2 -5.2L14.8 -2.4L6.6 3.3L6.9 13.3L-1.1 7.3L-10.5 10.7L-7.3 1.2L-13.4 -6.7L-3.4 -6.5Z" fill="#6F9FCF" stroke="none"/>
+</g>
+</g>
+</g>
+</pattern>
+</svg>

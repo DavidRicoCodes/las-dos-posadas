@@ -1,0 +1,76 @@
+[
+  {
+    "archivo": "1.html",
+    "titulo": "El par: posada de zapatillas",
+    "en_una_frase": "Vuestras dos zapatillas viejas son una posada para animalitos viajeros: cada vez que una sale a correr, alguien la sigue hasta casa, se queda unas noches y va dejando propinas en el tarro.",
+    "concepto": "Una pareja de zapatillas altas de lona, una frente a la otra en un prado al atardecer. La menta es la casa de Mei y la lavanda, la de Cristina. Por dentro tienen dormitorio, salita y puerta en el talón, y se decoran como una casita. Sale de lo que enganchaba a Mei de Animal Restaurant: un negocio mono que funciona solo, clientes animalitos con nombre e historia y un tarro de propinas que se llena mientras no juegas. Aquí no es un restaurante, es una posada, y los clientes no vienen por la comida: siguen el rastro de quien ha corrido. Las dos zapatillas forman un par, como ellas, y el cordón que las une es literalmente el «lazo» de los días que corren juntas.",
+    "como_funciona": [
+      "Correr → la carrera da 20 monedas por salir y 10 por km al bote común, y trae un huésped a la zapatilla de quien ha corrido. Según la distancia viene un animal u otro: un erizo con 3 km, una liebre con 5, una ardilla con mochila con 4,2.",
+      "El progreso → los km de las dos enhebran un único cordón que va de ojal en ojal entre las dos zapatillas, como una escalera por la que trepa Tula. A los 40 km juntas se ata el lazo arriba y se abre la terraza colgante entre las dos, con hamaca y farolillos.",
+      "Las casitas → cada una decora su zapatilla (papel pintado, cama, plantas, mesitas) con las monedas del bote. Los huéspedes piden deseos en un bocadillo («una mantita de cuadros»). Si los cumples, la habitación es más cómoda, la propina sube y el huésped vuelve con un recuerdo.",
+      "Compartir → el libro de huéspedes es el diario de la semana: quién corrió, cuánto, quién llegó y cuánto dejó. Al volver de correr se puede dejar una notita que la otra lee en la hoja de llegada."
+    ],
+    "jugabilidad": "Cada carrera da monedas (20 por salir y 10 por km) y, sobre todo, un huésped: un animalito que sigue el rastro de quien ha corrido, se instala unas noches en su zapatilla y va llenando un tarro común de propinas que se vacía con un toque, aunque no abráis la app. Las monedas se gastan en muebles, papel pintado, plantas y ropita para los cuartos. Los huéspedes piden deseos y, si se cumplen, dejan más propina, vuelven y traen un recuerdo que se coloca en la estantería. El libro de huéspedes es la colección (9 de 36). Los km de las dos juntas enhebran el cordón que une las zapatillas, y a los 40 se ata el lazo y se abre una zona nueva (la terraza colgante), con huéspedes nuevos. Si corren el mismo día es día de lazo: llega un huésped doble que solo viene en pareja (dos ratonas de campo) y se sienta en el cordón, entre las dos casas.",
+    "estetica": "Álbum ilustrado a lápiz de colores: tintas planas de lona menta y lavanda con suela de goma y raya cereza, contorno granate oscuro y grano de lápiz por encima, sobre un atardecer salmón sin degradados. Las zapatillas en corte lateral, con parche del tobillo hecho ventana, ojales, pespuntes y un girasol saliendo del cuello.",
+    "companera": "Tula, una lirona careta (antifaz negro, orejas redondas y cola con borla blanca y negra) con bufanda cereza. Es la posadera: trepa por el cordón a medida que sumáis km y siempre está donde acaba el hilo. Si pasa una temporada sin carreras se echa la siesta (los lirones son dormilones) y se despierta contenta con la siguiente. Nunca se pone triste ni os riñe.",
+    "que_tomamos_del_juego": [
+      "Nos quedamos con el negocio que funciona solo: el tarro de propinas que se llena mientras no jugáis y se vacía con un toque satisfactorio.",
+      "Nos quedamos con los clientes animalitos con carácter, que vuelven, piden cosas en un bocadillo y dejan un recuerdo coleccionable en un libro.",
+      "Nos quedamos con el ritmo sin castigo: nadie se va si no entráis, os esperan.",
+      "Dejamos fuera el restaurante, los platos, los gatos camareros, el pescado como moneda, su paleta ocre, su trazo marrón y su HUD; también los anuncios, las promociones y los temporizadores que meten prisa.",
+      "Cambiamos el motor: en el juego los clientes vienen porque promocionas el local; aquí vienen porque una de las dos ha salido a correr."
+    ],
+    "inspiracion": [
+      {
+        "referencia": "Animal Restaurant (capturas de la Play Store y pantalla de juego)",
+        "url": "https://play.google.com/store/apps/details?id=droidhang.twgame.restaurant",
+        "que_tomo": "El tarro de propinas con contador que se vacía al tocarlo, los bocadillos de deseo sobre los clientes, la vista lateral de «escenario» y el HUD en pastillas con borde grueso. Lo traduzco a posada y zapatillas, con otra paleta y otro trazo."
+      },
+      {
+        "referencia": "Reseñas: The Mary Sue, Gaming on Phone, Screenwise",
+        "url": "https://www.themarysue.com/forget-animal-crossing-the-zen-feels-of-animal-restaurant/",
+        "que_tomo": "Lo que engancha según los jugadores: es de baja exigencia, el local no castiga la ausencia («te esperan»), recoger es como explotar plástico de burbujas y los clientes tienen historias. Por eso no hay rachas que se rompan y Tula duerme en vez de entristecerse."
+      },
+      {
+        "referencia": "Guía de mecánicas de Talk Android",
+        "url": "https://www.talkandroid.com/animal-restaurant-game-guide-tips-tricks-and-strategies/",
+        "que_tomo": "Que los muebles suben la propina por minuto y que los clientes dejan recuerdos al cumplir sus condiciones: de ahí la regla de los deseos (mantita → más propina → vuelve con recuerdo)."
+      },
+      {
+        "referencia": "«There was an old woman who lived in a shoe» y la tradición de ratoncitos que viven en objetos (álbum ilustrado inglés)",
+        "url": "https://en.wikipedia.org/wiki/There_Was_an_Old_Woman_Who_Lived_in_a_Shoe",
+        "que_tomo": "La casa dentro de un zapato como imagen de cuento conocida. La giro hacia lo deportivo: zapatillas de lona, porque el mundo nace de correr."
+      },
+      {
+        "referencia": "Zapatillas altas de lona (anatomía: ojales, lengüeta, parche del tobillo, puntera de goma)",
+        "url": "https://en.wikipedia.org/wiki/Sneakers",
+        "que_tomo": "Cada pieza tiene un uso en el juego: el parche del tobillo es la ventana redonda, la lengüeta es el apoyo de la terraza, los ojales son los hitos del progreso y el cordón es el lazo entre las dos."
+      }
+    ],
+    "paleta": ["#F59E86", "#8FD0B0", "#BBA8E6", "#3A1F2B", "#E2475C", "#FFF4E6", "#F2B33D", "#FFD45C", "#7DB561", "#2F5A43"],
+    "tipografias": ["Grandstander", "Mali"],
+    "skills": [
+      {
+        "skill": "impeccable (SKILL.md, reference/craft-floor.md, reference/new-work.md)",
+        "uso": "Por new-work descarté el primer reflejo (cutaway de casa de muñecas sobre crema): ya existía en «La casa abierta» y era el render por defecto. Busqué un objeto del mundo de ellas que cargara la mecánica: la zapatilla. Elegí la estrategia de color «committed», con un salmón que ocupa medio lienzo. Por craft-floor: sin antetítulo, sin sombras duras, sin glass, iconos dibujados con el mismo trazo, selección y foco con colores de la paleta, un único momento de animación orquestado (llegada → cordón → bote → hoja) y contraste AA comprobado. No ejecuté init ni concept-seed porque el brief prohíbe escribir en .impeccable/."
+      },
+      {
+        "skill": "ui-ux-pro-max (scripts/search.py)",
+        "uso": "La búsqueda de tipografía «playful handwritten cozy game» devolvió Fredoka + Nunito y Caveat + Quicksand, que están vetadas, y Kalam + Patrick Hand, que descarté por demasiado de cuaderno. Eso me llevó a Grandstander + Mali. De la búsqueda de UX tomé «touch-action: manipulation» en los botones y una vibración corta solo al recoger propinas, no en cada toque."
+      },
+      {
+        "skill": "frontend-design",
+        "uso": "Una dirección estética comprometida en vez de neutra: un objeto-casa memorable (el par de zapatillas) y textura de grano de lápiz para que no parezca vector plano de plantilla."
+      },
+      {
+        "skill": "mobile-design",
+        "uso": "La acción principal (Salir a correr) y el aviso de la otra quedan en la zona del pulgar. El tarro tiene un área táctil de 56 px aunque el dibujo sea más pequeño. La hoja de llegada es una hoja inferior, no un modal centrado."
+      },
+      {
+        "skill": "mobile-android-design",
+        "uso": "Objetivos de 48 dp o más y descripciones accesibles en todo lo gráfico (aria-label = contentDescription). El cordón se calcula con un path y getPointAtLength, que en Compose es PathMeasure. El grano se hace con un shader de ruido, sin nada que exija 3D."
+      }
+    ],
+    "por_que_no_es_ia": "La casa es un par de zapatillas, el objeto del propio deporte, y su anatomía es el juego: los ojales son hitos, el cordón es el progreso compartido y el lazo es el día que corren juntas. A eso se suma una paleta salmón, menta y lavanda con contorno granate, nada de crema con serif, y una lirona careta como posadera en vez del zorrito o gatito de serie."
+  }
+]

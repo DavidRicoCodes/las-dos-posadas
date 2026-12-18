@@ -1,0 +1,40 @@
+# Muestras del tocador
+
+| Especie | id | Base | Sombra | Marca |
+|---|---|---|---|---|
+| gata | crema | #F6E3C3 | #D5BFA7 | #FFF5E3 |
+| gata | tigre | #FFB574 | #DD9A67 | #995743 |
+| gata | gris | #BCADA6 | #A69490 | #FFF5E3 |
+| gata | carey | #C4874D | #AD7548 | #795054 |
+| gata | calcetines | #FFF5E3 | #DDCEC1 | #796069 |
+| gata | siamesa | #FCE0B8 | #DABD9F | #997576 |
+| perra | canela | #EBB574 | #CC9A67 | #FFF5E3 |
+| perra | trufa | #C4874D | #AD7548 | #995743 |
+| perra | nieve | #FFF5E3 | #DDCEC1 | #FFF5E3 |
+| perra | pinto | #F6E3C3 | #D5BFA7 | #795054 |
+| perra | tinta | #96818A | #887079 | #FFF5E3 |
+| perra | nube | #D4C6F0 | #BAA8CC | #997576 |
+| zorra | miel | #FFB574 | #DD9A67 | #FFF5E3 |
+| zorra | fuego | #E99764 | #CB825A | #995743 |
+| zorra | escarcha | #FFF5E3 | #DDCEC1 | #FFF5E3 |
+| zorra | zarza | #C4874D | #AD7548 | #795054 |
+| zorra | moras | #997576 | #8A6669 | #FFF5E3 |
+| zorra | duna | #EBB574 | #CC9A67 | #997576 |
+| mapache | niebla | #B7ACB2 | #A2939A | #FFF5E3 |
+| mapache | avellana | #B79884 | #A28374 | #995743 |
+| mapache | luna | #FFF5E3 | #DDCEC1 | #FFF5E3 |
+| mapache | jaspe | #96818A | #887079 | #795054 |
+| mapache | carbon | #A29288 | #917E78 | #FFF5E3 |
+| mapache | humo | #F6E3C3 | #D5BFA7 | #997576 |
+| panda-roja | cobre | #C4874D | #AD7548 | #FFF5E3 |
+| panda-roja | granada | #AB6247 | #995743 | #995743 |
+| panda-roja | albaricoque | #FFB574 | #DD9A67 | #FFF5E3 |
+| panda-roja | canela | #EBB574 | #CC9A67 | #795054 |
+| panda-roja | cereza | #CB825A | #B27152 | #FFF5E3 |
+| panda-roja | ciruela | #B79884 | #A28374 | #997576 |
+| ardilla | panela | #EBB574 | #CC9A67 | #FFF5E3 |
+| ardilla | ocre | #C4874D | #AD7548 | #995743 |
+| ardilla | ceniza | #B6A69D | #A18E89 | #FFF5E3 |
+| ardilla | nuez | #FFB574 | #DD9A67 | #795054 |
+| ardilla | mora | #997576 | #8A6669 | #FFF5E3 |
+| ardilla | trigo | #F6E3C3 | #D5BFA7 | #997576 |

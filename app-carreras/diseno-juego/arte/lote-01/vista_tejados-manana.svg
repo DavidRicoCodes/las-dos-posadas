@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="vista">
+<rect x="55" y="43" width="86" height="78" rx="0" fill="#CFE4F3" stroke="none"/>
+<path d="M55 71Q97 66 141 72V121H55Z" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="120" cy="59" rx="10" ry="10" fill="#FFF5E3" stroke="none"/>
+<path d="M55 65Q59 58 64 60Q73 48 81 59Q90 57 92 65Z" fill="#FFF5E3" stroke="none"/>
+<path d="M65 103L66 68L83 67Q82 87 84 106Z" fill="#F6E3C3" stroke="#4A2832"/>
+<path d="M62 69L74 51L87 68Q74 70 62 69Z" fill="#D17F60" stroke="#4A2832"/>
+<path d="M70 84V77C70 69 79 69 79 77V84Z" fill="#4A2832" stroke="none"/>
+<path d="M72 81Q74 71 77 81Z" fill="#EBB574" stroke="none"/>
+<path d="M55 99L79 88L103 94L119 80L141 92V121H55Z" fill="#F6E3C3" stroke="none"/>
+<path d="M56 96L79 85L104 94L117 80L140 89V96L117 88L105 101L79 93L56 103Z" fill="#D17F60" stroke="#4A2832"/>
+<rect x="113" y="95" width="7" height="10" rx="0" fill="#4A2832" stroke="none"/>
+<rect x="125" y="94" width="8" height="11" rx="0" fill="#4A2832" stroke="none"/>
+<rect x="76" y="99" width="7" height="9" rx="0" fill="#4A2832" stroke="none"/>
+<path d="M55 110L68 103L97 112L141 102V121H55Z" fill="#D17F60" stroke="none"/>
+<path d="M60 115L70 109L83 115L69 113Z M111 114L130 108L122 114Z" fill="#C4874D" stroke="none"/>
+</g>
+</svg>

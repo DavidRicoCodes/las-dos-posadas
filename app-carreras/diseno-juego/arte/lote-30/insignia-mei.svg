@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<ellipse cx="8" cy="8" rx="7" ry="7" fill="#B5E3CC" stroke="#4A2832"/>
+<path d="M5 11Q2 4 12 4Q13 11 5 11Z" fill="#4A2832" stroke="none"/>
+</g>
+</svg>

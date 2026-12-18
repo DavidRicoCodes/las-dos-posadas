@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" preserveAspectRatio="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<pattern id="flores" width="48" height="48" patternUnits="userSpaceOnUse" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="48" height="48" rx="0" fill="#B5E3CC" stroke="none" />
+<g transform="translate(12 12)">
+<path d="M0 9 Q-2 2 0 -3 L1 -3 Q0 3 2 9Z M0 6 Q-8 6 -8 0 Q-2 0 0 6 M1 4 Q3 -2 8 -2 Q7 4 1 4" fill="#7FB06A" stroke="none" />
+<path d="M0 0 C-5 0 -7 -5 -5 -8 L-2 -6 Q0 -13 2 -6 L5 -8 Q6 -1 0 0" fill="#EE6F87" stroke="none" />
+</g>
+<g transform="translate(36 36)">
+<path d="M0 9 Q-2 2 0 -3 L1 -3 Q0 3 2 9Z M0 6 Q-8 6 -8 0 Q-2 0 0 6 M1 4 Q3 -2 8 -2 Q7 4 1 4" fill="#7FB06A" stroke="none" />
+<path d="M0 0 C-5 0 -7 -5 -5 -8 L-2 -6 Q0 -13 2 -6 L5 -8 Q6 -1 0 0" fill="#FFF5E3" stroke="none" />
+</g>
+<ellipse cx="36" cy="12" rx="1.7" ry="2" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="12" cy="36" rx="2" ry="2" fill="#FFF5E3" stroke="none"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="360" height="280" rx="0" fill="url(#flores)" stroke="none" />
+</svg>

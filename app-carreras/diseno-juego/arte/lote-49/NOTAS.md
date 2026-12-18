@@ -1,0 +1,12 @@
+# Cuatro lugares de la posada
+
+Cuatro maquetas completas de 1080 × 2400. La barra inferior de referencia del 15 se reproduce de y 2148 a 2400 con sus etiquetas, los iconos del 10 y el estado de selección pertinente. En la app conservar la barra nativa existente, su tamaño y sus márgenes de sistema. Almacén vive bajo Tienda. La cabecera de cada cuerpo se adapta al espacio que deja la barra de progreso nativa. Los rótulos van en trazados para revisión visual. Integrar con texto accesible. Precios, saldos, fechas y estadísticas son ejemplos ficticios para la simulación.
+
+## Jugabilidad
+
+- tienda-merceria.svg · El toldo marca el catálogo. La etiqueta de Nicasio filtra prendas de casa compatibles con su deseo. La balda se toca entera por producto, abre la prueba y explica coste total. La compra exige confirmación. Al volver, conservar posición y filtro. Si no hay deseos, sustituir la etiqueta por estilos disponibles.
+- huespedes-registro.svg · Separar habitaciones del recibidor por ubicación escrita. Incluir banco, butacas, espera larga y sillón cuando existan. Nicasio abre su habitación y Vera su visita. La cinta marca la última página leída. «Abrir el álbum» lleva al archivo completo con acceso a las pistas y la residencia. Si el registro queda vacío, la correspondencia sigue accesible.
+- carreras-cuaderno.svg · Acceso permanente a Mis datos en cabecera, con área de toque de al menos 48 dp. La tira semanal muestra distancias, lunes a domingo. Ejemplo de 2,6 y 3,8 km. El sello es personal y requiere marca confirmada. La última ficha lleva a la visita o su postal. Si la distancia se oculta en la vista de la amiga, sustituir las barras por días con salida sin escala de kilómetros y retirar la suma. Lectura alternativa en lista. Estado sin datos y permisos según el lote 40.
+- almacen-cajones.svg · El tirador y la etiqueta abren el cajón. Contar unidades libres y distinguir las colocadas o prestadas. Tocar una pieza para localizarla y probarla, nunca retirarla con ese primer toque. «Localizar un objeto» busca por nombre y habitación. Si nada queda libre, enseñar dónde está cada unidad.
+
+Mantener Atrás, foco y lectura en orden visual. Las baldas pueden pasar a una columna y los campos a dos líneas con letra grande. Para lectores de pantalla, anunciar el estado de cada cajón. Con movimiento reducido, abrirlo directamente. Las fichas de muestra no sustituyen los textos generales del 37.

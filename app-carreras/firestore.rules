@@ -1,0 +1,71 @@
+rules_version = '2';
+
+// Las dos posadas (GDD 19.2). Regla de oro: cada una escribe solo lo suyo; lo de la otra, por el buzón.
+// Quién puede entrar lo dice config/acceso.correos, que David escribe a mano en la consola.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function invitada() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in get(/databases/$(database)/documents/config/acceso).data.correos;
+    }
+    function miembro() {
+      return invitada()
+        && request.auth.uid in get(/databases/$(database)/documents/pairs/main).data.miembros;
+    }
+    function soloCambia(campos) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(campos);
+    }
+
+    // Solo se lee desde la app; se escribe en la consola.
+    match /config/{doc} {
+      allow read: if invitada();
+      allow write: if false;
+    }
+
+    // La pareja: se crea con una, se apunta la segunda y no cabe una tercera.
+    match /pairs/main {
+      allow read: if invitada();
+      allow create: if invitada()
+        && request.resource.data.miembros == [request.auth.uid]
+        && request.resource.data.hucha.botC == 0;
+      allow update: if invitada() && (
+        (soloCambia(['miembros'])
+          && !(request.auth.uid in resource.data.miembros)
+          && resource.data.miembros.size() < 2
+          && request.resource.data.miembros == resource.data.miembros.concat([request.auth.uid]))
+        || (miembro() && soloCambia(['hucha']) && request.resource.data.hucha.botC is int && request.resource.data.hucha.botC >= 0)
+      );
+    }
+
+    match /posadas/{uid} {
+      allow read: if miembro();
+      allow write: if miembro() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if miembro();
+      allow write: if miembro() && request.auth.uid == uid;
+    }
+
+    match /runs/{id} {
+      allow read: if miembro();
+      allow create: if miembro() && request.resource.data.uid == request.auth.uid;
+      allow update: if miembro() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid;
+      allow delete: if miembro() && resource.data.uid == request.auth.uid;
+    }
+
+    // El jardín del lazo es de las dos: lo cambian las dos (la app lo hace en una transacción con la hucha).
+    match /jardin/{doc} {
+      allow read, write: if miembro();
+    }
+
+    // Lo que va de una a otra: lo crea quien lo manda y solo lo marca como aplicado quien lo recibe.
+    match /buzon/{id} {
+      allow read: if miembro() && (resource.data.para == request.auth.uid || resource.data.de == request.auth.uid);
+      allow create: if miembro() && request.resource.data.de == request.auth.uid && request.resource.data.aplicadoEn == null;
+      allow update: if miembro() && resource.data.para == request.auth.uid && soloCambia(['aplicadoEn']);
+    }
+  }
+}

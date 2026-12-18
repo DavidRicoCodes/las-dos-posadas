@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<path d="M81 45l57 19v-5l-57 -19Z M138 45l-57 19v-5l57 -19Z" fill="#B5E3CC" stroke="#4A2832"/>
+<path d="M81 64l57 19v-5l-57 -19Z M138 64l-57 19v-5l57 -19Z" fill="#B5E3CC" stroke="#4A2832"/>
+<path d="M110 45C52 8 57 70 110 49C163 69 168 7 110 45Z" fill="#B5E3CC" stroke="#4A2832"/>
+<rect x="103" y="39" width="14" height="14" rx="5" fill="#B5E3CC" stroke="#4A2832"/>
+</g>
+</svg>

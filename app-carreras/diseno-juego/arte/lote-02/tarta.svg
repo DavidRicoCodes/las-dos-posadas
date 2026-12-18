@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(188 140)">
+<g transform="translate(1 29)">
+<rect x="0" y="0" width="38" height="10" rx="2" fill="#F4A3A0" stroke="#4A2832"/>
+<path d="M1 2H37V6Q28.5 4 26.599999999999998 7Q19.76 10 16.34 5Q5 8 1 6Z" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="translate(5 19)">
+<rect x="0" y="0" width="30" height="10" rx="2" fill="#F4A3A0" stroke="#4A2832"/>
+<path d="M1 2H29V6Q22.5 4 21.0 7Q15.600000000000001 10 12.9 5Q5 8 1 6Z" fill="#FFF5E3" stroke="none"/>
+</g>
+<g transform="translate(10 9)">
+<rect x="0" y="0" width="20" height="10" rx="2" fill="#F4A3A0" stroke="#4A2832"/>
+<path d="M1 2H19V6Q15.0 4 14.0 7Q10.4 10 8.6 5Q5 8 1 6Z" fill="#FFF5E3" stroke="none"/>
+</g>
+<path d="M16 5Q15 1 21 2Q28 0 26 6L21 11Q16 9 16 5Z" fill="#EE6F87" stroke="#4A2832"/>
+<path d="M15 2L20 2L22 0L27 2L22 5Z" fill="#7FB06A" stroke="none"/>
+<ellipse cx="9" cy="26" rx="3" ry="3" fill="#EE6F87" stroke="none"/>
+<ellipse cx="31" cy="26" rx="3" ry="3" fill="#EE6F87" stroke="none"/>
+<ellipse cx="19" cy="36" rx="3" ry="3" fill="#EE6F87" stroke="none"/>
+</g>
+</g>
+</svg>

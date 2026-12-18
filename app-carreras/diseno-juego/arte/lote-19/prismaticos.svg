@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="accesorio">
+<path d="M16 42L25 52H32L40 42" fill="none" stroke="#4A2832"/>
+<rect x="18" y="46" width="20" height="10" rx="3" fill="#414974" stroke="#4A2832"/>
+<rect x="16" y="45" width="9" height="12" rx="3" fill="#6F9FCF" stroke="#4A2832"/>
+<rect x="31" y="45" width="9" height="12" rx="3" fill="#6F9FCF" stroke="#4A2832"/>
+<ellipse cx="20" cy="57" rx="6" ry="4" fill="#CFE4F3" stroke="#4A2832"/>
+<ellipse cx="36" cy="57" rx="6" ry="4" fill="#CFE4F3" stroke="#4A2832"/>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_dulce" width="118" height="108" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="118" height="108" rx="0" fill="#FCDCCF" stroke="none"/>
+<g opacity="0.4">
+<g transform="translate(29 27)">
+<g transform="rotate(17)">
+<path d="M0 17C-6 15 -22 -12 -3 -11Q1 -10 6 -12C24 -10 6 18 0 17" fill="#EE6F87" stroke="none"/>
+<path d="M0 -12Q-5 -19 -12 -17L-7 -12L-14 -7L-3 -8L0 -3L4 -9L12 -7L7 -13L10 -17L2 -14L1 -20L-2 -19Z" fill="#7FB06A" stroke="none"/>
+<ellipse cx="-6" cy="-3" rx="1.2" ry="2" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="6" cy="-2" rx="1.2" ry="2" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="-2" cy="3" rx="1.2" ry="2" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="3" cy="7" rx="1.2" ry="2" fill="#FFF5E3" stroke="none"/>
+</g>
+</g>
+<g transform="translate(88 81)">
+<g transform="rotate(-22)">
+<path d="M0 17C-6 15 -22 -12 -3 -11Q1 -10 6 -12C24 -10 6 18 0 17" fill="#EE6F87" stroke="none"/>
+<path d="M0 -12Q-5 -19 -12 -17L-7 -12L-14 -7L-3 -8L0 -3L4 -9L12 -7L7 -13L10 -17L2 -14L1 -20L-2 -19Z" fill="#7FB06A" stroke="none"/>
+<ellipse cx="-6" cy="-3" rx="1.2" ry="2" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="6" cy="-2" rx="1.2" ry="2" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="-2" cy="3" rx="1.2" ry="2" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="3" cy="7" rx="1.2" ry="2" fill="#FFF5E3" stroke="none"/>
+</g>
+</g>
+</g>
+</pattern>
+</svg>

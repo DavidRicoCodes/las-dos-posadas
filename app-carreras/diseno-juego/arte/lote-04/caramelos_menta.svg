@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(80 92)">
+<ellipse cx="17" cy="16" rx="15" ry="8" fill="#414974" stroke="#4A2832"/>
+<g transform="translate(9 12)">
+<g transform="rotate(-8)">
+<ellipse cx="0" cy="0" rx="7" ry="7" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M-6 0L-3 -5L4 4L1 6ZM0 -6L5 -3L6 2Z" fill="#B5E3CC" stroke="none"/>
+</g>
+</g>
+<g transform="translate(24 9)">
+<g transform="rotate(37)">
+<ellipse cx="0" cy="0" rx="7" ry="7" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M-6 0L-3 -5L4 4L1 6ZM0 -6L5 -3L6 2Z" fill="#B5E3CC" stroke="none"/>
+</g>
+</g>
+<g transform="translate(19 18)">
+<g transform="rotate(-64)">
+<ellipse cx="0" cy="0" rx="7" ry="7" fill="#FFF5E3" stroke="#4A2832"/>
+<path d="M-6 0L-3 -5L4 4L1 6ZM0 -6L5 -3L6 2Z" fill="#B5E3CC" stroke="none"/>
+</g>
+</g>
+<path d="M2 16Q14 23 34 16L32 32Q17 40 4 32Z" fill="#6F9FCF" stroke="#4A2832"/>
+<path d="M4 21Q18 28 32 21L31 27Q17 33 5 27Z" fill="#B5E3CC" stroke="none"/>
+</g>
+</g>
+</svg>

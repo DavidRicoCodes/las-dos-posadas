@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(36 0)">
+<g opacity="0.12">
+<ellipse cx="24" cy="108" rx="22" ry="4" fill="#4A2832" stroke="none"/>
+</g>
+<path d="M6 84V40H11V84ZM37 84V40H42V84Z" fill="#C4874D" stroke="#4A2832"/>
+<path d="M2 42L24 24L46 42V47H2Z" fill="#EE6F87" stroke="#4A2832"/>
+<path d="M6 56H42M20 56V67" fill="none" stroke="#4A2832"/>
+<path d="M13 65H28L26 78H16Z" fill="#EBB574" stroke="#4A2832"/>
+<path d="M3 83Q25 89 45 83V103Q24 112 3 103Z" fill="#CFE4F3" stroke="#4A2832"/>
+<path d="M4 94Q21 99 44 94M15 95V106M33 95V106M23 90V96" fill="none" stroke="#4A2832"/>
+<ellipse cx="24" cy="84" rx="22" ry="7" fill="#D4C6F0" stroke="#4A2832"/>
+<ellipse cx="24" cy="84" rx="17" ry="4" fill="#6F9FCF" stroke="none"/>
+<ellipse cx="32" cy="83" rx="5" ry="3" fill="#EBB574" stroke="#4A2832"/>
+<path d="M34.8 71.1L35.7 74.3L38.9 75.2L36.2 77.1L36.3 80.4L33.6 78.4L30.5 79.6L31.6 76.4L29.5 73.8L32.9 73.8Z" fill="#FCE0B8" stroke="none"/>
+</g>
+</g>
+</svg>

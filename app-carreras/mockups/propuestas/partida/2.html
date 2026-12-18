@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las islas de pasaderas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Gluten:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --agua: #2E7A80;
+    --agua-osc: #22626A;
+    --agua-luz: #4F9C9A;
+    --espuma: #BFE6D7;
+    --berenjena: #33203B;
+    --berenjena-2: #4A3054;
+    --crema: #FFF2DC;
+    --limon: #F7D44C;
+    --limon-osc: #C99E1E;
+    --mei: #EFA391;
+    --cris: #A9C3E0;
+    --lazo: #F7D44C;
+    --display: "Gluten", "Bricolage Grotesque", system-ui, sans-serif;
+    --texto: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100dvh; overflow-x: hidden;
+    font-family: var(--texto); color: var(--crema);
+    background: var(--agua);
+  }
+  ::selection { background: var(--limon); color: var(--berenjena); }
+  :focus-visible { outline: 3px solid var(--limon); outline-offset: 3px; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+  .app { position: relative; min-height: 100dvh; display: flex; flex-direction: column; }
+
+  /* ---------- HUD superior ---------- */
+  .hud { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px 14px 0; }
+  .pieza {
+    background: var(--berenjena); border-radius: 16px;
+    box-shadow: 0 4px 0 #1E1224, 0 8px 14px rgba(20,40,45,.35);
+  }
+  .botijo { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; min-height: 52px; }
+  .botijo svg { width: 36px; height: 40px; }
+  .botijo b { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; color: var(--limon); }
+  .botijo span { display: block; font-size: 12px; color: #E9D3C0; line-height: 1.1; }
+  .ruta { padding: 8px 12px 9px; min-width: 186px; }
+  .ruta h2 { font-family: var(--display); font-weight: 600; font-size: 17px; line-height: 1.1; color: var(--crema); }
+  .ruta p { font-size: 13px; color: #E9D3C0; margin-top: 2px; }
+  .ruta .fila { display: flex; gap: 2px; margin-top: 6px; }
+  .ruta .fila i { flex: 1; height: 7px; border-radius: 2px; background: rgba(255,242,220,.16); }
+  .ruta .fila i.m { background: var(--mei); }
+  .ruta .fila i.c { background: var(--cris); }
+  .ruta .fila i.l { background: var(--lazo); }
+  .ruta .fila i.v { background: #CFC2B3; }
+
+  /* ---------- Diorama ---------- */
+  .mundo { position: relative; flex: 1; min-height: 430px; margin-top: -6px; }
+  #dio { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .bocadillo {
+    position: absolute; z-index: 3; left: 8px; top: 61%;
+    display: flex; align-items: center; gap: 8px;
+    min-height: 48px; padding: 8px 12px 8px 8px; max-width: 172px;
+    background: var(--crema); color: var(--berenjena);
+    border-radius: 16px 16px 4px 16px; text-align: left;
+    font-size: 14px; line-height: 1.2; font-weight: 500;
+    box-shadow: 0 4px 0 #C9B597, 0 10px 18px rgba(20,40,45,.3);
+    animation: flota 2.8s ease-in-out infinite;
+  }
+  .bocadillo .ini { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--cris); font-family: var(--display); font-weight: 800; font-size: 17px; color: var(--berenjena); }
+  .bocadillo[hidden] { display: none; }
+  @keyframes flota { 50% { transform: translateY(-5px); } }
+  .aviso {
+    position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%);
+    width: max-content; max-width: calc(100% - 28px);
+    padding: 10px 14px; border-radius: 14px; background: var(--berenjena); color: var(--crema);
+    font-size: 14px; line-height: 1.3; text-align: center;
+    box-shadow: 0 4px 0 #1E1224;
+    opacity: 0; transition: opacity .3s;
+  }
+  .aviso.ver { opacity: 1; }
+  .aviso b { color: var(--limon); font-weight: 700; }
+
+  /* ---------- Panel inferior ---------- */
+  .panel {
+    position: relative; z-index: 2;
+    background: var(--berenjena);
+    border-radius: 26px 26px 0 0;
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 0 rgba(30,18,36,.35);
+  }
+  .diario { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 4px 12px; border-bottom: 1.5px dashed rgba(255,242,220,.22); }
+  .diario .dos { display: flex; flex: none; }
+  .diario .dos span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--berenjena); border: 2px solid var(--berenjena); }
+  .diario .dos span + span { margin-left: -9px; }
+  .diario p { font-size: 14px; line-height: 1.3; color: #EBDACB; }
+  .diario p b { color: var(--crema); font-weight: 700; }
+  .diario .plano { flex: none; margin-left: auto; text-align: center; font-size: 12px; line-height: 1.1; color: var(--limon); }
+  .diario .plano svg { display: block; width: 34px; height: 26px; margin: 0 auto 2px; }
+
+  .obras h2 { font-family: var(--display); font-weight: 600; font-size: 18px; margin: 12px 4px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  .obras h2 small { font-family: var(--texto); font-weight: 500; font-size: 13px; color: #D9C4B2; }
+  .catalogo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pieza-obra {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+    min-height: 84px; padding: 6px 4px 7px; border-radius: 14px;
+    background: var(--berenjena-2);
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,.22);
+    font-size: 13px; line-height: 1.1;
+  }
+  .pieza-obra svg { width: 46px; height: 40px; }
+  .pieza-obra .precio { display: flex; align-items: center; gap: 3px; color: var(--limon); font-weight: 700; }
+  .pieza-obra .precio svg { width: 11px; height: 11px; }
+  .pieza-obra.bloq { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(247,212,76,.5); }
+  .pieza-obra.bloq .precio { color: var(--crema); font-weight: 500; }
+  .pieza-obra:active { transform: translateY(2px); }
+
+  .acciones { display: grid; grid-template-columns: 64px 1fr; gap: 10px; margin-top: 14px; }
+  .buzon { min-height: 64px; border-radius: 18px; background: var(--berenjena-2); display: grid; place-items: center; position: relative; box-shadow: inset 0 -3px 0 rgba(0,0,0,.22); }
+  .buzon svg { width: 34px; height: 34px; }
+  .buzon .punto { position: absolute; top: 9px; right: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--mei); border: 2px solid var(--berenjena-2); }
+  .correr {
+    min-height: 64px; border-radius: 18px;
+    background: var(--limon); color: var(--berenjena);
+    font-family: var(--display); font-weight: 800; font-size: 25px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 5px 0 var(--limon-osc);
+    transition: transform .1s, box-shadow .1s;
+  }
+  .correr svg { width: 30px; height: 30px; }
+  .correr:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--limon-osc); }
+
+  @media (max-height: 820px) {
+    .mundo { min-height: 380px; }
+    .pieza-obra { min-height: 76px; }
+    .pieza-obra svg { height: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hud">
+    <div class="pieza botijo" aria-label="Botijo común: 240 monedas">
+      <svg viewBox="0 0 36 40" aria-hidden="true">
+        <path d="M18 4c-2 0-3 1-3 2.5V9c-6 1.6-10 6.6-10 13.4C5 31 10.6 37 18 37s13-6 13-14.6C31 15.6 27 10.6 21 9V6.5C21 5 20 4 18 4z" fill="#D98B5F"/>
+        <path d="M18 37c-7.4 0-13-6-13-14.6 0-1.3.1-2.5.4-3.7 2.2 7.6 7 12.3 12.6 12.3s10.4-4.7 12.6-12.3c.3 1.2.4 2.4.4 3.7C31 31 25.4 37 18 37z" fill="#B96C45"/>
+        <path d="M26 12c3-3 6-3 7 0" fill="none" stroke="#B96C45" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M31 11.5l2.5-4" stroke="#D98B5F" stroke-width="3" stroke-linecap="round"/>
+        <path d="M9 21c2 2 5 3 9 3s7-1 9-3" fill="none" stroke="#FFF2DC" stroke-width="1.4" stroke-dasharray="1.5 2.5" stroke-linecap="round"/>
+        <ellipse cx="13" cy="16" rx="2" ry="3.2" fill="#F0B58E"/>
+      </svg>
+      <div><b id="monedas">240</b><span>en el botijo</span></div>
+    </div>
+    <div class="pieza ruta">
+      <h2>Pasaderas al Soto</h2>
+      <p><span id="km">23</span> de 40, una por kilómetro</p>
+      <div class="fila" id="fila" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <section class="mundo" aria-label="Las islas">
+    <svg id="dio" viewBox="14 28 370 462" preserveAspectRatio="xMidYMid meet" role="img"
+         aria-label="Tres islas sobre el agua. Arriba a la izquierda la isla de Mei, con su casa madrileña y un madroño. Arriba a la derecha la isla de Cristina, con un carmen blanco, un ciprés y un granado. En medio, la isla de Murcia con la barraca, dos limoneros y una acequia. Desde Murcia sale un camino de pasaderas por el agua hacia el Soto, que sigue entre la bruma. Limoncita está en la pasadera 23."></svg>
+    <button class="bocadillo" id="bocadillo" type="button" aria-label="Cristina ha vuelto de correr. Toca para verlo.">
+      <span class="ini" aria-hidden="true">C</span>
+      <span>Cristina ha vuelto de correr. Toca para verlo</span>
+    </button>
+    <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel">
+    <div class="diario">
+      <div class="dos" aria-hidden="true"><span style="background:var(--mei)">M</span><span style="background:var(--cris)">C</span></div>
+      <p><b>Jueves, lazo.</b> Mei 2,0 km y Cristina 2,6 km el mismo día: pasaderas doradas y un plano nuevo.</p>
+      <div class="plano" aria-label="Planos de la noria: 1 de 3">
+        <svg viewBox="0 0 34 26" aria-hidden="true"><rect x="2" y="2" width="30" height="22" rx="3" fill="#2E4E7A"/><circle cx="17" cy="13" r="7" fill="none" stroke="#BFE6D7" stroke-width="1.4"/><path d="M17 6v14M10 13h14M12 8l10 10M22 8L12 18" stroke="#BFE6D7" stroke-width="1"/><path d="M2 20l6-6" stroke="#F7D44C" stroke-width="2"/></svg>
+        1/3
+      </div>
+    </div>
+
+    <div class="obras">
+      <h2>Construir <small>con el botijo común</small></h2>
+      <div class="catalogo">
+        <button class="pieza-obra" aria-label="Banco de azulejo, 30 monedas">
+          <svg viewBox="0 0 46 40" aria-hidden="true"><path d="M6 24l17-8 17 8-17 8z" fill="#E7D7BE"/><path d="M6 24v5l17 8v-5z" fill="#3D7BB8"/><path d="M23 32v5l17-8v-5z" fill="#2F5F92"/><path d="M10 25l3 1.5M15 27.5l3 1.5" stroke="#FFF2DC" stroke-width="1.4"/><path d="M12 17v8M34 17v8" stroke="#8A5334" stroke-width="2.2"/><path d="M10 16l14-6 13 6" fill="none" stroke="#A8683F" stroke-width="3" stroke-linejoin="round"/></svg>
+          Banco<span class="precio"><svg viewBox="0 0 11 11"><circle cx="5.5" cy="5.5" r="5" fill="#F7D44C"/><circle cx="5.5" cy="5.5" r="2.6" fill="none" stroke="#C99E1E" stroke-width="1.2"/></svg>30</span>
+        </button>
+        <button class="pieza-obra" aria-label="Farolillo, 60 monedas">
+          <svg viewBox="0 0 46 40" aria-hidden="true"><path d="M23 4v6" stroke="#5A4A3A" stroke-width="2"/><path d="M15 12h16l-2 16H17z" fill="#F7D44C"/><path d="M15 12h16l-2 16H17z" fill="none" stroke="#C9653F" stroke-width="2" stroke-linejoin="round"/><path d="M23 12v16M15.6 18h14.8M16.6 24h12.8" stroke="#C9653F" stroke-width="1.3"/><path d="M19 28h8v4h-8z" fill="#C9653F"/><ellipse cx="23" cy="36" rx="9" ry="2" fill="#1E1224" opacity=".35"/></svg>
+          Farolillo<span class="precio"><svg viewBox="0 0 11 11"><circle cx="5.5" cy="5.5" r="5" fill="#F7D44C"/><circle cx="5.5" cy="5.5" r="2.6" fill="none" stroke="#C99E1E" stroke-width="1.2"/></svg>60</span>
+        </button>
+        <button class="pieza-obra" aria-label="Palomar, 120 monedas">
+          <svg viewBox="0 0 46 40" aria-hidden="true"><path d="M23 33V16" stroke="#8A5334" stroke-width="2.4"/><path d="M13 12l10-5 10 5v8l-10 5-10-5z" fill="#FFF8EC"/><path d="M23 17l10-5v8l-10 5z" fill="#E6D8C2"/><path d="M11 12l12-7 12 7-12 6z" fill="#C9653F"/><circle cx="18" cy="16.5" r="1.8" fill="#33203B"/><circle cx="28" cy="16.5" r="1.8" fill="#33203B"/><path d="M30 6c2-1.6 4.6-1.4 5.6.6-1.4-.4-2.6 0-3.4.8" fill="#EFEFF4"/></svg>
+          Palomar<span class="precio"><svg viewBox="0 0 11 11"><circle cx="5.5" cy="5.5" r="5" fill="#F7D44C"/><circle cx="5.5" cy="5.5" r="2.6" fill="none" stroke="#C99E1E" stroke-width="1.2"/></svg>120</span>
+        </button>
+        <button class="pieza-obra bloq" aria-label="Noria de la huerta: se construye con 3 planos de lazo; tenéis 1">
+          <svg viewBox="0 0 46 40" aria-hidden="true"><circle cx="23" cy="19" r="13" fill="none" stroke="#BFE6D7" stroke-width="2.4"/><circle cx="23" cy="19" r="3" fill="#BFE6D7"/><path d="M23 6v26M10 19h26M14 10l18 18M32 10L14 28" stroke="#BFE6D7" stroke-width="1.4"/><path d="M8 34h30" stroke="#4F9C9A" stroke-width="3" stroke-linecap="round"/></svg>
+          Noria<span class="precio">plano 1/3</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="acciones">
+      <button class="buzon" aria-label="Buzón: una notita nueva de Mei">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 13c0-4 3-7 7-7h10c4 0 7 3 7 7v13H6z" fill="#EFA391"/><path d="M6 13c0-4 3-7 7-7s7 3 7 7v13H6z" fill="#D9806C"/><path d="M9 15h8" stroke="#33203B" stroke-width="2" stroke-linecap="round"/><path d="M17 26v6" stroke="#A8683F" stroke-width="3"/><path d="M24 10v-6h5v3h-5" fill="#F7D44C" stroke="#F7D44C" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="punto" aria-hidden="true"></span>
+      </button>
+      <button class="correr" type="button">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 20c0-2 1-3 3-3.5l5-1.5 3-6c.6-1.2 2-1.6 3.2-.8l1.4 1c1 .7 1.3 2 .6 3l-1 1.6 5 2.2c2 .9 2.8 2.4 2.8 4.2V22H5z" fill="#33203B"/><path d="M5 22h23v2.4c0 .9-.7 1.6-1.6 1.6H6.6C5.7 26 5 25.3 5 24.4z" fill="#FFF2DC"/><path d="M14 15l2 1.5M15.6 12.8l2 1.5" stroke="#F7D44C" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Salir a correr
+      </button>
+    </div>
+  </section>
+</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const dio = document.getElementById('dio');
+
+/* ---------- Geometría isométrica ---------- */
+const TW = 18, TH = 9, DEP = 16;
+const poly = (pts, fill, extra = '') => `<polygon points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${fill}" ${extra}/>`;
+function P(o, a, b, c = 0) { return [o[0] + (a - b) * TW, o[1] + (a + b) * TH - c]; }
+
+function isla(o, celdas, pal, opt = {}) {
+  const set = new Set(celdas.map(c => c.join(',')));
+  const orden = [...celdas].sort((p, q) => (p[0] + p[1]) - (q[0] + q[1]));
+  let s = '';
+  // sombra en el agua
+  orden.forEach(([a, b]) => {
+    const t = P(o, a, b), r = P(o, a + 1, b), bo = P(o, a + 1, b + 1), l = P(o, a, b + 1);
+    s += poly([t, r, bo, l].map(p => [p[0] + 6, p[1] + DEP + 8]), 'rgba(20,60,66,.35)');
+  });
+  orden.forEach(([a, b]) => {
+    const t = P(o, a, b), r = P(o, a + 1, b), bo = P(o, a + 1, b + 1), l = P(o, a, b + 1);
+    const dn = p => [p[0], p[1] + DEP];
+    if (!set.has(`${a},${b + 1}`)) {
+      s += poly([l, bo, dn(bo), dn(l)], pal.tierra);
+      s += poly([l, bo, [bo[0], bo[1] + 4], [l[0], l[1] + 4]], pal.borde);
+      s += `<path d="M${l[0]} ${l[1] + 10}L${bo[0]} ${bo[1] + 10}" stroke="${pal.veta}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    }
+    if (!set.has(`${a + 1},${b}`)) {
+      s += poly([bo, r, dn(r), dn(bo)], pal.tierraOsc);
+      s += poly([bo, r, [r[0], r[1] + 4], [bo[0], bo[1] + 4]], pal.bordeOsc);
+    }
+    const alt = (a + b) % 2 ? pal.cesped : pal.cesped2;
+    s += poly([t, r, bo, l], alt, opt.fantasma ? 'stroke="rgba(255,242,220,.7)" stroke-width="1.2" stroke-dasharray="3 3"' : '');
+  });
+  return s;
+}
+
+function caja(o, a0, b0, w, d, h, col) {
+  const A = [P(o, a0 + w, b0), P(o, a0 + w, b0 + d)];
+  const fB = [P(o, a0, b0 + d), P(o, a0 + w, b0 + d), P(o, a0 + w, b0 + d, h), P(o, a0, b0 + d, h)];
+  const fA = [P(o, a0 + w, b0), P(o, a0 + w, b0 + d), P(o, a0 + w, b0 + d, h), P(o, a0 + w, b0, h)];
+  const top = [P(o, a0, b0, h), P(o, a0 + w, b0, h), P(o, a0 + w, b0 + d, h), P(o, a0, b0 + d, h)];
+  return poly(fB, col.frente) + poly(fA, col.lado) + (col.techoPlano ? poly(top, col.techoPlano) : '');
+}
+function tejado(o, a0, b0, w, d, h, rh, col, vuelo = .12) {
+  const a1 = a0 - vuelo, a2 = a0 + w + vuelo, bm = b0 + d / 2;
+  const back = [P(o, a1, b0 - vuelo, h), P(o, a2, b0 - vuelo, h), P(o, a2, bm, h + rh), P(o, a1, bm, h + rh)];
+  const front = [P(o, a1, b0 + d + vuelo, h - 2), P(o, a2, b0 + d + vuelo, h - 2), P(o, a2, bm, h + rh), P(o, a1, bm, h + rh)];
+  const hast = [P(o, a0 + w, b0, h), P(o, a0 + w, b0 + d, h), P(o, a0 + w, bm, h + rh)];
+  return poly(back, col.atras) + poly(hast, col.hastial) + poly(front, col.tejado);
+}
+// rectángulo pintado sobre la cara frontal (b = b0+d) o lateral (a = a0+w)
+function ventanaB(o, a, b, w, z0, z1, fill) { return poly([P(o, a, b, z0), P(o, a + w, b, z0), P(o, a + w, b, z1), P(o, a, b, z1)], fill); }
+function ventanaA(o, a, b, d, z0, z1, fill) { return poly([P(o, a, b, z0), P(o, a, b + d, z0), P(o, a, b + d, z1), P(o, a, b, z1)], fill); }
+
+function arbol(x, y, copa, fruta, r = 13) {
+  let s = `<ellipse cx="${x + 3}" cy="${y + 2}" rx="${r * .8}" ry="${r * .35}" fill="rgba(30,60,30,.28)"/>`;
+  s += `<path d="M${x} ${y}v-${r * .9}" stroke="#8A5334" stroke-width="3.4" stroke-linecap="round"/>`;
+  const cy = y - r * 1.5;
+  s += `<circle cx="${x - r * .45}" cy="${cy + 2}" r="${r * .72}" fill="${copa[1]}"/>`;
+  s += `<circle cx="${x + r * .45}" cy="${cy + 3}" r="${r * .7}" fill="${copa[1]}"/>`;
+  s += `<circle cx="${x}" cy="${cy - r * .3}" r="${r * .78}" fill="${copa[0]}"/>`;
+  s += `<circle cx="${x - r * .3}" cy="${cy - r * .55}" r="${r * .28}" fill="${copa[2]}" opacity=".9"/>`;
+  if (fruta) fruta.forEach(([dx, dy]) => s += `<circle cx="${x + dx * r}" cy="${cy + dy * r}" r="${r * .17}" fill="${fruta.color}"/>`);
+  return s;
+}
+function flor(x, y, c) {
+  return `<path d="M${x} ${y}v-6" stroke="#4E8B3A" stroke-width="1.4"/><circle cx="${x - 2}" cy="${y - 7}" r="2" fill="${c}"/><circle cx="${x + 2}" cy="${y - 7}" r="2" fill="${c}"/><circle cx="${x}" cy="${y - 9}" r="2" fill="${c}"/><circle cx="${x}" cy="${y - 5.4}" r="2" fill="${c}"/><circle cx="${x}" cy="${y - 7}" r="1.3" fill="#F7D44C"/>`;
+}
+
+const PAL = { cesped: '#94C463', cesped2: '#88B957', borde: '#5E9440', bordeOsc: '#4C7D36', tierra: '#B87A4B', tierraOsc: '#93603A', veta: '#8A5334' };
+const PAL_F = { cesped: 'rgba(255,242,220,.12)', cesped2: 'rgba(255,242,220,.08)', borde: 'rgba(255,242,220,.12)', bordeOsc: 'rgba(255,242,220,.08)', tierra: 'rgba(255,242,220,.07)', tierraOsc: 'rgba(255,242,220,.05)', veta: 'transparent' };
+
+/* ---------- Composición ---------- */
+const OM = [195, 186], OMei = [98, 62], OC = [292, 70], OS = [86, 372];
+const celdasMurcia = []; for (let a = 0; a < 5; a++) for (let b = 0; b < 5; b++) if (!['0,4', '4,0', '4,4'].includes(`${a},${b}`)) celdasMurcia.push([a, b]);
+const celdasMei = [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2]];
+const celdasCris = [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[1,2],[2,2]];
+const celdasSoto = [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]];
+
+let s = '';
+// ondas del agua
+for (let i = 0; i < 26; i++) {
+  const x = (i * 97) % 380 + 6, y = (i * 53) % 480 + 12;
+  s += `<path class="onda" d="M${x} ${y}q5 -4 10 0t10 0" fill="none" stroke="#4F9C9A" stroke-width="1.6" stroke-linecap="round"/>`;
+}
+
+// puentes de tablas (ya construidos)
+function puente(x1, y1, x2, y2) {
+  let p = `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#6E4428" stroke-width="11" stroke-linecap="round"/>`;
+  p += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#B8834F" stroke-width="8" stroke-dasharray="5 2"/>`;
+  return p;
+}
+s += puente(150, 112, 172, 204);
+s += puente(276, 124, 246, 212);
+
+// el Soto, todavía entre la bruma
+s += `<g opacity=".95">${isla(OS, celdasSoto, PAL_F, { fantasma: true })}</g>`;
+[[64, 418], [90, 408], [112, 424]].forEach(([x, y], i) => {
+  s += `<path d="M${x} ${y}c-5-10-4-26 0-32 4 6 5 22 0 32z" fill="rgba(255,242,220,.22)"/>`;
+});
+s += `<g class="bruma"><ellipse cx="72" cy="424" rx="44" ry="13" fill="rgba(255,242,220,.2)"/><ellipse cx="116" cy="412" rx="30" ry="10" fill="rgba(255,242,220,.16)"/></g>`;
+s += `<text x="88" y="456" text-anchor="middle" font-family="Gluten" font-weight="600" font-size="15" fill="#FFF2DC">el Soto</text>`;
+s += `<text x="88" y="472" text-anchor="middle" font-family="Bricolage Grotesque" font-size="12" fill="#D6EEE4">se abre a los 40 km</text>`;
+
+// islas
+s += isla(OMei, celdasMei, PAL);
+s += isla(OC, celdasCris, PAL);
+s += isla(OM, celdasMurcia, PAL);
+
+// acequia en la isla de Murcia
+s += poly([P(OM, 0, 3.35), P(OM, 4, 3.35), P(OM, 4, 3.75), P(OM, 0, 3.75)], '#4F9C9A');
+s += poly([P(OM, 0, 3.35), P(OM, 4, 3.35), P(OM, 4, 3.45), P(OM, 0, 3.45)], '#BFE6D7');
+s += poly([P(OM, 1.4, 3.2, 1), P(OM, 1.8, 3.2, 1), P(OM, 1.8, 3.9, 1), P(OM, 1.4, 3.9, 1)], '#B8834F');
+
+// huecos para construir (casillas libres)
+function hueco(o, a, b) {
+  const pts = [P(o, a + .12, b + .12), P(o, a + .88, b + .12), P(o, a + .88, b + .88), P(o, a + .12, b + .88)];
+  const c = P(o, a + .5, b + .5);
+  return poly(pts, 'rgba(255,242,220,.18)', 'stroke="#FFF2DC" stroke-width="1.3" stroke-dasharray="3 2.5"') +
+    `<path d="M${c[0] - 4} ${c[1]}h8M${c[0]} ${c[1] - 4}v8" stroke="#FFF2DC" stroke-width="1.8" stroke-linecap="round"/>`;
+}
+s += hueco(OM, 0, 2) + hueco(OM, 3, 3);
+
+// --- Isla de Mei (Madrid): fachada salmón, contraventanas verdes, pizarra
+s += caja(OMei, .25, .2, 1.5, 1.1, 24, { frente: '#F2A48B', lado: '#D98A72' });
+for (let i = 0; i < 2; i++) {
+  s += ventanaB(OMei, .45 + i * .7, 1.3, .32, 8, 18, '#3F8C6A');
+  s += ventanaB(OMei, .5 + i * .7, 1.3, .22, 9, 17, '#33203B');
+  s += ventanaB(OMei, .4 + i * .7, 1.3, .42, 7, 8.4, '#33203B');
+}
+s += ventanaA(OMei, 1.75, .45, .55, 0, 14, '#7A4A2E');
+s += tejado(OMei, .25, .2, 1.5, 1.1, 24, 13, { tejado: '#6C7A96', atras: '#55617A', hastial: '#E3957D' });
+{ const c = P(OMei, 1.4, .45, 37); s += `<rect x="${c[0] - 3}" y="${c[1] - 10}" width="6" height="12" fill="#8E5A48"/><rect x="${c[0] - 4}" y="${c[1] - 12}" width="8" height="3" fill="#55617A"/>`;
+  s += `<g class="humo"><circle cx="${c[0] + 2}" cy="${c[1] - 18}" r="3" fill="#FFF2DC" opacity=".7"/><circle cx="${c[0] + 6}" cy="${c[1] - 25}" r="2.2" fill="#FFF2DC" opacity=".5"/></g>`; }
+{ const c = P(OMei, 2.55, .5); s += arbol(c[0], c[1], ['#3F7F4A', '#2F6639', '#5E9A5A'], Object.assign([[-.4, .1], [.3, -.2], [.1, .4], [.6, .3], [-.1, -.6]], { color: '#E0503A' }), 12); }
+{ const c = P(OMei, .9, 2.4); s += flor(c[0], c[1], '#EFA391'); }
+{ const c = P(OMei, 1.4, 2.6); s += flor(c[0], c[1], '#F6C1B2'); }
+{ const c = P(OMei, .4, 2.6); s += flor(c[0], c[1], '#EFA391'); }
+{ const c = P(OMei, 1.2, 1.9); s += `<text x="${c[0] - 30}" y="${c[1] + 40}" font-family="Gluten" font-weight="600" font-size="14" fill="#FFF2DC">Mei, Madrid</text>`; }
+
+// --- Isla de Cristina (Granada): carmen blanco, ciprés, granado
+s += caja(OC, .3, .3, 1.4, 1.2, 20, { frente: '#FFF8EC', lado: '#E8DCC8' });
+s += ventanaB(OC, .5, 1.5, .4, 0, 13, '#6E4428');
+s += poly([P(OC, .5, 1.5, 13), P(OC, .9, 1.5, 13), P(OC, .7, 1.5, 17)], '#6E4428');
+s += ventanaB(OC, 1.15, 1.5, .3, 8, 15, '#3A6E9E');
+s += ventanaA(OC, 1.7, .55, .3, 9, 15, '#3A6E9E');
+s += ventanaA(OC, 1.7, 1.0, .3, 9, 15, '#3A6E9E');
+s += tejado(OC, .3, .3, 1.4, 1.2, 20, 7, { tejado: '#C9653F', atras: '#A8512F', hastial: '#F1E6D3' });
+// mirador
+s += caja(OC, .3, .3, .55, .55, 34, { frente: '#FFF8EC', lado: '#E8DCC8' });
+s += ventanaB(OC, .42, .85, .3, 23, 30, '#3A6E9E');
+s += tejado(OC, .3, .3, .55, .55, 34, 6, { tejado: '#C9653F', atras: '#A8512F', hastial: '#F1E6D3' }, .08);
+{ const c = P(OC, 2.6, .5); s += `<ellipse cx="${c[0] + 3}" cy="${c[1] + 2}" rx="6" ry="3" fill="rgba(30,60,30,.28)"/><path d="M${c[0]} ${c[1]}c-8-10-7-34 0-46 7 12 8 36 0 46z" fill="#2F5E3B"/><path d="M${c[0]} ${c[1] - 6}c-3-10-3-28 0-36" stroke="#3F7F4A" stroke-width="2" fill="none"/>`; }
+{ const c = P(OC, 2.5, 1.9); s += arbol(c[0], c[1], ['#5E9A4A', '#477D38', '#7BB866'], Object.assign([[-.45, 0], [.35, -.3], [.2, .35], [-.1, -.55]], { color: '#D2384E' }), 12); }
+{ const c = P(OC, 1.6, 2.5); s += flor(c[0], c[1], '#A9C3E0'); }
+{ const c = P(OC, 2.1, 2.8); s += flor(c[0], c[1], '#C9DAEE'); }
+s += `<g id="nueva" opacity="0">${(() => { const c = P(OC, 1.2, 2.75); return flor(c[0], c[1], '#FFFFFF') + `<circle cx="${c[0]}" cy="${c[1] - 7}" r="1.3" fill="#F7D44C"/>`; })()}</g>`;
+{ const c = P(OC, 1.3, 2.2); s += `<text x="384" y="${c[1] + 44}" text-anchor="end" font-family="Gluten" font-weight="600" font-size="14" fill="#FFF2DC">Cristina, Granada</text>`; }
+
+// --- Isla de Murcia: barraca, limoneros, abubilla
+s += caja(OM, 1, .9, 1.7, 1.1, 14, { frente: '#FFF8EC', lado: '#EADFCB' });
+s += ventanaB(OM, 1.7, 2, .35, 0, 11, '#3A6E9E');
+s += ventanaB(OM, 1.2, 2, .25, 5, 10, '#33203B');
+s += ventanaB(OM, 2.3, 2, .25, 5, 10, '#33203B');
+s += tejado(OM, 1, .9, 1.7, 1.1, 14, 26, { tejado: '#D9B35A', atras: '#B98F3A', hastial: '#C9A24A' }, .2);
+// paja: líneas del tejado
+for (let i = 1; i < 6; i++) { const a = P(OM, 1 + i * .28, 2.1, 12), b = P(OM, 1 + i * .28, 1.45, 40); s += `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#B98F3A" stroke-width="1"/>`; }
+{ const a = P(OM, 2.7, 1.45, 40); s += `<path d="M${a[0]} ${a[1] - 1}v-7M${a[0] - 3} ${a[1] - 5}h6" stroke="#33203B" stroke-width="1.6"/>`; }
+// abubilla en la cumbrera
+{ const a = P(OM, 1.4, 1.45, 41); s += `<g transform="translate(${a[0]} ${a[1]})"><ellipse cx="0" cy="-4" rx="5.5" ry="3.6" fill="#E8A27A"/><path d="M-1 -4h7l-1 2.4H-1z" fill="#33203B"/><path d="M0 -3.4h5M0 -2.2h4" stroke="#FFF8EC" stroke-width=".8"/><circle cx="-4.6" cy="-6.6" r="2.6" fill="#E8A27A"/><path d="M-7 -7.4l-5 1.2" stroke="#33203B" stroke-width="1"/><path d="M-6.4 -8.6l-2-4M-4.6 -9.2l-.4-5M-2.8 -8.8l1.4-4.4M-1.6 -7.8l3-3" stroke="#E8A27A" stroke-width="1.8" stroke-linecap="round"/><path d="M-8.4 -12.6l-.3-.6M-5 -14.2v-.6M-1.4 -13.2l.3-.6M1.4 -10.8l.5-.4" stroke="#33203B" stroke-width="1.4" stroke-linecap="round"/><circle cx="-5.2" cy="-7" r=".7" fill="#33203B"/></g>`; }
+{ const c = P(OM, 3.5, .9); s += arbol(c[0], c[1], ['#3F7F4A', '#2F6639', '#5E9A5A'], Object.assign([[-.5, .1], [.35, -.15], [.1, .45], [.6, .35], [-.2, -.5]], { color: '#F7D44C' }), 12); }
+{ const c = P(OM, 3.55, 2.3); s += arbol(c[0], c[1], ['#3F7F4A', '#2F6639', '#5E9A5A'], Object.assign([[-.4, .2], [.4, -.1], [0, .5], [-.15, -.5]], { color: '#F7D44C' }), 11); }
+{ const c = P(OM, .6, 1.2); s += `<g opacity=".95">${flor(c[0], c[1], '#F7D44C')}${flor(c[0] + 7, c[1] + 4, '#FFFFFF')}</g>`; }
+s += `<text x="296" y="268" font-family="Gluten" font-weight="600" font-size="14" fill="#FFF2DC">Murcia</text>`;
+
+/* ---------- Pasaderas ---------- */
+const ruta = document.createElementNS(NS, 'path');
+ruta.setAttribute('d', 'M166 292 C 240 300, 330 300, 330 350 S 280 410, 210 408 S 150 400, 128 398');
+dio.innerHTML = s;
+dio.appendChild(ruta);
+const L = ruta.getTotalLength();
+ruta.remove();
+const QUIEN = [];
+for (let i = 0; i < 40; i++) QUIEN.push(i < 10 ? (i % 2 ? 'c' : 'm') : i < 13 ? 'm' : i < 18 ? 'c' : i < 23 ? 'l' : i < 27 ? 'c2' : 'v');
+const COL = { m: ['#EFA391', '#C97A66'], c: ['#A9C3E0', '#7E98B8'], l: ['#F7D44C', '#C99E1E'], c2: ['#A9C3E0', '#7E98B8'] };
+let piedras = '';
+const pos = [];
+for (let i = 0; i < 40; i++) {
+  const p = ruta.getPointAtLength(L * (i + .5) / 40);
+  pos.push([p.x, p.y]);
+}
+// dibujar de atrás a delante
+const ordenP = pos.map((p, i) => i).sort((a, b) => pos[a][1] - pos[b][1]);
+ordenP.forEach(i => {
+  const [x, y] = pos[i];
+  const k = QUIEN[i];
+  if (k === 'v' || k === 'c2') {
+    piedras += `<g class="p${i}" data-k="${k}"><ellipse cx="${x}" cy="${y}" rx="5.5" ry="2.9" fill="none" stroke="#BFE6D7" stroke-width="1.1" stroke-dasharray="2 2" opacity=".75"/></g>`;
+  } else {
+    piedras += `<g class="p${i}"><ellipse cx="${x}" cy="${y + 2.6}" rx="6" ry="3.1" fill="${COL[k][1]}"/><ellipse cx="${x}" cy="${y}" rx="6" ry="3.1" fill="${COL[k][0]}"/>${k === 'l' ? `<path d="M${x - 2.6} ${y - 1.6}l2.6 1.6 2.6-1.6v3.2l-2.6-1.6-2.6 1.6z" fill="#C9653F"/>` : ''}</g>`;
+  }
+});
+const gp = document.createElementNS(NS, 'g');
+gp.innerHTML = piedras;
+dio.appendChild(gp);
+
+/* ---------- Limoncita ---------- */
+const limon = document.createElementNS(NS, 'g');
+limon.innerHTML = `
+  <g class="salto">
+    <ellipse cx="0" cy="1" rx="8" ry="2.6" fill="rgba(20,60,66,.35)"/>
+    <path d="M-4 -3l-1.6 4M4 -3l1.6 4" stroke="#33203B" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M-12 -14c-1-1 -2.4-1.4 -3-1 .4 1 1.4 1.8 3 1.8z" fill="#F7D44C"/>
+    <ellipse cx="0" cy="-12" rx="11" ry="9.5" fill="#F7D44C"/>
+    <path d="M-11 -12c0 5 5 9.5 11 9.5s11-4.5 11-9.5c-2 3.6-6 6-11 6s-9-2.4-11-6z" fill="#E2B82E"/>
+    <path d="M10.6 -14c1.6-.8 3-.6 3.6.2-.8.9-2.2 1.2-3.6.9z" fill="#F7D44C"/>
+    <path d="M0 -21.5c-1-4 1-6.5 4-7 1 3-1 6-4 7z" fill="#4E8B3A"/>
+    <path d="M0 -21.5c0-2 1-3.6 2.4-4.6" stroke="#2F6639" stroke-width=".8" fill="none"/>
+    <circle cx="-4" cy="-13" r="1.5" fill="#33203B"/><circle cx="4" cy="-13" r="1.5" fill="#33203B"/>
+    <circle cx="-3.6" cy="-13.5" r=".5" fill="#FFF"/><circle cx="4.4" cy="-13.5" r=".5" fill="#FFF"/>
+    <path d="M-1.6 -9.6q1.6 1.6 3.2 0" stroke="#33203B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-7" cy="-10" rx="2" ry="1.2" fill="#F09A86" opacity=".8"/><ellipse cx="7" cy="-10" rx="2" ry="1.2" fill="#F09A86" opacity=".8"/>
+    <path d="M-8 -8l-6 -3" stroke="#33203B" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-15 -12.5l2.5 -1 .8 2.2-2.5 1z" fill="#A8683F"/>
+  </g>`;
+dio.appendChild(limon);
+let enPiedra = 22;
+function colocaLimon(i) { const [x, y] = pos[i]; limon.setAttribute('transform', `translate(${x} ${y - 1})`); }
+colocaLimon(enPiedra);
+
+/* banda de progreso del HUD */
+const fila = document.getElementById('fila');
+function pintaFila() {
+  fila.innerHTML = QUIEN.map(k => `<i class="${k === 'c2' ? 'v' : k}"></i>`).join('');
+}
+pintaFila();
+
+/* ---------- Simulación: Cristina corre 4,2 km ---------- */
+const bocadillo = document.getElementById('bocadillo');
+const aviso = document.getElementById('aviso');
+const monedasEl = document.getElementById('monedas');
+function cuenta(desde, hasta, ms) {
+  if (reduce) { monedasEl.textContent = hasta; return; }
+  const t0 = performance.now();
+  (function f(t) { const p = Math.min(1, (t - t0) / ms); monedasEl.textContent = Math.round(desde + (hasta - desde) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+function ponPiedra(i) {
+  const g = dio.querySelector('.p' + i);
+  const [x, y] = pos[i];
+  g.innerHTML = `<ellipse cx="${x}" cy="${y + 2.6}" rx="6" ry="3.1" fill="#7E98B8"/><ellipse cx="${x}" cy="${y}" rx="6" ry="3.1" fill="#A9C3E0"/>`;
+  if (!reduce) g.animate([{ transform: 'translateY(-14px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
+  QUIEN[i] = 'c';
+}
+let hecho = false;
+bocadillo.addEventListener('click', () => {
+  if (hecho) return; hecho = true;
+  bocadillo.hidden = true;
+  aviso.innerHTML = 'Cristina ha corrido <b>4,2 km</b>: cuatro pasaderas nuevas';
+  aviso.classList.add('ver');
+  const nuevas = [23, 24, 25, 26];
+  const final = () => {
+    document.getElementById('km').textContent = '27';
+    cuenta(240, 302, 900);
+    const n = document.getElementById('nueva');
+    n.setAttribute('opacity', 1);
+    if (!reduce) n.animate([{ transform: 'scale(1,0)', transformOrigin: 'center bottom', transformBox: 'fill-box' }, { transform: 'scale(1,1)' }], { duration: 600, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+    pintaFila();
+    aviso.innerHTML = '<b>+62 monedas</b> al botijo y un azahar en la isla de Cristina. Faltan 13 pasaderas para el Soto.';
+  };
+  if (reduce) { nuevas.forEach(ponPiedra); enPiedra = 26; colocaLimon(26); final(); return; }
+  nuevas.forEach((i, k) => setTimeout(() => {
+    ponPiedra(i);
+    setTimeout(() => { colocaLimon(i); limon.querySelector('.salto').animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-9px)' }, { transform: 'translateY(0)' }], { duration: 300, easing: 'ease-out' }); }, 200);
+  }, 300 + k * 520));
+  setTimeout(final, 300 + nuevas.length * 520 + 250);
+});
+</script>
+</body>
+</html>

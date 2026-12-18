@@ -1,0 +1,76 @@
+{
+  "archivo": "isla.html",
+  "titulo": "La posada en la isla",
+  "estetica": "Mediodía soleado en una islita: cielo azul con nubes abombadas, mar turquesa y hierba con textura de brotes y tréboles. Las zapatillas-posada y los bichitos están hechos como juguetes de vinilo: sin contorno, sombreados en su propio tono, con brillo blanco y sombra elíptica en el suelo. La interfaz es crema y blandita: pastillas con el icono asomando, bocadillos almohada con etiqueta de nombre inclinada y una barra de navegación que parece la pantalla de un teléfono con apps squircle de colores.",
+  "paleta": {
+    "cielo": "#8ED4F1",
+    "mar": "#5CCADC",
+    "arena": "#F7E3B0",
+    "hierba": "#86CD6C",
+    "hojitas": "#74BF5A",
+    "crema_interfaz": "#FFF8E7",
+    "tinta_marron": "#5A4130",
+    "tinta_secundaria": "#7A5D45",
+    "acento_verde_azulado": "#0E7466",
+    "sol_boton": "#FFD24D",
+    "zapatilla_mei_menta": "#A8E6CC",
+    "zapatilla_cristina_lavanda": "#CDBDF4",
+    "etiqueta_naranja": "#F7B04A",
+    "corazones": "#FF84A9",
+    "apps": ["#CBEA7E", "#FFBE9E", "#FFB6D0", "#A6D7F7"]
+  },
+  "tipografias": [
+    "Zen Maru Gothic (500/700/900): todo el texto. Es una maru gothic japonesa, la misma familia de letra redondeada y abierta que da su tono amable a la interfaz de Animal Crossing, pero libre (OFL) y sin copiar su fuente propietaria.",
+    "Mochiy Pop P One: solo números y llamadas cortas (240, 3,2 km, «Salir a correr», «Quiere una lámpara»). Es gordita y pop, como los números de los contadores de juego, y no está entre las vetadas."
+  ],
+  "inspiracion": [
+    {
+      "referencia": "Animal Crossing: New Horizons, el teléfono del jugador",
+      "url": "https://nookipedia.com/wiki/NookPhone",
+      "que_tomo": "La barra de navegación como una losa crema con apps en squircles de color pastel saturado y glifos macizos marrón oscuro sin contorno. Los iconos (zapatilla-casa, puesto con toldo, álbum con huella, ruta con banderín) son nuestros."
+    },
+    {
+      "referencia": "Animal Crossing: New Horizons, bocadillo de diálogo",
+      "url": "https://nookipedia.com/wiki/NookPhone",
+      "que_tomo": "El bocadillo de borde abombado tipo almohada y la etiqueta de nombre en pastilla inclinada y de color. Lo usamos en el aviso (etiqueta «Cristina») y en la hoja del erizo (etiqueta «Erizo»)."
+    },
+    {
+      "referencia": "Animal Crossing: Pocket Camp Complete, capturas de la App Store",
+      "url": "https://apps.apple.com/us/app/id6547834967",
+      "que_tomo": "El HUD de pastillas crema con el icono que asoma por la izquierda y números grandes en marrón; la luz de mediodía, la hierba con textura menuda y los caminos de piedras; la sombra elíptica bajo cada personaje."
+    },
+    {
+      "referencia": "Capturas guardadas y notas",
+      "url": "inspiracion/animal-crossing/notas.md",
+      "que_tomo": "Seis capturas (2 de New Horizons, 4 de Pocket Camp Complete) y lo que tomamos y lo que no."
+    },
+    {
+      "referencia": "Huerta de Murcia",
+      "url": "app-carreras/PRODUCT.md",
+      "que_tomo": "Un limonero y un naranjo enmarcan las posadas, y las monedas llevan un azahar en relieve."
+    }
+  ],
+  "skills": [
+    {
+      "skill": "impeccable (SKILL.md + reference/craft-floor.md)",
+      "uso": "Lancé «impeccable context» para cargar PRODUCT.md (Android, contraste AA, 48 dp, reducir movimiento). Del craft floor salen varias decisiones. Las sombras llevan desplazamiento y desenfoque tintados del cielo o de la hierba, nada de sombra dura desplazada; la profundidad de los botones es una sombra interior. Hay un único momento animado con autoría: la lámpara aparece con muelle, el bocadillo se vuelve corazones y llega el «+». Los iconos son SVG propios y ninguno es un emoji. La selección y el anillo de foco tienen color de la paleta. No hay kicker sobre los títulos ni tarjetas iguales."
+    },
+    {
+      "skill": "ui-ux-pro-max (scripts/search.py)",
+      "uso": "Hice búsquedas de estilo, tipografía, color y UX. Del estilo «claymorphism» tomé la doble sombra (interior y exterior) y el bote suave en las pulsaciones. Sus parejas tipográficas propuestas (Fredoka/Nunito, Baloo, Varela Round + Nunito Sans) caen en la lista vetada, así que las descarté y elegí la maru gothic. Su paleta «nature green + sun yellow» confirmó el eje verde y amarillo. De UX: 48 dp en Android y prefers-reduced-motion."
+    },
+    {
+      "skill": "frontend-design",
+      "uso": "Planteé el plan de tokens antes de construir y lo revisé contra los tópicos de pantalla generada. Quité la crema + serif + terracota y las etiquetas en mayúsculas. Concentré la audacia en un solo sitio: la escena de las zapatillas como juguetes sin contorno. Alrededor, la interfaz es tranquila y crema. El texto lo dicen las acciones («Colocar lámpara (60 monedas)», «Ahora no»)."
+    },
+    {
+      "skill": "mobile-design (touch-psychology.md)",
+      "uso": "Coloqué en la zona del pulgar el botón principal (58 px) y la navegación (apps de 64 px de alto). El erizo y el tarro tienen áreas táctiles invisibles mayores que el dibujo (66×148 y 60×60 unidades), porque el dibujo puede ser pequeño pero el objetivo no. La hoja se cierra tocando el velo, con «Ahora no» o con Escape."
+    },
+    {
+      "skill": "mobile-android-design (android-navigation.md, compose-components.md)",
+      "uso": "Una barra de 4 destinos con el actual marcado (aria-current y anillo verde azulado), traducible a un NavigationBar con iconos propios. La hoja del erizo es un ModalBottomSheet: velo, foco atrapado y foco de vuelta al cerrar. Todo el arte es Canvas y vectores con animación por código, así que es implementable en Compose."
+    }
+  ],
+  "por_que_no_es_copia": "No sale ningún personaje suyo: la gatita calicó, la ardillita, el erizo, la liebre y el ratoncito viajero están diseñados aquí. Tampoco hay ningún nombre de su mundo, ni su hoja (nuestra moneda lleva un azahar de la huerta murciana y la hierba son brotes y tréboles, no triángulos), ni su fuente propietaria. Ninguna pantalla está calcada: el mundo es una pareja de zapatillas-posada en corte, una idea que no existe en el juego, y los iconos de las apps son nuestros. De Animal Crossing tomamos solo la gramática: la luz soleada, los volúmenes sin contorno, la interfaz crema blandita, los bocadillos almohada con etiqueta y la idea del menú como teléfono."
+}

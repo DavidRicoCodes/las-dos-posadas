@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="piso_esparto" patternUnits="userSpaceOnUse" width="48" height="48">
+<rect x="0" y="0" width="48" height="48" rx="0" fill="#F2D4AA" stroke="none"/>
+<g transform="translate(0 0)">
+<path d="M0 0L24 12L48 0V9L24 21L0 9Z" fill="#E1BC91" stroke="none"/>
+</g>
+<g transform="translate(0 24)">
+<path d="M0 0L24 12L48 0V9L24 21L0 9Z" fill="#E1BC91" stroke="none"/>
+</g>
+</pattern>
+</svg>

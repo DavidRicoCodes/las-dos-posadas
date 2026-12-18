@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_olas" patternUnits="userSpaceOnUse" width="136" height="128">
+<rect x="0" y="0" width="136" height="128" rx="0" fill="#FFF5E3" stroke="none"/>
+<g opacity="0.4">
+<g transform="translate(34 32)">
+<g transform="rotate(22)">
+<path d="M-30 0Q-20 1 -15 -8Q-6 1 0 -7Q9 1 16 -9Q22 0 30 -1Q20 5 16 0Q9 5 0 0Q-8 5 -15 0Q-22 5 -30 0" fill="#6F9FCF" stroke="none"/>
+</g>
+</g>
+<g transform="translate(102 96)">
+<g transform="rotate(-19)">
+<path d="M-30 0Q-20 1 -15 -8Q-6 1 0 -7Q9 1 16 -9Q22 0 30 -1Q20 5 16 0Q9 5 0 0Q-8 5 -15 0Q-22 5 -30 0" fill="#6F9FCF" stroke="none"/>
+</g>
+</g>
+<path d="M84 23Q93 16 102 23Q112 14 123 22Q110 19 102 29Q95 20 84 23" fill="#6F9FCF" stroke="none"/>
+</g>
+</pattern>
+</svg>

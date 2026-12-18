@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="papel_huerta" width="126" height="112" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="126" height="112" rx="0" fill="#FEEED4" stroke="none"/>
+<g opacity="0.64">
+<g transform="translate(31 28)">
+<g transform="rotate(-32)">
+<path d="M0 -10Q-1 -24 15 -21Q11 -10 0 -10 M-2 -9Q-11 -10 -10 -16Q-1 -17 -2 -9" fill="#A9D08A" stroke="none"/>
+<path d="M-3 -10Q-1 -16 2 -10C16 -7 14 12 4 16Q2 23 -2 17C-16 13 -15 -7 -3 -10Z" fill="#EFBF84" stroke="none"/>
+</g>
+</g>
+<g transform="translate(94 84)">
+<g transform="rotate(23)">
+<path d="M0 -10Q-1 -24 15 -21Q11 -10 0 -10 M-2 -9Q-11 -10 -10 -16Q-1 -17 -2 -9" fill="#A9D08A" stroke="none"/>
+<path d="M-3 -10Q-1 -16 2 -10C16 -7 14 12 4 16Q2 23 -2 17C-16 13 -15 -7 -3 -10Z" fill="#EFBF84" stroke="none"/>
+</g>
+</g>
+</g>
+</pattern>
+</svg>

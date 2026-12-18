@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="accesorio">
+<path d="M12 19L28 4Q41 6 44 20Z" fill="#414974" stroke="#4A2832"/>
+<rect x="10" y="17" width="36" height="6" rx="3" fill="#D4C6F0" stroke="#4A2832"/>
+<path d="M28.2 4.1L29.8 9.2L34.9 10.7L30.5 13.8L30.7 19.1L26.4 15.9L21.4 17.7L23.1 12.6L19.8 8.4L25.2 8.5Z" fill="#FCE0B8" stroke="none"/>
+</g>
+</svg>

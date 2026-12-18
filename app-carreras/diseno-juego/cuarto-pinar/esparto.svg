@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" preserveAspectRatio="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<pattern id="esparto" width="16" height="16" patternUnits="userSpaceOnUse" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="16" height="16" rx="0" fill="#F6E3C3" stroke="none" />
+<path d="M0 2L8 7L16 2V7L8 12L0 7Z" fill="#EBB574" stroke="none" />
+<path d="M0 8L8 13L16 8V10L8 15L0 10Z" fill="#C4874D" stroke="none" />
+</pattern>
+</defs>
+<rect x="0" y="0" width="360" height="280" rx="0" fill="url(#esparto)" stroke="none" />
+</svg>

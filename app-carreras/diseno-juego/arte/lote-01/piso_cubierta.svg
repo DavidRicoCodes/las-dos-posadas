@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="piso_cubierta" width="152" height="54" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="152" height="54" rx="0" fill="#F0CB9A" stroke="none"/>
+<path d="M0 4H152V8H0Z M0 31H152V34H0Z" fill="#EBB574" stroke="none"/>
+<path d="M0 4Q41 3 83 4Q118 5 152 4M0 31Q56 32 91 31Q132 30 152 31M37 4L36 31M116 31L117 54M117 0V4" fill="none" stroke="#4A2832"/>
+<ellipse cx="30" cy="17" rx="1.65" ry="1.7" fill="#4A2832" stroke="none"/>
+<ellipse cx="43" cy="17" rx="1.65" ry="1.7" fill="#4A2832" stroke="none"/>
+<ellipse cx="110" cy="44" rx="1.65" ry="1.7" fill="#4A2832" stroke="none"/>
+<ellipse cx="123" cy="44" rx="1.65" ry="1.7" fill="#4A2832" stroke="none"/>
+<path d="M62 15Q89 10 133 16Q91 13 62 15M11 45Q35 39 75 44Q46 43 11 45" fill="#C4874D" stroke="none"/>
+</pattern>
+</svg>

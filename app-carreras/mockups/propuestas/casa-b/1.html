@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casita de pegatinas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tapa:#1E64A8;          /* tapa de vinilo cobalto */
+  --tapa-honda:#164E86;
+  --tapa-costura:rgba(214,232,252,.42);
+  --pagina:#FBE9A0;        /* papel siliconado mantequilla */
+  --pagina-linea:#FFF4C9;
+  --impreso:#F2D56E;
+  --cereza:#D62F45;
+  --cereza-clara:#E2384D;
+  --hoja:#3FA34D;
+  --chicle:#F59BB8;
+  --chicle-hondo:#D9517D;
+  --sol:#F6C531;
+  --tinta:#1C2433;
+  --tinta-suave:#4A5466;
+  --sobre-tapa:#DCEAFB;
+  --blanco:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+  color:var(--blanco);
+  background:
+    radial-gradient(120% 60% at 20% 0%, rgba(255,255,255,.14), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgba(0,0,0,.18), transparent 70%),
+    var(--tapa);
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--sol);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:10px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+/* la costura de la tapa del álbum */
+body::before{
+  content:"";position:fixed;inset:6px;border:2px dashed var(--tapa-costura);
+  border-radius:22px;pointer-events:none;z-index:0;
+}
+.app{
+  position:relative;z-index:1;height:100%;
+  display:flex;flex-direction:column;gap:10px;
+  padding:16px 14px 14px;
+  max-width:440px;margin:0 auto;
+}
+
+/* cabecera */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.top h1{font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:24px;line-height:1.1;letter-spacing:-.01em}
+.top p{font-size:13px;font-weight:500;color:#D6E7FA;margin-top:3px}
+.top p b{font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.bote{
+  display:flex;align-items:center;gap:6px;min-height:48px;
+  padding:6px 14px 6px 8px;border-radius:999px;
+  background:var(--blanco);color:var(--tinta);
+  box-shadow:0 3px 8px rgba(8,26,52,.35), inset 0 -3px 0 rgba(28,36,51,.08);
+  position:relative;
+}
+.bote svg{width:30px;height:30px;flex:none}
+.bote .n{font-family:"Mochiy Pop One",sans-serif;font-size:19px;line-height:1;font-variant-numeric:tabular-nums}
+.bote small{display:block;font-size:11px;font-weight:700;color:var(--tinta-suave);line-height:1.1}
+.mas{
+  position:absolute;left:-14px;top:-14px;
+  font-family:"Mochiy Pop One",sans-serif;font-size:14px;color:var(--tinta);
+  background:var(--sol);border:3px solid #fff;border-radius:999px;padding:1px 8px;
+  opacity:0;transform:translateY(6px) scale(.8);transition:opacity .3s,transform .5s cubic-bezier(.2,1.4,.4,1);
+  pointer-events:none;
+}
+.mas.on{opacity:1;transform:none}
+
+/* el álbum */
+.album{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.album svg{width:100%;height:100%;max-height:470px;display:block;overflow:visible}
+
+/* hoja de puntos */
+.hoja{
+  position:relative;background:#fff;color:var(--tinta);
+  border-radius:12px;padding:9px 12px 8px;
+  box-shadow:0 4px 10px rgba(8,26,52,.32);
+  transform:rotate(-.6deg);
+}
+.hoja::after{ /* troquel de la hoja */
+  content:"";position:absolute;inset:4px;border:1px solid #E4E8EE;border-radius:9px;pointer-events:none
+}
+.hoja-cab{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hoja h2{font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:13.5px;white-space:nowrap;color:var(--tinta)}
+.hoja .km{white-space:nowrap;font-size:13px;font-weight:700;color:var(--tinta-suave);font-variant-numeric:tabular-nums}
+.hoja .km b{font-family:"Mochiy Pop One",sans-serif;font-weight:400;color:var(--tinta);font-size:15px}
+.puntos{position:relative;margin:6px 0 4px}
+.puntos svg{width:100%;display:block;overflow:visible}
+.caracolina{
+  position:absolute;width:34px;height:27px;top:0;left:0;
+  transition:left 1.4s cubic-bezier(.45,0,.2,1), top 1.4s cubic-bezier(.45,0,.2,1);
+  pointer-events:none;
+}
+.caracolina svg{width:100%;height:100%;overflow:visible}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:700;color:var(--tinta-suave)}
+.leyenda span{display:inline-flex;align-items:center;gap:5px}
+.leyenda i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.leyenda .m{background:var(--sol);box-shadow:inset 0 0 0 1.5px #C99A12}
+.leyenda .c{background:var(--chicle);box-shadow:inset 0 0 0 1.5px var(--chicle-hondo)}
+.leyenda svg{width:12px;height:12px}
+
+/* lo último: sobre de Cristina */
+.ultimo{display:flex;align-items:center;gap:12px;padding:2px 4px 0}
+.ultimo .pack{width:54px;height:70px;flex:none;transform:rotate(-7deg);filter:drop-shadow(0 4px 5px rgba(8,26,52,.4))}
+.ultimo .txt{flex:1;min-width:0}
+.ultimo p{font-size:14px;line-height:1.35;font-weight:500;color:#EAF2FC}
+.ultimo p b{font-weight:900;color:#fff}
+.btn-sobre{
+  margin-top:6px;min-height:44px;padding:0 16px;border-radius:999px;
+  background:#fff;color:var(--tinta);font-weight:900;font-size:14px;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 3px 7px rgba(8,26,52,.35), inset 0 -3px 0 rgba(28,36,51,.1);
+  transition:transform .15s;
+}
+.btn-sobre:active{transform:scale(.96)}
+.btn-sobre svg{width:18px;height:18px}
+
+/* acción principal */
+.accion{display:flex;gap:10px;align-items:stretch}
+.correr{
+  flex:1;min-height:60px;border-radius:20px;
+  background:
+    radial-gradient(80% 90% at 28% 18%, rgba(255,255,255,.32), transparent 55%),
+    var(--cereza);
+  border:4px solid #fff;color:#fff;
+  font-family:"Mochiy Pop One",sans-serif;font-size:19px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 5px 12px rgba(8,26,52,.4), inset 0 -5px 0 rgba(120,10,30,.25);
+  transition:transform .15s;
+}
+.correr:active{transform:scale(.97)}
+.correr svg{width:30px;height:30px}
+.papeleria{
+  width:76px;min-height:60px;border-radius:18px;background:var(--tapa-honda);
+  border:2px dashed var(--tapa-costura);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:11px;font-weight:700;color:#D6E7FA;
+}
+.papeleria svg{width:30px;height:26px}
+
+/* hoja inferior: el sobre abierto */
+.velo{position:fixed;inset:0;background:rgba(10,30,60,.55);opacity:0;pointer-events:none;transition:opacity .35s;z-index:5}
+.velo.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:440px;margin:0 auto;
+  background-color:var(--pagina);
+  background-image:linear-gradient(var(--pagina-linea) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--pagina-linea) 1.5px,transparent 1.5px);
+  background-size:18px 18px;
+  border-radius:26px 26px 0 0;color:var(--tinta);
+  padding:16px 18px 20px;
+  box-shadow:0 -8px 24px rgba(8,26,52,.35);
+  transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.9,.25,1);
+}
+.sheet.on{transform:none}
+.sheet .asa{width:44px;height:5px;border-radius:9px;background:#E3C766;margin:0 auto 10px}
+.sheet h2{font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:20px;text-align:center}
+.sheet .sub{text-align:center;font-size:14px;font-weight:500;color:var(--tinta-suave);margin-top:4px}
+.abanico{position:relative;height:212px;margin:8px 0 6px}
+.abanico .packbig{position:absolute;left:50%;bottom:0;width:120px;height:72px;margin-left:-60px}
+.pega{
+  position:absolute;bottom:70px;width:96px;text-align:center;
+  opacity:0;transform:translateY(60px) scale(.5) rotate(0deg);
+  transition:opacity .4s, transform .7s cubic-bezier(.2,1.35,.4,1);
+}
+.pega svg{width:80px;height:86px;display:block;margin:0 auto;overflow:visible}
+.pega span{display:block;font-size:12px;font-weight:700;line-height:1.2;margin-top:2px}
+.pega em{font-style:normal;display:inline-block;margin-top:3px;font-size:11px;font-weight:900;padding:2px 7px;border-radius:99px;background:#fff;color:var(--tinta)}
+.pega em.repe{background:var(--tinta);color:#fff}
+.pega.p1{left:calc(50% - 158px)}
+.pega.p2{left:calc(50% - 48px)}
+.pega.p3{left:calc(50% + 62px)}
+.sheet.abierto .pega{opacity:1}
+.sheet.abierto .pega.p1{transform:translateY(0) rotate(-8deg)}
+.sheet.abierto .pega.p2{transform:translateY(-10px) rotate(2deg);transition-delay:.12s}
+.sheet.abierto .pega.p3{transform:translateY(0) rotate(9deg);transition-delay:.24s}
+.tira{transition:transform .6s cubic-bezier(.3,0,.3,1), opacity .6s}
+.sheet.abierto .tira{transform:translate(70px,-60px) rotate(28deg);opacity:0}
+.pegar{
+  width:100%;min-height:56px;border-radius:18px;margin-top:6px;
+  background:radial-gradient(80% 90% at 28% 18%, rgba(255,255,255,.3), transparent 55%),var(--cereza);
+  border:4px solid #fff;color:#fff;font-family:"Mochiy Pop One",sans-serif;font-size:17px;
+  box-shadow:0 4px 10px rgba(90,68,16,.35);
+}
+.sheet .nota{font-size:12.5px;font-weight:500;color:var(--tinta-suave);text-align:center;margin-top:8px}
+
+/* pegatinas en la página */
+.slot{transition:opacity .35s}
+.nueva{opacity:0;transform-box:fill-box;transform-origin:center}
+.nueva.pegada{animation:prensa .7s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes prensa{
+  0%{opacity:0;transform:scale(1.35) rotate(-6deg)}
+  45%{opacity:1;transform:scale(1.12) rotate(-2deg)}
+  70%{transform:scale(.97)}
+  100%{opacity:1;transform:none}
+}
+.chispa{animation:chispa 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.chispa.b{animation-delay:1.1s}
+@keyframes chispa{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.punto-nuevo{transform-box:fill-box;transform-origin:center;animation:punto .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes punto{from{transform:scale(0)}to{transform:scale(1)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-height:780px){
+  .app{gap:8px;padding-top:12px}
+  .ultimo .pack{width:46px;height:60px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .chispa{opacity:.8}
+}
+</style>
+</head>
+<body>
+
+<!-- Piezas reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- relieve de pegatina hinchada -->
+    <filter id="hinchada" x="-20%" y="-20%" width="140%" height="145%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.8" result="b"/>
+      <feDiffuseLighting in="b" surfaceScale="3" diffuseConstant="1.04" lighting-color="#fff" result="df">
+        <feDistantLight azimuth="225" elevation="62"/>
+      </feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1" result="sombreado"/>
+      <feSpecularLighting in="b" surfaceScale="3.4" specularConstant=".95" specularExponent="20" lighting-color="#fff" result="sp">
+        <feDistantLight azimuth="225" elevation="45"/>
+      </feSpecularLighting>
+      <feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"/>
+      <feComposite in="sombreado" in2="spc" operator="arithmetic" k2="1" k3=".75" result="lit"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="sb"/>
+      <feOffset in="sb" dx=".8" dy="3" result="so"/>
+      <feFlood flood-color="#5A4410" flood-opacity=".38"/>
+      <feComposite in2="so" operator="in" result="sombra"/>
+      <feMerge><feMergeNode in="sombra"/><feMergeNode in="lit"/></feMerge>
+    </filter>
+    <!-- vinilo brillante, plano -->
+    <filter id="brillo" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="2" specularConstant=".8" specularExponent="38" lighting-color="#fff" result="sp">
+        <feDistantLight azimuth="235" elevation="40"/>
+      </feSpecularLighting>
+      <feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"/>
+      <feComposite in="SourceGraphic" in2="spc" operator="arithmetic" k2="1" k3=".6" result="lit"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="sb"/>
+      <feOffset in="sb" dx=".5" dy="1.6" result="so"/>
+      <feFlood flood-color="#5A4410" flood-opacity=".32"/>
+      <feComposite in2="so" operator="in" result="sombra"/>
+      <feMerge><feMergeNode in="sombra"/><feMergeNode in="lit"/></feMerge>
+    </filter>
+    <!-- sombra simple para papel mate -->
+    <filter id="mate" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx=".5" dy="1.5" stdDeviation="1" flood-color="#5A4410" flood-opacity=".3"/>
+    </filter>
+    <!-- fieltro: borde de pelusa y textura -->
+    <filter id="fieltro" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .05  0 0 0 -1.1 .75" result="mota"/>
+      <feComposite in="mota" in2="d" operator="in" result="motas"/>
+      <feMerge><feMergeNode in="d"/><feMergeNode in="motas"/></feMerge>
+    </filter>
+    <filter id="borroso"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <!-- purpurina -->
+    <pattern id="purpurina" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="2" r=".8" fill="#fff" opacity=".85"/>
+      <circle cx="6" cy="1" r=".6" fill="#FFE69A"/>
+      <circle cx="4" cy="5.5" r=".9" fill="#fff" opacity=".6"/>
+      <circle cx="8" cy="7" r=".6" fill="#fff"/>
+      <circle cx="1" cy="7.8" r=".5" fill="#FFD3DC"/>
+      <circle cx="6.5" cy="4" r=".45" fill="#fff" opacity=".9"/>
+    </pattern>
+    <!-- tejas en escama -->
+    <pattern id="tejas" width="14" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0a7 7 0 0 0 14 0M-7 12a7 7 0 0 0 14 0M7 12a7 7 0 0 0 14 0" fill="none" stroke="#2C8A3C" stroke-width="2"/>
+    </pattern>
+    <!-- trama del papel siliconado -->
+    <pattern id="trama" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 .75H18M.75 0V18" stroke="#FFF4C9" stroke-width="1.5"/>
+    </pattern>
+    <linearGradient id="brilloPagina" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".32"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dorso" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DAD3C0"/>
+    </linearGradient>
+    <linearGradient id="anilla" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8E9AAB"/>
+      <stop offset=".45" stop-color="#F4F7FB"/>
+      <stop offset="1" stop-color="#7C8798"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- COLUMPIO (hinchada) 40x84 -->
+    <g id="art-columpio">
+      <g fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M8 2V66M32 2V66"/><rect x="2" y="62" width="36" height="12" rx="5"/>
+      </g>
+      <path d="M8 2V66M32 2V66" stroke="#9A6337" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 2.2"/>
+      <rect x="2" y="62" width="36" height="12" rx="5" fill="#C98B4E"/>
+      <path d="M6 66H34" stroke="#E2AE73" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="20" cy="60" r="5" fill="#E2384D"/><circle cx="20" cy="60" r="2" fill="#F6C531"/>
+      <path d="M13 60c2-4 4-4 6 0" fill="#3FA34D"/>
+    </g>
+    <!-- CONEJITO (fieltro) 48x56 -->
+    <g id="art-conejito">
+      <g fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round">
+        <ellipse cx="26" cy="38" rx="18" ry="14"/><circle cx="16" cy="22" r="11"/>
+        <ellipse cx="13" cy="7" rx="4.5" ry="10" transform="rotate(-14 13 7)"/><ellipse cx="22" cy="8" rx="4.5" ry="10" transform="rotate(10 22 8)"/>
+        <circle cx="42" cy="38" r="5"/>
+      </g>
+      <g filter="url(#fieltro)">
+        <ellipse cx="13" cy="7" rx="4.5" ry="10" transform="rotate(-14 13 7)" fill="#D9B48C"/>
+        <ellipse cx="22" cy="8" rx="4.5" ry="10" transform="rotate(10 22 8)" fill="#D9B48C"/>
+        <ellipse cx="13" cy="8" rx="2" ry="6.5" transform="rotate(-14 13 8)" fill="#F4A9BE"/>
+        <ellipse cx="22" cy="9" rx="2" ry="6.5" transform="rotate(10 22 9)" fill="#F4A9BE"/>
+        <ellipse cx="26" cy="38" rx="18" ry="14" fill="#E3C29C"/>
+        <circle cx="16" cy="22" r="11" fill="#E3C29C"/>
+        <circle cx="42" cy="38" r="5" fill="#FBF3E6"/>
+        <ellipse cx="30" cy="44" rx="9" ry="6" fill="#D2AC82"/>
+      </g>
+      <circle cx="12" cy="21" r="1.9" fill="#1C2433"/>
+      <circle cx="9" cy="26" r="2.3" fill="#F28FA9" opacity=".8"/>
+      <path d="M6.5 24.5l1.6 1" stroke="#1C2433" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <!-- GERANIO (brillante) 40x50 -->
+    <g id="art-geranio">
+      <g fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round">
+        <path d="M6 28H34L30 48H10Z"/><circle cx="20" cy="17" r="13"/><circle cx="9" cy="23" r="7"/><circle cx="31" cy="23" r="7"/>
+      </g>
+      <circle cx="9" cy="24" r="7" fill="#3FA34D"/><circle cx="31" cy="24" r="7" fill="#3FA34D"/>
+      <path d="M9 20v6M31 20v6" stroke="#2C8A3C" stroke-width="1.4"/>
+      <circle cx="20" cy="15" r="11" fill="#E2384D"/>
+      <circle cx="15" cy="11" r="3" fill="#F2667A"/><circle cx="24" cy="12" r="3" fill="#F2667A"/><circle cx="19" cy="19" r="3" fill="#F2667A"/><circle cx="25" cy="19" r="2.4" fill="#F2667A"/>
+      <path d="M6 28H34L30 48H10Z" fill="#F6C531"/>
+      <rect x="4" y="26" width="32" height="6" rx="2.5" fill="#E9AF12"/>
+      <circle cx="14" cy="38" r="1.6" fill="#fff"/><circle cx="21" cy="42" r="1.6" fill="#fff"/><circle cx="26" cy="36" r="1.6" fill="#fff"/>
+    </g>
+    <!-- CARACOLINA, la compañera (hinchada) 44x34 -->
+    <g id="art-caracolina">
+      <g fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 31H40Q44 31 42 27L36 20Q34 12 38 6"/><circle cx="17" cy="17" r="13"/><circle cx="38" cy="6" r="3"/>
+      </g>
+      <path d="M3 31H40Q44 31 42 27L36 22" fill="#CFE59A" stroke="#CFE59A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M36 22Q34 12 38 6M37 22Q40 14 44 9" stroke="#A9C96A" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="38" cy="6" r="2.4" fill="#1C2433"/><circle cx="44" cy="9" r="2" fill="#1C2433"/>
+      <circle cx="17" cy="17" r="13" fill="#F59BB8"/>
+      <path d="M17 17m-1.5 0a1.5 1.5 0 1 1 3 0a4.5 4.5 0 1 1-9 0a7.5 7.5 0 1 1 15 0a10.5 10.5 0 1 1-21 0" fill="none" stroke="#D9517D" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="9" y="1" width="13" height="9" rx="1.5" fill="#fff" transform="rotate(-12 15 5)"/>
+      <path d="M9.5 2.5l6 4 6-5.5" fill="none" stroke="#D62F45" stroke-width="1.3" transform="rotate(-12 15 5)"/>
+      <circle cx="38" cy="25" r="2" fill="#F28FA9" opacity=".7"/>
+    </g>
+  </defs>
+</svg>
+
+<main class="app" aria-label="Casita de pegatinas, el álbum de Mei y Cristina">
+  <header class="top">
+    <div>
+      <h1>Nuestra casita</h1>
+      <p>Página del jardín: <b id="pegadas">8</b> de 12 pegatinas</p>
+    </div>
+    <div class="bote" role="status" aria-live="polite" aria-label="Bote común: 240 monedas" id="bote">
+      <svg viewBox="0 0 30 30" aria-hidden="true">
+        <circle cx="15" cy="15" r="13" fill="#F6C531" stroke="#fff" stroke-width="3"/>
+        <circle cx="15" cy="15" r="8.5" fill="none" stroke="#D9A514" stroke-width="1.6"/>
+        <path d="M15 19.6c-3-2-4.6-3.6-4.6-5.4a2.3 2.3 0 0 1 4.6-.6 2.3 2.3 0 0 1 4.6.6c0 1.8-1.6 3.4-4.6 5.4z" fill="#D62F45"/>
+        <ellipse cx="10.5" cy="9.5" rx="3" ry="1.8" fill="#fff" opacity=".6" transform="rotate(-30 10.5 9.5)"/>
+      </svg>
+      <div><span class="n" id="monedas">240</span><small>en el bote</small></div>
+      <span class="mas" id="mas">+62</span>
+    </div>
+  </header>
+
+  <!-- La página del álbum -->
+  <section class="album" aria-labelledby="t-pagina">
+    <svg viewBox="0 0 362 416" role="img" aria-labelledby="t-pagina d-pagina">
+      <title id="t-pagina">Página del jardín de delante</title>
+      <desc id="d-pagina">Página del álbum con la casita de Mei y Cristina pegada en el centro, un manzano, un buzón, un banco hecho de dos mitades, un geranio, una gatita de fieltro, una regadera con purpurina y un cartel con sus nombres. Quedan cuatro huecos: columpio, conejito, girasol y pajarito.</desc>
+
+      <!-- pestañas de las páginas -->
+      <g font-family="Zen Kaku Gothic New" font-weight="900" font-size="12">
+        <path d="M46 36V14Q46 6 54 6H124Q132 6 132 14V36Z" fill="#F59BB8"/>
+        <path d="M62 15l2 4 4.4.5-3.3 3 .9 4.4-4-2.2-4 2.2.9-4.4-3.3-3 4.4-.5z" fill="#F6C531" stroke="#fff" stroke-width="1"/>
+        <text x="74" y="26" fill="#1C2433">Salón</text>
+        <path d="M138 36V12Q138 4 146 4H218Q226 4 226 12V36Z" fill="#FBE9A0"/>
+        <text x="182" y="24" fill="#1C2433" text-anchor="middle">Jardín</text>
+        <path d="M232 36V14Q232 6 240 6H318Q326 6 326 14V36Z" fill="#164E86" stroke="#9CC3EC" stroke-width="1.4" stroke-dasharray="3 2.4"/>
+        <rect x="244" y="19" width="10" height="8" rx="1.5" fill="#D6E7FA"/><path d="M246 19v-2.5a3 3 0 0 1 6 0V19" fill="none" stroke="#D6E7FA" stroke-width="1.6"/>
+        <text x="260" y="27" fill="#D6E7FA">Huerto</text>
+      </g>
+      <g transform="translate(0 32)">
+      <!-- anillas y lomo -->
+      <rect x="14" y="2" width="346" height="380" rx="12" fill="#13467A" opacity=".5" transform="translate(2 4)"/>
+      <rect x="14" y="2" width="346" height="380" rx="12" fill="#FBE9A0"/>
+      <rect x="14" y="2" width="346" height="380" rx="12" fill="url(#trama)"/>
+      <rect x="14" y="2" width="22" height="380" fill="#E9D27C" opacity=".55"/>
+      <g>
+        <circle cx="25" cy="58" r="5" fill="#164E86"/><circle cx="25" cy="150" r="5" fill="#164E86"/>
+        <circle cx="25" cy="242" r="5" fill="#164E86"/><circle cx="25" cy="334" r="5" fill="#164E86"/>
+        <path d="M2 58H25M2 150H25M2 242H25M2 334H25" stroke="url(#anilla)" stroke-width="7" stroke-linecap="round"/>
+      </g>
+
+      <!-- lo impreso en la página -->
+      <path d="M36 286C90 268 150 274 196 278C250 282 300 266 358 276V374Q358 382 350 382H36Z" fill="#F2D56E"/>
+      <g fill="#ECC955">
+        <ellipse cx="190" cy="296" rx="9" ry="4"/><ellipse cx="182" cy="314" rx="8" ry="3.6"/>
+        <ellipse cx="186" cy="334" rx="9" ry="4"/><ellipse cx="180" cy="356" rx="8" ry="3.6"/>
+      </g>
+      <g stroke="#E2BE4A" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M60 368l3-8 3 8M262 372l3-8 3 8M120 366l2-6 2 6"/>
+      </g>
+      <text x="44" y="30" font-family="Mochiy Pop One" font-size="14" fill="#1C2433">El jardín de delante</text>
+      <text x="344" y="30" font-family="Zen Kaku Gothic New" font-weight="900" font-size="11" fill="#6B5410" text-anchor="end">pág. 3</text>
+
+      <!-- huecos vacíos (impresos) -->
+      <g class="slot" id="slot8">
+        <rect x="34" y="166" width="42" height="72" rx="9" fill="#F5DB82" stroke="#C9A532" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M44 174V222M66 174V222M40 222H70v6H40Z" stroke="#E7C65A" stroke-width="3" fill="#E7C65A"/>
+        <text x="40" y="234" font-family="Zen Kaku Gothic New" font-weight="900" font-size="10" fill="#6B5410">8</text>
+      </g>
+      <g class="slot" id="slot9">
+        <rect x="128" y="292" width="48" height="56" rx="10" fill="#F5DB82" stroke="#C9A532" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <g fill="#E7C65A"><ellipse cx="156" cy="330" rx="14" ry="10"/><circle cx="146" cy="318" r="8"/><ellipse cx="143" cy="305" rx="3.5" ry="8"/><ellipse cx="150" cy="305" rx="3.5" ry="8"/></g>
+        <text x="133" y="344" font-family="Zen Kaku Gothic New" font-weight="900" font-size="10" fill="#6B5410">9</text>
+      </g>
+      <g class="slot" id="slot11">
+        <rect x="296" y="146" width="50" height="116" rx="10" fill="#F5DB82" stroke="#C9A532" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <g fill="#E7C65A"><path d="M320 186V254" stroke="#E7C65A" stroke-width="4"/><circle cx="321" cy="178" r="15"/><ellipse cx="310" cy="222" rx="9" ry="4" transform="rotate(-25 310 222)"/></g>
+        <text x="301" y="258" font-family="Zen Kaku Gothic New" font-weight="900" font-size="10" fill="#6B5410">11</text>
+      </g>
+      <g class="slot" id="slot12">
+        <rect x="290" y="44" width="56" height="48" rx="10" fill="#F5DB82" stroke="#C9A532" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M304 74c0-10 8-16 18-14l8-6v8c4 4 4 12-4 16-8 3-16 2-22-4z" fill="#E7C65A"/>
+        <text x="295" y="88" font-family="Zen Kaku Gothic New" font-weight="900" font-size="10" fill="#6B5410">12</text>
+      </g>
+
+      <!-- MANZANO (hinchada) -->
+      <g filter="url(#hinchada)" transform="translate(26 54)">
+        <g fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round">
+          <circle cx="56" cy="54" r="40"/><circle cx="30" cy="82" r="24"/><circle cx="80" cy="82" r="24"/>
+          <path d="M49 96h14v100q3 12 14 16H35q11-4 14-16z"/>
+        </g>
+        <path d="M49 96h14v100q3 12 14 16H35q11-4 14-16z" fill="#9A6337"/>
+        <path d="M55 104v96" stroke="#B9814D" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#3FA34D"><circle cx="56" cy="54" r="40"/><circle cx="30" cy="82" r="24"/><circle cx="80" cy="82" r="24"/></g>
+        <path d="M22 96a24 24 0 0 0 46 2a40 40 0 0 0 34-10a24 24 0 0 1-44 18a24 24 0 0 1-36-10z" fill="#2C8A3C" opacity=".6"/>
+        <g fill="#7CCB6E"><ellipse cx="40" cy="34" rx="7" ry="4" transform="rotate(-30 40 34)"/><ellipse cx="66" cy="26" rx="5" ry="3" transform="rotate(20 66 26)"/></g>
+        <g fill="#E2384D"><circle cx="36" cy="58" r="6"/><circle cx="70" cy="44" r="6"/><circle cx="84" cy="84" r="6"/><circle cx="54" cy="80" r="6"/><circle cx="24" cy="90" r="5.5"/></g>
+        <g fill="#fff" opacity=".8"><circle cx="34" cy="56" r="1.6"/><circle cx="68" cy="42" r="1.6"/><circle cx="82" cy="82" r="1.6"/><circle cx="52" cy="78" r="1.6"/><circle cx="22" cy="88" r="1.5"/></g>
+      </g>
+
+      <!-- COLUMPIO nuevo (hueco 8) -->
+      <g class="nueva" id="nueva8" filter="url(#hinchada)">
+        <use href="#art-columpio" transform="translate(35 156)"/>
+      </g>
+
+      <!-- LA CASITA (hinchada) -->
+      <g filter="url(#hinchada)" transform="translate(118 48)">
+        <g fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round">
+          <path d="M2 92L80 10L158 92Z"/><rect x="12" y="84" width="136" height="146" rx="6"/><rect x="116" y="22" width="20" height="44"/>
+        </g>
+        <rect x="116" y="24" width="20" height="44" fill="#E2384D"/>
+        <rect x="112" y="18" width="28" height="10" rx="3" fill="#B92539"/>
+        <rect x="12" y="84" width="136" height="146" rx="6" fill="#F59BB8"/>
+        <rect x="12" y="212" width="136" height="18" rx="4" fill="#EC85A5"/>
+        <path d="M2 92L80 10L158 92Z" fill="#3FA34D"/>
+        <path d="M2 92L80 10L158 92Z" fill="url(#tejas)"/>
+        <path d="M2 92L80 10L158 92" fill="none" stroke="#2C8A3C" stroke-width="3" stroke-linejoin="round"/>
+        <!-- ventanuco -->
+        <circle cx="80" cy="58" r="11" fill="#FFE58A" stroke="#fff" stroke-width="3"/>
+        <path d="M80 63c-3.4-2.3-5-4-5-6a2.4 2.4 0 0 1 5-.6 2.4 2.4 0 0 1 5 .6c0 2-1.6 3.7-5 6z" fill="#E2384D"/>
+        <!-- ventana de Mei -->
+        <circle cx="44" cy="134" r="19" fill="#FFE58A" stroke="#fff" stroke-width="4"/>
+        <clipPath id="vMei"><circle cx="44" cy="134" r="17"/></clipPath>
+        <path clip-path="url(#vMei)" d="M24 114H40Q36 126 31 132Q28 140 30 154H24ZM64 114H48Q52 126 57 132Q60 140 58 154H64Z" fill="#F6C531"/>
+        <path d="M44 116v36M26 134h36" stroke="#fff" stroke-width="2.4"/>
+        <rect x="24" y="154" width="40" height="9" rx="2.5" fill="#1E64A8"/>
+        <g><circle cx="31" cy="152" r="3.4" fill="#F6C531"/><circle cx="40" cy="151" r="3.4" fill="#fff"/><circle cx="49" cy="152" r="3.4" fill="#F6C531"/><circle cx="57" cy="151" r="3.4" fill="#fff"/></g>
+        <!-- ventana de Cristina -->
+        <circle cx="116" cy="134" r="19" fill="#FFE58A" stroke="#fff" stroke-width="4"/>
+        <clipPath id="vCri"><circle cx="116" cy="134" r="17"/></clipPath>
+        <path clip-path="url(#vCri)" d="M96 114H112Q108 126 103 132Q100 140 102 154H96ZM136 114H120Q124 126 129 132Q132 140 130 154H136Z" fill="#E2384D"/>
+        <path d="M116 116v36M98 134h36" stroke="#fff" stroke-width="2.4"/>
+        <rect x="96" y="154" width="40" height="9" rx="2.5" fill="#1E64A8"/>
+        <g><circle cx="103" cy="152" r="3.4" fill="#E2384D"/><circle cx="112" cy="151" r="3.4" fill="#F59BB8"/><circle cx="121" cy="152" r="3.4" fill="#E2384D"/><circle cx="129" cy="151" r="3.4" fill="#F59BB8"/></g>
+        <!-- placas con nombre, tipo cinta rotuladora -->
+        <rect x="27" y="168" width="34" height="14" rx="2" fill="#1C2433"/>
+        <text x="44" y="179" font-family="Mochiy Pop One" font-size="10" fill="#fff" text-anchor="middle">Mei</text>
+        <rect x="91" y="168" width="50" height="14" rx="2" fill="#1C2433"/>
+        <text x="116" y="179" font-family="Mochiy Pop One" font-size="9.5" fill="#fff" text-anchor="middle">Cristina</text>
+        <!-- puerta -->
+        <path d="M64 230V192a16 16 0 0 1 32 0V230Z" fill="#1E64A8"/>
+        <path d="M68 230V194a12 12 0 0 1 24 0V230" fill="none" stroke="#3C82C6" stroke-width="2"/>
+        <circle cx="90" cy="212" r="2.2" fill="#F6C531"/>
+        <path d="M80 200c-2.6-1.8-4-3.1-4-4.6a1.9 1.9 0 0 1 4-.5 1.9 1.9 0 0 1 4 .5c0 1.5-1.4 2.8-4 4.6z" fill="#F59BB8"/>
+      </g>
+
+      <!-- GERANIO (brillante) -->
+      <g filter="url(#brillo)"><use href="#art-geranio" transform="translate(126 232)"/></g>
+
+      <!-- GATITA DE FIELTRO -->
+      <g filter="url(#mate)" transform="translate(218 236)">
+        <g fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round">
+          <ellipse cx="22" cy="30" rx="18" ry="11"/><circle cx="12" cy="20" r="10"/><path d="M4 14l2-11 7 7zM14 10l6-8 3 10z"/><path d="M36 34q10-2 6-14" stroke-width="13" fill="none"/>
+        </g>
+        <g filter="url(#fieltro)">
+          <path d="M36 34q10-2 6-14" stroke="#F29A3D" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="22" cy="30" rx="18" ry="11" fill="#F29A3D"/>
+          <path d="M4 14l2-11 7 7zM14 10l6-8 3 10z" fill="#F29A3D"/>
+          <circle cx="12" cy="20" r="10" fill="#F29A3D"/>
+          <path d="M24 22v14M30 22v15M18 24v10" stroke="#D9792A" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="11" cy="25" rx="5" ry="3.2" fill="#FBE3C4"/>
+        </g>
+        <path d="M6 19q2 2 4 0M13 19q2 2 4 0" stroke="#1C2433" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="11" cy="23.5" r="1" fill="#D9517D"/>
+      </g>
+
+      <!-- REGADERA CON PURPURINA -->
+      <g filter="url(#brillo)" transform="translate(254 244)">
+        <g fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="12" y="12" width="24" height="22" rx="5"/><path d="M12 20L2 8" stroke-width="13"/><path d="M18 12q6-12 14 0" fill="none" stroke-width="12"/>
+        </g>
+        <path d="M18 12q6-12 14 0" fill="none" stroke="#E2384D" stroke-width="3.4"/>
+        <path d="M13 22L3 9" stroke="#E2384D" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="2.5" cy="8" rx="3.2" ry="2" fill="#E2384D" transform="rotate(-50 2.5 8)"/>
+        <rect x="12" y="12" width="24" height="22" rx="5" fill="#E2384D"/>
+        <rect x="12" y="12" width="24" height="22" rx="5" fill="url(#purpurina)"/>
+        <path d="M13 22L3 9" stroke="url(#purpurina)" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="chispa" d="M30 6l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff"/>
+        <path class="chispa b" d="M16 30l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#fff"/>
+      </g>
+
+      <!-- BANCO DE MITADES: dos pegatinas que solo existen juntas -->
+      <g transform="translate(26 290)">
+        <g filter="url(#hinchada)">
+          <g fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round">
+            <path d="M4 4H50L46 14L50 24L46 34L50 44V50H4Z"/>
+          </g>
+          <rect x="6" y="6" width="44" height="7" rx="3" fill="#C98B4E"/>
+          <rect x="6" y="16" width="44" height="7" rx="3" fill="#C98B4E"/>
+          <rect x="4" y="28" width="46" height="8" rx="3" fill="#B5773F"/>
+          <path d="M10 36V50M10 6V28" stroke="#1E64A8" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g filter="url(#hinchada)" transform="rotate(2.5 72 28) translate(1 -1.5)">
+          <g fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round">
+            <path d="M51 4H96V50H51V44L47 34L51 24L47 14Z"/>
+          </g>
+          <rect x="50" y="6" width="44" height="7" rx="3" fill="#C98B4E"/>
+          <rect x="50" y="16" width="44" height="7" rx="3" fill="#C98B4E"/>
+          <rect x="50" y="28" width="46" height="8" rx="3" fill="#B5773F"/>
+          <path d="M90 36V50M90 6V28" stroke="#1E64A8" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <path d="M50 2l-4 10 4 10-4 10 4 10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+        <g transform="translate(40 -10)" filter="url(#brillo)">
+          <path d="M10 18C3 13 0 9.5 0 6a5 5 0 0 1 10-1.4A5 5 0 0 1 20 6c0 3.5-3 7-10 12z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M10 18C3 13 0 9.5 0 6a5 5 0 0 1 10-1.4A5 5 0 0 1 20 6c0 3.5-3 7-10 12z" fill="#D9517D"/>
+        </g>
+      </g>
+
+      <!-- CONEJITO nuevo (hueco 9) -->
+      <g class="nueva" id="nueva9" filter="url(#mate)"><use href="#art-conejito" transform="translate(128 292)"/></g>
+
+      <!-- CARTEL con la esquina levantada -->
+      <g transform="translate(182 300)">
+        <ellipse cx="110" cy="46" rx="12" ry="6" fill="#6B5210" opacity=".35" filter="url(#borroso)"/>
+        <g filter="url(#brillo)">
+          <path d="M8 0H106Q114 0 114 8V32L96 50H8Q0 50 0 42V8Q0 0 8 0Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M8 0H106Q114 0 114 8V32L96 50H8Q0 50 0 42V8Q0 0 8 0Z" fill="#D62F45"/>
+          <path d="M9 5H104Q109 5 109 10V30L94 45H9Q5 45 5 41V9Q5 5 9 5Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 2.4" opacity=".8"/>
+          <text x="52" y="30" font-family="Mochiy Pop One" font-size="11.5" fill="#fff" text-anchor="middle">Mei y Cristina</text>
+        </g>
+        <path d="M118 30L94 54Q92 41 95 30Q106 27 118 30Z" fill="#6B5210" opacity=".22" filter="url(#borroso)" transform="translate(-3 3)"/>
+        <path d="M118 29.5L94.5 53Q91 40 95 29Q107 26 118 29.5Z" fill="url(#dorso)" stroke="#E9E3D2" stroke-width=".8"/>
+        <path d="M118 29.5L94.5 53" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+
+      <!-- BUZÓN (brillante) -->
+      <g filter="url(#brillo)" transform="translate(300 270)">
+        <g fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round">
+          <rect x="17" y="34" width="9" height="50"/><path d="M4 36V20a14 14 0 0 1 28 0V36Z"/><path d="M33 6h11v8H36v20h-3Z"/>
+        </g>
+        <rect x="17" y="34" width="9" height="50" fill="#9A6337"/>
+        <path d="M4 36V20a14 14 0 0 1 28 0V36Z" fill="#1E64A8"/>
+        <path d="M8 36V21a10 10 0 0 1 10-10" fill="none" stroke="#4A8DD0" stroke-width="2" stroke-linecap="round"/>
+        <rect x="9" y="22" width="18" height="4" rx="2" fill="#123F6B"/>
+        <rect x="11" y="15" width="14" height="9" rx="1.2" fill="#fff" transform="rotate(-8 18 19)"/>
+        <path d="M11.5 16l6.5 4.5 6.5-5.5" fill="none" stroke="#D62F45" stroke-width="1.2" transform="rotate(-8 18 19)"/>
+        <rect x="33" y="6" width="3" height="28" fill="#D62F45"/>
+        <rect x="35" y="6" width="9" height="8" rx="1.5" fill="#D62F45"/>
+      </g>
+      <!-- brillo del papel siliconado -->
+      <rect x="14" y="2" width="346" height="380" rx="12" fill="url(#brilloPagina)" pointer-events="none"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- Progreso conjunto: hoja de puntos -->
+  <section class="hoja" aria-labelledby="t-hoja">
+    <div class="hoja-cab">
+      <h2 id="t-hoja">Hacia la página del huerto</h2>
+      <span class="km"><b id="km">23</b> de 40 km juntas</span>
+    </div>
+    <div class="puntos">
+      <svg id="puntos" viewBox="0 0 334 52" role="img" aria-label="Hoja de 40 puntos, uno por kilómetro: 23 pegados"></svg>
+      <div class="caracolina" id="caracolina" aria-hidden="true">
+        <svg viewBox="-4 -4 52 42"><g filter="url(#hinchada)"><use href="#art-caracolina"/></g></svg>
+      </div>
+    </div>
+    <div class="leyenda" aria-label="Esta semana">
+      <span><i class="m"></i>Mei, 5,1 km</span>
+      <span><i class="c"></i>Cristina, <span id="kmC">8,0</span> km</span>
+      <span><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 18C3 13 0 9.5 0 6a5 5 0 0 1 10-1.4A5 5 0 0 1 20 6c0 3.5-3 7-10 12z" fill="#D9517D"/></svg>jueves, las dos</span>
+    </div>
+  </section>
+
+  <!-- Lo último -->
+  <section class="ultimo" aria-live="polite" id="ultimo">
+    <svg class="pack" viewBox="0 0 54 70" aria-hidden="true" id="miniPack">
+      <path d="M3 8l3-5 3 5 3-5 3 5 3-5 3 5 3-5 3 5 3-5 3 5 3-5 3 5 3-5 3 5 3-5 3 5V62l-3 5-3-5-3 5-3-5-3 5-3-5-3 5-3-5-3 5-3-5-3 5-3-5-3 5-3-5-3 5-3-5Z" fill="#D62F45"/>
+      <rect x="3" y="8" width="48" height="5" fill="#B92539"/><rect x="3" y="57" width="48" height="5" fill="#B92539"/>
+      <circle cx="27" cy="34" r="13" fill="#F6C531"/>
+      <path d="M27 41c-4.6-3.1-7-5.5-7-8a3.5 3.5 0 0 1 7-.9 3.5 3.5 0 0 1 7 .9c0 2.5-2.4 4.9-7 8z" fill="#fff"/>
+      <path d="M8 20l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1zM45 44l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#fff"/>
+      <rect x="3" y="3" width="48" height="64" fill="url(#foil)"/>
+    </svg>
+    <div class="txt">
+      <p id="ultimoTxt"><b>Cristina</b> ha corrido 4,2 km. Ha llegado un sobre para el álbum.</p>
+      <button class="btn-sobre" id="abrir" type="button">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14v10H2z" fill="#F6C531"/><path d="M2 5l7 5 7-5" fill="none" stroke="#1C2433" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span id="abrirTxt">Abrir el sobre</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Acción principal -->
+  <nav class="accion" aria-label="Acciones">
+    <button class="correr" type="button">
+      <svg viewBox="0 0 30 30" aria-hidden="true">
+        <path d="M4 20c0-3 2-4 4-4.5l4-6.5 4 2 3 4c3 0 7 1.5 7 4.5v2H4z" fill="#fff"/>
+        <path d="M4 22.5h22" stroke="#FFD3DC" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M11 13l2 1.2M13 11l2 1.2" stroke="#D62F45" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="21" cy="18.5" r="1.4" fill="#F6C531"/>
+      </svg>
+      Salir a correr
+    </button>
+    <button class="papeleria" type="button" aria-label="Papelería: comprar pegatinas con monedas">
+      <svg viewBox="0 0 30 26" aria-hidden="true">
+        <path d="M2 8h26l-2 5H4z" fill="#fff"/>
+        <path d="M2 8l3-6h20l3 6" fill="#D62F45"/>
+        <path d="M9 2l-2 6M15 2v6M21 2l2 6" stroke="#fff" stroke-width="2.4"/>
+        <rect x="5" y="13" width="20" height="11" rx="1.5" fill="#DCEAFB"/>
+        <rect x="9" y="16" width="6" height="8" rx="1" fill="#F6C531"/>
+        <circle cx="20" cy="18" r="2.6" fill="#F59BB8"/>
+      </svg>
+      Papelería
+    </button>
+  </nav>
+</main>
+
+<!-- Hoja inferior: abrir el sobre -->
+<div class="velo" id="velo"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="t-sobre" aria-hidden="true">
+  <div class="asa"></div>
+  <h2 id="t-sobre">El sobre de Cristina</h2>
+  <p class="sub">4,2 km: 42 monedas, más 20 por salir</p>
+  <div class="abanico">
+    <div class="pega p1">
+      <svg viewBox="-8 -6 56 96" aria-hidden="true"><g filter="url(#hinchada)"><use href="#art-columpio"/></g></svg>
+      <span>Columpio</span><em>hinchada</em>
+    </div>
+    <div class="pega p2">
+      <svg viewBox="-8 -14 64 76" aria-hidden="true"><g filter="url(#mate)"><use href="#art-conejito"/></g></svg>
+      <span>Conejito</span><em>de fieltro</em>
+    </div>
+    <div class="pega p3">
+      <svg viewBox="-8 -10 56 68" aria-hidden="true"><g filter="url(#brillo)"><use href="#art-geranio"/></g></svg>
+      <span>Geranio</span><em class="repe">repe</em>
+    </div>
+    <svg class="packbig" viewBox="0 0 120 72" aria-hidden="true">
+      <path d="M4 18H116V66l-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5-4-5-4 5Z" fill="#D62F45"/>
+      <rect x="4" y="58" width="112" height="6" fill="#B92539"/>
+      <path d="M4 18c18 4 30-3 46 1s30-2 66 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="60" cy="40" r="12" fill="#F6C531"/>
+      <path d="M60 47c-4.3-2.9-6.5-5.1-6.5-7.4a3.2 3.2 0 0 1 6.5-.8 3.2 3.2 0 0 1 6.5.8c0 2.3-2.2 4.5-6.5 7.4z" fill="#fff"/>
+      <g class="tira"><path d="M4 18V6l4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5V18c-36-2-50 3-66-1s-28 3-46-1z" fill="#D62F45"/><rect x="4" y="8" width="112" height="5" fill="#B92539"/></g>
+    </svg>
+  </div>
+  <button class="pegar" id="pegar" type="button">Pegarlas en el álbum</button>
+  <p class="nota">El geranio repe va a tu taco de cambios, por si Cristina lo quiere.</p>
+</section>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svgPuntos = document.getElementById('puntos');
+  const caracolina = document.getElementById('caracolina');
+  const heart = 'M0 3.6C-3.6 1-5 -.8-5 -2.6a2.5 2.5 0 0 1 5-.7 2.5 2.5 0 0 1 5 .7c0 1.8-1.4 3.6-5 6.2z';
+
+  // 23 km este mes: semanas anteriores, lunes (Mei), martes (Cristina) y el jueves de las dos
+  const base = ['m','m','m','m','c','c','c','c','c','c','m','m','m','c','c','c','c','c','hm','hm','hc','hc','hc'];
+  let seq = base.slice();
+  const col = i => i % 20, row = i => Math.floor(i / 20);
+  const cx = i => 9 + col(i) * 16.3, cy = i => 13 + row(i) * 26;
+
+  function dibujar(nuevos = 0) {
+    svgPuntos.innerHTML = '';
+    for (let i = 0; i < 40; i++) {
+      const x = cx(i), y = cy(i), t = seq[i];
+      if (i === 39) { // la estrella del huerto
+        const g = document.createElementNS(NS, 'g');
+        g.innerHTML = `<path d="M${x} ${y-8}l2.4 5 5.4.6-4 3.7 1.1 5.4-4.9-2.7-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="${t ? '#3FA34D' : 'none'}" stroke="#3FA34D" stroke-width="1.4" stroke-dasharray="${t ? 0 : '2.5 1.8'}"/>`;
+        svgPuntos.appendChild(g); continue;
+      }
+      if (!t) {
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 5.8);
+        c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#C7CDD8'); c.setAttribute('stroke-width', 1.1); c.setAttribute('stroke-dasharray', '2.4 1.6');
+        svgPuntos.appendChild(c); continue;
+      }
+      const g = document.createElementNS(NS, 'g');
+      const esM = t.endsWith('m');
+      const fill = esM ? '#F6C531' : '#F59BB8', ring = esM ? '#C99A12' : '#D9517D';
+      if (t.startsWith('h')) {
+        g.innerHTML = `<path transform="translate(${x} ${y}) scale(1.25)" d="${heart}" fill="${fill}" stroke="${ring}" stroke-width="1.1"/>`;
+      } else {
+        g.innerHTML = `<circle cx="${x}" cy="${y}" r="6.2" fill="${fill}" stroke="${ring}" stroke-width="1.3"/><ellipse cx="${x-2}" cy="${y-2.4}" rx="2.2" ry="1.3" fill="#fff" opacity=".7"/>`;
+      }
+      if (nuevos && i >= seq.length - nuevos) { g.classList.add('punto-nuevo'); g.style.animationDelay = ((i - (seq.length - nuevos)) * 0.18 + .2) + 's'; }
+      svgPuntos.appendChild(g);
+    }
+    // Caracolina, encima del siguiente punto
+    const n = Math.min(seq.length, 39);
+    caracolina.style.left = `calc(${(cx(n) / 334) * 100}% - 9px)`;
+    caracolina.style.top = `calc(${(cy(n) / 52) * 100}% - 22px)`;
+  }
+  dibujar();
+
+  // contador de monedas
+  const monedas = document.getElementById('monedas'), bote = document.getElementById('bote'), mas = document.getElementById('mas');
+  function contar(de, a, ms) {
+    if (reduce) { monedas.textContent = a; return; }
+    const t0 = performance.now();
+    const paso = t => { const p = Math.min(1, (t - t0) / ms); const e = 1 - Math.pow(1 - p, 3);
+      monedas.textContent = Math.round(de + (a - de) * e); if (p < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+
+  const sheet = document.getElementById('sheet'), velo = document.getElementById('velo');
+  const abrir = document.getElementById('abrir'), abrirTxt = document.getElementById('abrirTxt'), pegar = document.getElementById('pegar');
+  const ultimoTxt = document.getElementById('ultimoTxt');
+  let estado = 'inicio';
+
+  function abrirSobre() {
+    sheet.setAttribute('aria-hidden', 'false');
+    sheet.classList.add('on'); velo.classList.add('on');
+    setTimeout(() => sheet.classList.add('abierto'), reduce ? 0 : 450);
+    setTimeout(() => pegar.focus(), reduce ? 0 : 600);
+  }
+  function cerrarYPegar() {
+    sheet.classList.remove('on'); velo.classList.remove('on');
+    sheet.setAttribute('aria-hidden', 'true');
+    const d = reduce ? 0 : 1;
+    // los 4,2 km de Cristina: cuatro puntos nuevos
+    seq = base.concat(['c','c','c','c']);
+    document.getElementById('km').textContent = '27,2';
+    document.getElementById('kmC').textContent = '12,2';
+    svgPuntos.setAttribute('aria-label', 'Hoja de 40 puntos, uno por kilómetro: 27 pegados');
+    setTimeout(() => dibujar(4), 350 * d);
+    // monedas: 42 + 20
+    setTimeout(() => {
+      contar(240, 302, 900); mas.classList.add('on');
+      bote.setAttribute('aria-label', 'Bote común: 302 monedas');
+      setTimeout(() => mas.classList.remove('on'), 1800);
+    }, 500 * d);
+    // la prensa: columpio y conejito a sus huecos
+    setTimeout(() => { document.getElementById('slot8').style.opacity = 0; document.getElementById('nueva8').classList.add('pegada'); }, 700 * d);
+    setTimeout(() => { document.getElementById('slot9').style.opacity = 0; document.getElementById('nueva9').classList.add('pegada'); document.getElementById('pegadas').textContent = '10'; }, 1000 * d);
+    ultimoTxt.innerHTML = '<b>Pegados</b> el columpio y el conejito. Caracolina ha avanzado 4 puntos.';
+    abrirTxt.textContent = 'Volver a verlo';
+    document.getElementById('miniPack').style.opacity = .45;
+    estado = 'hecho';
+    abrir.focus();
+  }
+  function reiniciar() {
+    seq = base.slice(); dibujar();
+    document.getElementById('km').textContent = '23';
+    document.getElementById('kmC').textContent = '8,0';
+    monedas.textContent = '240'; bote.setAttribute('aria-label', 'Bote común: 240 monedas');
+    ['8','9'].forEach(n => { document.getElementById('slot' + n).style.opacity = 1; document.getElementById('nueva' + n).classList.remove('pegada'); });
+    document.getElementById('pegadas').textContent = '8';
+    ultimoTxt.innerHTML = '<b>Cristina</b> ha corrido 4,2 km. Ha llegado un sobre para el álbum.';
+    abrirTxt.textContent = 'Abrir el sobre';
+    document.getElementById('miniPack').style.opacity = 1;
+    sheet.classList.remove('abierto');
+    estado = 'inicio';
+  }
+  abrir.addEventListener('click', () => estado === 'inicio' ? abrirSobre() : reiniciar());
+  pegar.addEventListener('click', cerrarYPegar);
+  velo.addEventListener('click', cerrarYPegar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('on')) cerrarYPegar(); });
+})();
+</script>
+</body>
+</html>

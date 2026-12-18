@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<pattern id="recibidor-papel-lazos" patternUnits="userSpaceOnUse" width="64" height="64">
+<rect x="0" y="0" width="64" height="64" rx="0" fill="#FCDCCF" stroke="none"/>
+<g opacity="0.28">
+<g transform="translate(17 17)">
+<path d="M0 -1C-14 -14 -16 8 -6 5L0 2C16 14 16 -14 0 -1Z" fill="#F4A3A0" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="3" ry="3" fill="#F4A3A0" stroke="#4A2832"/>
+</g>
+<g transform="translate(47 45)">
+<path d="M0 -1C-14 -14 -16 8 -6 5L0 2C16 14 16 -14 0 -1Z" fill="#F4A3A0" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="3" ry="3" fill="#F4A3A0" stroke="#4A2832"/>
+</g>
+</g>
+</pattern>
+</svg>

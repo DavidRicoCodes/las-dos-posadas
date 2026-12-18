@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(208 178)">
+<path d="M0 0L17 12L4 28Z" fill="#F4A3A0" stroke="#4A2832"/>
+</g>
+<g transform="translate(223 211)">
+<path d="M0 0L17 12L4 28Z" fill="#FCE0B8" stroke="#4A2832"/>
+</g>
+<g transform="translate(253 240)">
+<g transform="rotate(-21)">
+<path d="M0 0L17 12L4 28Z" fill="#D4C6F0" stroke="#4A2832"/>
+</g>
+</g>
+<g transform="translate(275 257)">
+<path d="M0 0L17 12L4 28Z" fill="#B5E3CC" stroke="#4A2832"/>
+</g>
+</g>
+</svg>

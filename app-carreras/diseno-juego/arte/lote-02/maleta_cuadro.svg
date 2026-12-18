@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(34 208)">
+<g opacity="0.12">
+<ellipse cx="28" cy="52" rx="27" ry="3.8" fill="#4A2832" stroke="none"/>
+</g>
+<path d="M4 26L10 18L47 19L53 26L52 50Q36 53 5 51Z" fill="#EBB574" stroke="#4A2832"/>
+<path d="M6 31H52V38H6ZM6 43H52V48H6Z" fill="#C4874D" stroke="none"/>
+<path d="M11 25L16 20H21L18 26V50H11ZM36 26L39 20H44L43 26V50H36Z" fill="#F6E3C3" stroke="none"/>
+<path d="M4 27Q20 28 53 26M5 35Q31 34 52 35" fill="none" stroke="#4A2832"/>
+<rect x="11" y="31" width="7" height="9" rx="1" fill="#EBB574" stroke="#4A2832"/>
+<rect x="36" y="31" width="7" height="9" rx="1" fill="#EBB574" stroke="#4A2832"/>
+<path d="M22 37Q22 48 32 44L33 37" fill="none" stroke="#4A2832"/>
+<g transform="translate(11 13)">
+<g transform="rotate(-4)">
+<path d="M32 0L31 9Q14 10 3 9Q-2 5 3 0Z" fill="#6F9FCF" stroke="#4A2832"/>
+<path d="M7 2Q5 5 7 7H30V2Z" fill="#FFF5E3" stroke="none"/>
+</g>
+</g>
+<path d="M31 17H36V26L33 24L31 26Z" fill="#EE6F87" stroke="none"/>
+</g>
+</g>
+</svg>

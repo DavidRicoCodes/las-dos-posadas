@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="accesorio">
+<path d="M41 19Q48 7 54 15Q52 22 41 19Z" fill="#7FB06A" stroke="#4A2832"/>
+<g transform="translate(39 18)">
+<path d="M-3 -3C-3 -9 5 -9 4 -3C11 -3 9 4 4 3C5 10 -3 9 -3 4C-10 5 -10 -3 -3 -3Z" fill="#EE6F87" stroke="#4A2832"/>
+<ellipse cx="0" cy="0" rx="2.7" ry="2.7" fill="#EBB574" stroke="none"/>
+</g>
+</g>
+</svg>

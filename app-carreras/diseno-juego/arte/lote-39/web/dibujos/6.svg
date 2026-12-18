@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(349 803)">
+<g transform="rotate(-7)">
+<rect x="-213.5" y="-80" width="427" height="160" rx="80" fill="#BCAAFB" stroke="#23203C" />
+</g>
+</g>
+<g transform="translate(737 881)">
+<g transform="rotate(13)">
+<rect x="-207.0" y="-80" width="414" height="160" rx="80" fill="#BDD85F" stroke="#23203C" />
+</g>
+</g>
+<g transform="translate(375 1039)">
+<g transform="rotate(6)">
+<rect x="-215.0" y="-80" width="430" height="160" rx="80" fill="#FFC054" stroke="#23203C" />
+</g>
+</g>
+<g transform="translate(755 1176)">
+<g transform="rotate(-9)">
+<rect x="-200.0" y="-80" width="400" height="160" rx="80" fill="#99D5DD" stroke="#23203C" />
+</g>
+</g>
+<g transform="translate(396 1325)">
+<g transform="rotate(-12)">
+<rect x="-256.5" y="-80" width="513" height="160" rx="80" fill="#FFB9C1" stroke="#23203C" />
+</g>
+</g>
+<g transform="translate(747 727)">
+<g transform="rotate(0)">
+<path d="M0 -43 Q4 -4 43 0 Q4 4 0 43 Q-4 4 -43 0 Q-4 -4 0 -43Z" fill="#23203C" stroke="none" />
+</g>
+</g>
+<g transform="translate(190 1174)">
+<g transform="rotate(0)">
+<path d="M0 -44 Q4 -4 44 0 Q4 4 0 44 Q-4 4 -44 0 Q-4 -4 0 -44Z" fill="#EE523F" stroke="none" />
+</g>
+</g>
+</svg>

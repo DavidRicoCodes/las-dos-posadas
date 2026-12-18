@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="vista">
+<rect x="55" y="43" width="86" height="78" rx="0" fill="#414974" stroke="none"/>
+<path d="M55 71Q97 66 141 72V121H55Z" fill="#526996" stroke="none"/>
+<g transform="translate(121 59)">
+<path d="M5 -14C-16 -16 -18 12 0 14Q10 15 14 4C2 10 -7 -6 5 -14Z" fill="#FCE0B8" stroke="none"/>
+</g>
+<path d="M65.6 49.0L66.4 51.6L68.9 52.3L66.8 53.9L66.8 56.6L64.7 54.9L62.2 55.8L63.1 53.3L61.4 51.2L64.1 51.3Z" fill="#FFF5E3" stroke="none"/>
+<path d="M87.5 58.0L88.0 60.0L90.0 60.5L88.3 61.7L88.4 63.7L86.8 62.5L84.9 63.1L85.5 61.2L84.3 59.7L86.3 59.7Z" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="108" cy="49" rx="1" ry="1" fill="#FFF5E3" stroke="none"/>
+<path d="M55 87L68 74L77 78L88 65L102 78L111 73L126 82L141 69V121H55Z" fill="#5F81AF" stroke="none"/>
+<path d="M55 84Q103 94 141 80V121H55Z" fill="#4C5E8A" stroke="none"/>
+<path d="M55 99L114 88L55 106Z M55 114L118 90L72 121H55Z M141 93L120 99L141 98Z M141 103L112 117L141 111Z" fill="#5F81AF" stroke="none"/>
+<path d="M87 121Q131 102 121 88Q142 99 104 121Z" fill="#CFE4F3" stroke="none"/>
+<path d="M70 114L73 91H79L79 113Z" fill="#C4874D" stroke="#4A2832"/>
+<path d="M59 93Q54 84 62 79Q61 66 73 66Q85 61 88 77Q97 81 91 91Q85 101 76 96Q64 102 59 93Z" fill="#414974" stroke="#4A2832"/>
+<ellipse cx="67" cy="84" rx="3.8" ry="4.7" fill="#FCE0B8" stroke="none"/>
+<ellipse cx="78" cy="74" rx="3.8" ry="4.7" fill="#FCE0B8" stroke="none"/>
+<ellipse cx="84" cy="88" rx="3.8" ry="4.7" fill="#FCE0B8" stroke="none"/>
+</g>
+</svg>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El zócalo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caprasimo&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cal:#F2F4F3;          /* pared encalada, con su punto de añil */
+    --anil:#2A4C9E;         /* el zócalo pintado de la pared */
+    --anil-hondo:#1D3878;
+    --cobalto:#22489C;
+    --manganeso:#5E3552;
+    --antimonio:#E39A2B;
+    --amarillo:#EFC24E;
+    --cobre:#3E8A5B;
+    --cobre-hondo:#2F6B47;
+    --esmalte:#F8F8F3;
+    --bizcocho:#E8D8C3;     /* barro cocido sin esmaltar */
+    --carbon:#5B4B3E;       /* el estarcido */
+    --display:"Caprasimo", Georgia, serif;
+    --texto:"Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--cal);color:var(--anil-hondo);font-family:var(--texto);font-size:16px;line-height:1.4;
+    min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;
+    -webkit-tap-highlight-color:transparent;
+  }
+  ::selection{background:var(--amarillo);color:var(--anil-hondo)}
+  :focus-visible{outline:3px solid var(--antimonio);outline-offset:3px;border-radius:4px}
+  .cal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+  header{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 8px}
+  h1{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;color:var(--cobalto);letter-spacing:-.005em}
+  h1 small{display:block;font-family:var(--texto);font-size:14px;color:var(--anil-hondo);margin-top:3px;letter-spacing:0}
+  .monedas{display:flex;align-items:center;gap:8px;position:relative}
+  .monedas svg{width:36px;height:36px}
+  .monedas b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;color:var(--cobalto);font-variant-numeric:tabular-nums}
+  .monedas span{display:block;font-size:13px;line-height:1.1}
+  .mas{position:absolute;right:0;top:100%;font-family:var(--display);font-size:20px;color:var(--antimonio);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .7s cubic-bezier(.16,1,.3,1)}
+  .mas.ver{opacity:1;transform:none}
+
+  .pared{position:relative;z-index:1;flex:1 1 auto;min-height:0;display:flex;justify-content:center;align-items:center;padding:2px 16px 0}
+  .panel{height:100%;width:auto;max-width:100%;display:block;filter:drop-shadow(0 5px 6px rgba(29,56,120,.22))}
+
+  .zocalo{position:relative;z-index:1;flex:none;background:var(--anil);color:var(--esmalte);
+    padding:16px 18px calc(12px + env(safe-area-inset-bottom));margin-top:14px}
+  .zocalo::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:var(--anil);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10 L0 6 C30 3 50 8 80 5 C120 2 140 7 180 6 C220 5 240 2 280 5 C320 8 350 3 390 6 L390 10Z'/%3E%3C/svg%3E") 0 0/100% 100%;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10 L0 6 C30 3 50 8 80 5 C120 2 140 7 180 6 C220 5 240 2 280 5 C320 8 350 3 390 6 L390 10Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+  .progreso{display:flex;align-items:baseline;gap:10px}
+  .progreso b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+  .progreso span{font-size:15px;line-height:1.25}
+  .nota{font-size:15px;line-height:1.38;margin-top:8px;color:#E6ECF8;text-wrap:pretty}
+  .nota strong{color:var(--esmalte)}
+
+  .motivos{display:flex;align-items:center;gap:8px;margin-top:12px}
+  .motivos p{flex:1;min-width:0;font-size:14px;line-height:1.25;color:#E6ECF8}
+  .motivo{flex:none;width:58px;height:58px;border:0;border-radius:3px;cursor:pointer;position:relative;
+    background:var(--esmalte);color:var(--cobalto);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font:700 13px/1 var(--texto);box-shadow:inset 0 0 0 1.5px #C9D1E4, inset 6px 6px 10px -6px #fff}
+  .motivo svg{width:32px;height:28px}
+  .motivo[aria-disabled="true"]{background:var(--bizcocho);color:var(--carbon);box-shadow:none}
+  .motivo[aria-disabled="true"] svg{opacity:.55}
+  .motivo.puesto{background:#DCE5F6}
+  .motivo.puesto::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--cobre)}
+
+  .acciones{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+  .correr{height:58px;border:0;border-radius:4px;cursor:pointer;background:var(--esmalte);color:var(--cobalto);
+    font:400 23px/1 var(--display);display:flex;align-items:center;justify-content:center;gap:12px;
+    box-shadow:inset 0 -3px 0 #C9D1E4, 0 6px 14px -8px rgba(5,15,50,.7)}
+  .correr svg{width:30px;height:30px}
+  .correr:active{transform:translateY(1px)}
+  .probar{min-height:48px;border:0;background:none;color:var(--esmalte);cursor:pointer;font:700 15px/1.2 var(--texto);
+    text-decoration:underline;text-decoration-color:var(--amarillo);text-decoration-thickness:2px;text-underline-offset:4px}
+
+  .aviso{position:fixed;left:50%;top:64px;transform:translate(-50%,-8px);opacity:0;pointer-events:none;z-index:5;
+    background:var(--cobalto);color:var(--esmalte);font-size:14px;line-height:1.3;padding:9px 14px;border-radius:3px;width:max-content;max-width:86%;
+    transition:opacity .25s,transform .5s cubic-bezier(.16,1,.3,1)}
+  .aviso.ver{opacity:1;transform:translate(-50%,0)}
+
+  .crudo{transition:opacity .55s ease-out}
+  .barrido{transform:translateX(-90px);opacity:0}
+  .barrido.va{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s ease-out;transform:translateX(90px);opacity:1}
+  .brocha-cuerpo{animation:orejas 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes orejas{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.5deg)}}
+
+  @media (max-height:780px){
+    .nota{font-size:14px}
+    .motivo{width:54px;height:54px}
+    .correr{height:54px}
+    .zocalo{padding-top:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .brocha-cuerpo{animation:none}
+    .barrido{display:none}
+    .crudo,.mas,.aviso{transition:opacity .2s linear}
+  }
+</style>
+</head>
+<body>
+<svg class="cal" aria-hidden="true">
+  <filter id="encalado" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="4" seed="5"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .62  0 0 0 0 .68  0 0 0 0 .8  0 0 0 .22 -.07"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#encalado)"/>
+</svg>
+
+<header>
+  <h1>El zócalo<small>de Mei y Cristina</small></h1>
+  <div class="monedas" id="monedas" role="status" aria-live="polite" aria-label="240 monedas en el bote común">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="15" fill="var(--esmalte)" stroke="var(--cobalto)" stroke-width="2.2"/>
+      <circle cx="18" cy="18" r="10" fill="none" stroke="var(--cobalto)" stroke-width="1.2" stroke-dasharray="1.5 2.4"/>
+      <path d="M18 11 c2.4 3 2.4 4 0 7 c-2.4 -3 -2.4 -4 0 -7Z M18 25 c2.4 -3 2.4 -4 0 -7 c-2.4 3 -2.4 4 0 7Z M11 18 c3 -2.4 4 -2.4 7 0 c-3 2.4 -4 2.4 -7 0Z M25 18 c-3 -2.4 -4 -2.4 -7 0 c3 2.4 4 2.4 7 0Z" fill="var(--antimonio)"/>
+      <circle cx="18" cy="18" r="1.8" fill="var(--cobalto)"/>
+    </svg>
+    <div><b id="nmonedas">240</b><span>monedas<br>en el bote</span></div>
+    <span class="mas" id="mas" aria-hidden="true">+62</span>
+  </div>
+</header>
+
+<main class="pared">
+  <svg class="panel" id="panel" viewBox="0 0 322 496" role="img" aria-labelledby="panel-desc">
+    <desc id="panel-desc">Panel de azulejos de cinco por ocho. Los 23 de abajo ya están pintados: la casa de Mei con un madroño, la casa de Cristina con un granado y un ciprés, y en medio la barraca de Murcia con su limonero junto al Segura. Los de arriba siguen en barro, con el dibujo de los almendros marcado a puntitos de carbón. La conejita Brocha espera en el azulejo 24.</desc>
+    <defs>
+      <radialGradient id="brillo" cx=".28" cy=".22" r=".85">
+        <stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="barridoG" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="pincel" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="3" result="r"/>
+        <feDisplacementMap in="SourceGraphic" in2="r" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="barro" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="8"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .5 -.12"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+      <g id="contornos"></g>
+      <g id="relleno"></g>
+      <g id="cenefa-motivo-h">
+        <rect width="58" height="16" fill="var(--esmalte)"/>
+        <path d="M0 8 C7 1 13 1 20 8 S33 15 40 8 S51 1 58 8" fill="none" stroke="var(--cobalto)" stroke-width="2.6"/>
+        <path d="M0 8 C7 15 13 15 20 8 S33 1 40 8 S51 15 58 8" fill="none" stroke="var(--cobre)" stroke-width="2.6"/>
+        <circle cx="20" cy="8" r="2" fill="var(--antimonio)"/><circle cx="40" cy="8" r="2" fill="var(--antimonio)"/>
+      </g>
+    </defs>
+
+    <!-- marco: esquinas siempre pintadas -->
+    <rect width="322" height="496" fill="var(--bizcocho)"/>
+    <g fill="var(--cobalto)"><rect width="16" height="16"/><rect x="306" width="16" height="16"/><rect y="480" width="16" height="16"/><rect x="306" y="480" width="16" height="16"/></g>
+    <g fill="var(--esmalte)"><circle cx="8" cy="8" r="3"/><circle cx="314" cy="8" r="3"/><circle cx="8" cy="488" r="3"/><circle cx="314" cy="488" r="3"/></g>
+    <g id="cenefa"></g>
+
+    <g transform="translate(16 16)">
+      <!-- lo pintado -->
+      <rect width="290" height="464" fill="var(--esmalte)"/>
+      <g filter="url(#pincel)">
+        <use href="#relleno"/>
+        <use href="#contornos" fill="none" stroke="var(--cobalto)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="extras"></g>
+      </g>
+      <!-- cada azulejo: lo crudo encima, hasta que se pinta -->
+      <g id="azulejos"></g>
+      <!-- llagas -->
+      <g stroke="#D6D9D4" stroke-width="2.2">
+        <path d="M58 0V464M116 0V464M174 0V464M232 0V464"/>
+        <path d="M0 58H290M0 116H290M0 174H290M0 232H290M0 290H290M0 348H290M0 406H290"/>
+      </g>
+      <rect width="290" height="464" fill="none" stroke="#D6D9D4" stroke-width="2"/>
+
+      <!-- Brocha, la conejita pintora -->
+      <g id="brocha" role="img" aria-label="Brocha, la conejita, espera en el azulejo 24 con el pincel">
+        <g class="brocha-cuerpo">
+          <ellipse cx="-11" cy="-9" rx="4.2" ry="3.6" fill="var(--esmalte)" stroke="var(--cobalto)" stroke-width="1.4"/>
+          <ellipse cx="0" cy="-13" rx="11" ry="12" fill="var(--esmalte)" stroke="var(--cobalto)" stroke-width="1.7"/>
+          <ellipse cx="-4.5" cy="-45" rx="3.6" ry="10.5" transform="rotate(-10 -4.5 -45)" fill="var(--esmalte)" stroke="var(--cobalto)" stroke-width="1.6"/>
+          <ellipse cx="4.5" cy="-45" rx="3.6" ry="10.5" transform="rotate(12 4.5 -45)" fill="var(--esmalte)" stroke="var(--cobalto)" stroke-width="1.6"/>
+          <ellipse cx="-4.5" cy="-44" rx="1.5" ry="7" transform="rotate(-10 -4.5 -44)" fill="#C79BB8"/>
+          <ellipse cx="4.5" cy="-44" rx="1.5" ry="7" transform="rotate(12 4.5 -44)" fill="#C79BB8"/>
+          <circle cx="0" cy="-29" r="9.5" fill="var(--esmalte)" stroke="var(--cobalto)" stroke-width="1.7"/>
+          <circle cx="-3.4" cy="-30" r="1.4" fill="var(--cobalto)"/><circle cx="3.4" cy="-30" r="1.4" fill="var(--cobalto)"/>
+          <path d="M-1.2 -26.6 h2.4 l-1.2 1.4Z" fill="var(--manganeso)"/>
+          <ellipse cx="-6" cy="-26" rx="2" ry="1.3" fill="var(--antimonio)" opacity=".55"/><ellipse cx="6" cy="-26" rx="2" ry="1.3" fill="var(--antimonio)" opacity=".55"/>
+          <path d="M-7 -19 q7 4 14 0" stroke="var(--cobalto)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <!-- el pincel -->
+          <path d="M7 -12 L19 -30" stroke="var(--manganeso)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 -29 l4 -7 c1.5 2 1 5 -1.5 7.5Z" fill="var(--cobalto)"/>
+          <circle cx="7.5" cy="-12.5" r="2.6" fill="var(--esmalte)" stroke="var(--cobalto)" stroke-width="1.3"/>
+          <g id="sombrero" style="display:none">
+            <ellipse cx="0" cy="-36.5" rx="13" ry="3.2" fill="var(--amarillo)" stroke="var(--manganeso)" stroke-width="1"/>
+            <path d="M-7 -37 c0 -7 14 -7 14 0Z" fill="var(--amarillo)" stroke="var(--manganeso)" stroke-width="1"/>
+            <path d="M-7 -38.2 h14" stroke="var(--cobalto)" stroke-width="2"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+</main>
+
+<section class="zocalo">
+  <div class="progreso" aria-live="polite">
+    <b id="naz">23</b><span id="txt-progreso">de 40 azulejos, uno por km. Con el panel entero se abren los almendros.</span>
+  </div>
+  <p class="nota" id="nota" aria-live="polite"><strong>El jueves corristeis las dos</strong> (Mei 2,0 km, Cristina 2,6 km) y se pintó el primer trozo de cenefa: media cuerda con el pincel de cada una.</p>
+
+  <div class="motivos">
+    <p>Con las monedas elegís qué más se pinta:</p>
+    <button class="motivo" data-cosa="golondrinas" data-precio="70" aria-label="Pintar golondrinas por 70 monedas">
+      <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 12 c4 -4 8 -4 10 0 c2 -4 6 -4 10 0 c-4 -1 -7 0 -10 4 c-3 -4 -6 -5 -10 -4Z" fill="var(--cobalto)"/><path d="M14 22 c3 -3 6 -3 7 0 c1 -3 4 -3 7 0 c-3 -1 -5 0 -7 3 c-2 -3 -4 -4 -7 -3Z" fill="var(--cobalto)"/></svg>70
+    </button>
+    <button class="motivo" data-cosa="gato" data-precio="110" aria-label="Pintar un gato por 110 monedas">
+      <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M9 26 C7 18 9 12 12 10 L11 4 L15 8 L19 8 L22 4 L21 10 C24 12 25 18 23 26Z" fill="var(--manganeso)"/><path d="M23 24 c5 0 6 -4 4 -7" stroke="var(--manganeso)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="14.5" cy="13" r="1.1" fill="var(--amarillo)"/><circle cx="18.5" cy="13" r="1.1" fill="var(--amarillo)"/></svg>110
+    </button>
+    <button class="motivo" data-cosa="sombrero" data-precio="280" aria-disabled="true" aria-label="Un sombrero de paja para Brocha por 280 monedas. Faltan 40 monedas.">
+      <svg viewBox="0 0 32 28" aria-hidden="true"><ellipse cx="16" cy="19" rx="14" ry="4.5" fill="var(--amarillo)" stroke="var(--manganeso)" stroke-width="1.2"/><path d="M8 18.5 c0 -10 16 -10 16 0Z" fill="var(--amarillo)" stroke="var(--manganeso)" stroke-width="1.2"/><path d="M8.3 16 h15.4" stroke="var(--cobalto)" stroke-width="2.4"/></svg>280
+    </button>
+  </div>
+
+  <div class="acciones">
+    <button class="correr" id="correr" type="button">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 25 L20 8" stroke="var(--manganeso)" stroke-width="2.6" stroke-linecap="round"/><path d="M19 9 l6 -6 c1.6 3 .6 7 -3 9Z" fill="var(--cobalto)"/><path d="M4 26 c3 -1 5 0 7 1" stroke="var(--antimonio)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+      Salir a correr
+    </button>
+    <button class="probar" id="probar" type="button">Probar: Cristina vuelve de correr 4,2 km</button>
+  </div>
+</section>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+  const T = 58;
+
+  /* ---------- la escena: contornos (sirven para pintar y para estarcir) y rellenos ---------- */
+  const copa = (cx, cy, r) => `M${cx - r} ${cy + r * .2} a${r * .55} ${r * .55} 0 0 1 ${r * .35} ${-r * .85} a${r * .6} ${r * .6} 0 0 1 ${r * 1.1} ${-r * .2} a${r * .55} ${r * .55} 0 0 1 ${r * .55} ${r * .75} a${r * .5} ${r * .5} 0 0 1 ${-r * .35} ${r * .85} h${-r * .95} a${r * .5} ${r * .5} 0 0 1 ${-r * .7} ${-r * .55}Z`;
+  const almendro = (x, y) => `<path d="${copa(x, y, 17)}"/><path d="M${x} ${y + 14} v16 M${x} ${y + 20} l-6 -6 M${x} ${y + 18} l7 -7"/>`;
+  $("contornos").innerHTML = [
+    `<circle cx="226" cy="62" r="19"/><path d="M226 34v-8M226 98v-8M198 62h-8M262 62h-8M206 42l-5-5M246 82l5 5M206 82l-5 5M246 42l5-5"/>`,
+    `<path d="M0 120 C50 100 100 112 150 108 C200 104 240 92 290 100"/>`,
+    `<path d="M0 178 C40 150 90 160 130 170 C170 180 210 150 250 156 C270 159 282 166 290 170"/>`,
+    almendro(48, 128), almendro(146, 140), almendro(256, 126), almendro(96, 70),
+    `<path d="M120 30 q6 -6 12 0 q6 -6 12 0 M150 46 q5 -5 10 0 q5 -5 10 0"/>`,
+    /* Mei */
+    `<path d="M12 240 L55 212 L98 240"/><rect x="18" y="240" width="74" height="90"/>`,
+    `<rect x="28" y="250" width="14" height="18"/><rect x="68" y="250" width="14" height="18"/><rect x="28" y="290" width="14" height="18"/><rect x="68" y="290" width="14" height="18"/>`,
+    `<path d="M24 272 h62 M24 272 v-5 M30 272 v-5 M36 272 v-5 M42 272 v-5 M68 272 v-5 M74 272 v-5 M80 272 v-5 M86 272 v-5"/><path d="M48 330 v-16 a7 7 0 0 1 14 0 v16"/>`,
+    `<path d="${copa(118, 270, 17)}"/><path d="M116 330 C116 314 114 302 118 288"/>`,
+    /* Cristina */
+    `<path d="M182 262 L226 242 L270 262"/><rect x="188" y="262" width="78" height="68"/>`,
+    `<path d="M198 292 v-10 a6 6 0 0 1 12 0 v10Z M244 292 v-10 a6 6 0 0 1 12 0 v10Z"/><path d="M219 330 v-16 a8 8 0 0 1 16 0 v16"/>`,
+    `<path d="M279 330 C271 300 273 262 280 214 C287 262 289 300 281 330"/>`,
+    `<path d="${copa(162, 292, 14)}"/><path d="M162 330 C162 318 161 312 163 304"/>`,
+    /* Murcia */
+    `<path d="M100 388 L147 334 L194 388"/><rect x="110" y="388" width="74" height="34"/><path d="M139 422 v-14 a8 8 0 0 1 16 0 v14"/><rect x="118" y="396" width="11" height="11"/>`,
+    `<path d="${copa(232, 376, 21)}"/><path d="M230 422 C230 408 228 398 231 390"/>`,
+    `<path d="M0 434 C40 428 80 440 120 434 C160 428 200 440 240 434 C260 431 280 436 290 434"/><path d="M14 450 q8 -5 16 0 t16 0 M100 452 q8 -5 16 0 t16 0 M196 450 q8 -5 16 0 t16 0"/>`
+  ].join("");
+
+  $("relleno").innerHTML = `
+    <g fill="#B4C4E6"><rect x="6" y="14" width="150" height="6" rx="3"/><rect x="170" y="10" width="112" height="5" rx="2.5"/><rect x="18" y="40" width="64" height="5" rx="2.5"/><rect x="128" y="84" width="60" height="5" rx="2.5"/></g>
+    <circle cx="226" cy="62" r="19" fill="var(--amarillo)"/>
+    <path d="M0 120 C50 100 100 112 150 108 C200 104 240 92 290 100 V180 H0Z" fill="#BFD7BE"/>
+    <path d="M0 178 C40 150 90 160 130 170 C170 180 210 150 250 156 C270 159 282 166 290 170 V236 H0Z" fill="#F1DFA6"/>
+    <path d="M0 232 C60 226 120 238 180 232 C230 227 260 234 290 230 V436 H0Z" fill="#E3EDD6"/>
+    <g fill="#CFE0BF">${[[20,350,60],[150,436-90,50],[200,345,70],[96,316,40],[180,420,40],[250,410,36]].map(([x,y,w]) => `<rect x="${x}" y="${y}" width="${w}" height="3.4" rx="1.7"/>`).join("")}</g>
+    <path d="M147 334 C140 322 150 312 168 316 C186 320 190 334 196 336" fill="none" stroke="#E7C77E" stroke-width="5" stroke-linecap="round"/>
+    <g fill="var(--antimonio)">${[[100,340],[106,346],[196,350],[204,356],[262,346],[94,420],[270,420],[30,428],[190,428]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.9"/>`).join("")}</g>
+    <g fill="#D7A9C6">${[[104,344],[200,344],[266,352],[264,424]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.7"/>`).join("")}</g>
+    ${[[48,128],[146,140],[256,126],[96,70]].map(([x,y]) => `<path d="${copa(x, y, 17)}" fill="var(--esmalte)"/>` +
+      [[-8,-4],[0,-10],[7,-3],[-2,2],[9,4],[-10,5]].map(([a,b]) => `<circle cx="${x + a}" cy="${y + b}" r="2.4" fill="#D7A9C6"/>`).join("")).join("")}
+    <path d="M12 240 L55 212 L98 240Z" fill="var(--antimonio)"/>
+    <g fill="var(--cobalto)"><rect x="28" y="250" width="14" height="18"/><rect x="68" y="250" width="14" height="18"/><rect x="28" y="290" width="14" height="18"/><rect x="68" y="290" width="14" height="18"/></g>
+    <g fill="var(--esmalte)" opacity=".85"><rect x="34.2" y="250" width="1.6" height="18"/><rect x="74.2" y="250" width="1.6" height="18"/><rect x="34.2" y="290" width="1.6" height="18"/><rect x="74.2" y="290" width="1.6" height="18"/></g>
+    <g fill="var(--antimonio)"><circle cx="27" cy="266" r="2.4"/><circle cx="33" cy="265" r="2.2"/><circle cx="39" cy="266" r="2.4"/><circle cx="71" cy="266" r="2.4"/><circle cx="77" cy="265" r="2.2"/><circle cx="83" cy="266" r="2.4"/></g>
+    <path d="M48 330 v-16 a7 7 0 0 1 14 0 v16Z" fill="var(--manganeso)"/>
+    <path d="${copa(118, 270, 17)}" fill="var(--cobre)"/>
+    <g fill="var(--antimonio)"><circle cx="110" cy="268" r="2.4"/><circle cx="122" cy="262" r="2.4"/><circle cx="127" cy="273" r="2.4"/><circle cx="116" cy="277" r="2.2"/></g>
+    <path d="M182 262 L226 242 L270 262Z" fill="var(--antimonio)"/>
+    <path d="M198 292 v-10 a6 6 0 0 1 12 0 v10Z M244 292 v-10 a6 6 0 0 1 12 0 v10Z" fill="var(--cobalto)"/>
+    <path d="M219 330 v-16 a8 8 0 0 1 16 0 v16Z" fill="var(--manganeso)"/>
+    <path d="M279 330 C271 300 273 262 280 214 C287 262 289 300 281 330Z" fill="var(--cobre-hondo)"/>
+    <path d="${copa(162, 292, 14)}" fill="var(--cobre)"/>
+    <g fill="#B5435A"><circle cx="156" cy="290" r="3"/><circle cx="168" cy="286" r="3"/><circle cx="165" cy="297" r="2.8"/></g>
+    <g fill="var(--cobre)" opacity=".75">${[0,1,2,3,4].map(i => `<rect x="10" y="${364 + i * 11}" width="78" height="3.4" rx="1.7"/>`).join("")}</g>
+    <path d="M100 388 L147 334 L194 388Z" fill="var(--amarillo)"/>
+    <path d="M124 372 l7 5 M138 356 l7 5 M150 368 l7 5 M162 378 l7 5 M136 380 l6 4 M152 352 l5 4" stroke="var(--manganeso)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M139 422 v-14 a8 8 0 0 1 16 0 v14Z" fill="var(--cobalto)"/><rect x="118" y="396" width="11" height="11" fill="var(--cobalto)"/>
+    <path d="${copa(232, 376, 21)}" fill="var(--cobre)"/>
+    <g fill="var(--amarillo)" stroke="var(--cobalto)" stroke-width=".8"><ellipse cx="222" cy="372" rx="4.4" ry="3.2" transform="rotate(-20 222 372)"/><ellipse cx="238" cy="366" rx="4.4" ry="3.2" transform="rotate(15 238 366)"/><ellipse cx="244" cy="380" rx="4.4" ry="3.2"/><ellipse cx="228" cy="384" rx="4.4" ry="3.2" transform="rotate(25 228 384)"/></g>
+    <path d="M0 434 C40 428 80 440 120 434 C160 428 200 440 240 434 C260 431 280 436 290 434 V464 H0Z" fill="#B4C4E6"/>
+    <g font-family="Caprasimo" font-size="12.5" fill="var(--cobalto)">
+      <text x="55" y="347" text-anchor="middle">Mei</text>
+      <text x="227" y="347" text-anchor="middle">Cristina</text>
+      <text x="56" y="425" text-anchor="middle">Murcia</text>
+    </g>`;
+
+  /* ---------- los 40 azulejos: se pintan de abajo arriba ---------- */
+  const estado = { km:23, monedas:240, probado:false, cenefa:1 };
+  const celda = k => ({ c: k % 5, r: 7 - Math.floor(k / 5) });
+  const azulejos = [];
+  const g = $("azulejos");
+  for (let k = 0; k < 40; k++){
+    const { c, r } = celda(k), x = c * T, y = r * T;
+    const cp = document.createElementNS(NS, "clipPath"); cp.id = "t" + k;
+    cp.innerHTML = `<rect x="${x}" y="${y}" width="${T}" height="${T}"/>`;
+    $("panel").querySelector("defs").appendChild(cp);
+    const tile = document.createElementNS(NS, "g");
+    tile.setAttribute("clip-path", `url(#t${k})`);
+    const tono = (Math.sin(k * 12.9898) * 43758.5453) % 1;
+    tile.innerHTML =
+      `<rect x="${x}" y="${y}" width="${T}" height="${T}" fill="${tono > 0 ? "#FFF6DA" : "#DDE6F6"}" opacity="${(Math.abs(tono) * .22).toFixed(2)}"/>` +
+      `<rect class="lustre" x="${x}" y="${y}" width="${T}" height="${T}" fill="url(#brillo)"/>` +
+      `<g class="crudo"><rect x="${x}" y="${y}" width="${T}" height="${T}" fill="var(--bizcocho)"/><rect x="${x}" y="${y}" width="${T}" height="${T}" fill="#000" filter="url(#barro)" opacity=".5"/>` +
+      `<use href="#contornos" fill="none" stroke="var(--carbon)" stroke-width="1.5" stroke-dasharray=".01 3.3" stroke-linecap="round" opacity=".8"/></g>` +
+      `<rect class="barrido" x="${x - 20}" y="${y}" width="40" height="${T}" fill="url(#barridoG)"/>`;
+    g.appendChild(tile);
+    azulejos.push(tile);
+  }
+  function pintar(k, animar){
+    const t = azulejos[k]; if (!t) return;
+    const crudo = t.querySelector(".crudo"), b = t.querySelector(".barrido");
+    t.querySelector(".lustre").style.display = "";
+    if (!animar){ crudo.style.transition = "none"; crudo.style.opacity = "0"; return; }
+    crudo.style.transition = ""; crudo.style.opacity = "0";
+    if (!reduce){ b.classList.remove("va"); void b.getBoundingClientRect(); setTimeout(() => b.classList.add("va"), 380); setTimeout(() => b.classList.remove("va"), 1500); }
+  }
+  function sinPintar(k){
+    const t = azulejos[k], crudo = t.querySelector(".crudo");
+    crudo.style.transition = "none"; crudo.style.opacity = "1"; t.querySelector(".lustre").style.display = "none";
+    $("t" + k).firstChild.setAttribute("x", celda(k).c * T); $("t" + k).firstChild.setAttribute("width", T);
+  }
+  /* un azulejo a medias: la parte pintada asoma por la izquierda */
+  function aMedias(k, frac){
+    const t = azulejos[k]; const { c, r } = celda(k);
+    const crudo = t.querySelector(".crudo");
+    crudo.style.transition = "none"; crudo.style.opacity = "1";
+    let cp = document.getElementById("tm" + k);
+    if (!cp){ cp = document.createElementNS(NS, "clipPath"); cp.id = "tm" + k; $("panel").querySelector("defs").appendChild(cp); }
+    cp.innerHTML = `<rect x="${c * T + frac * T}" y="${r * T}" width="${T * (1 - frac)}" height="${T}"/>`;
+    crudo.setAttribute("clip-path", `url(#tm${k})`);
+  }
+
+  /* ---------- la cenefa: solo se pinta los días de lazo ---------- */
+  const piezas = [];
+  for (let i = 0; i < 5; i++) piezas.push({ x:16 + i * T, y:480, rot:0 });
+  for (let i = 7; i >= 0; i--) piezas.push({ x:0, y:16 + i * T, rot:90 });
+  for (let i = 7; i >= 0; i--) piezas.push({ x:306, y:16 + i * T, rot:90 });
+  for (let i = 0; i < 5; i++) piezas.push({ x:16 + i * T, y:0, rot:0 });
+  const orden = [2, 1, 3, 0, 4, ...Array.from({length:21}, (_, i) => i + 5)];
+  function pintarCenefa(){
+    $("cenefa").innerHTML = orden.map((idx, n) => {
+      const p = piezas[idx], hecha = n < estado.cenefa;
+      const tr = p.rot ? `translate(${p.x + 16} ${p.y}) rotate(90)` : `translate(${p.x} ${p.y})`;
+      return hecha ? `<use href="#cenefa-motivo-h" transform="${tr}"/>`
+                   : `<g transform="${tr}"><path d="M2 8 C9 2 13 2 20 8 S33 14 40 8 S51 2 56 8" fill="none" stroke="var(--carbon)" stroke-width="1.4" stroke-dasharray=".01 3.3" stroke-linecap="round" opacity=".6"/></g>`;
+    }).join("") + `<g stroke="#D6D9D4" stroke-width="1.6">${piezas.map(p => p.rot ? `<path d="M${p.x} ${p.y}h16"/>` : `<path d="M${p.x} ${p.y}v16"/>`).join("")}</g>`;
+  }
+
+  /* ---------- Brocha ---------- */
+  function ponerBrocha(k, salto = 0){
+    const { c, r } = celda(Math.min(39, k));
+    $("brocha").setAttribute("transform", `translate(${c * T + 29} ${r * T + T - 5 - salto})`);
+  }
+  function saltar(de, a, listo){
+    if (reduce){ ponerBrocha(a); listo(); return; }
+    const p0 = celda(de), p1 = celda(a), t0 = performance.now(), dur = 520;
+    (function f(t){
+      const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const x = (p0.c + (p1.c - p0.c) * e) * T + 29, y = (p0.r + (p1.r - p0.r) * e) * T + T - 5 - Math.sin(k * Math.PI) * 16;
+      $("brocha").setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      if (k < 1) requestAnimationFrame(f); else listo();
+    })(t0);
+  }
+
+  function contar(el, de, a){
+    if (reduce){ el.textContent = a; return; }
+    const t0 = performance.now(), dur = 900;
+    (function f(t){ const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = Math.round(de + (a - de) * e); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  let tAviso;
+  function avisar(t){ const a = $("aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove("ver"), 3400); }
+  function actualizarMonedas(){
+    $("monedas").setAttribute("aria-label", `${estado.monedas} monedas en el bote común`);
+    document.querySelectorAll(".motivo").forEach(b => {
+      if (b.classList.contains("puesto")) return;
+      const falta = +b.dataset.precio - estado.monedas, base = b.getAttribute("aria-label").split(". Faltan")[0];
+      b.setAttribute("aria-disabled", falta > 0 ? "true" : "false");
+      b.setAttribute("aria-label", base + (falta > 0 ? `. Faltan ${falta} monedas.` : ""));
+    });
+  }
+
+  /* ---------- motivos: gastar monedas en lo que se pinta ---------- */
+  const motivos = {
+    golondrinas: `<g fill="var(--cobalto)"><path d="M140 196 c5 -5 10 -5 12 0 c2 -5 7 -5 12 0 c-5 -1 -9 0 -12 5 c-3 -5 -7 -6 -12 -5Z"/><path d="M104 214 c4 -4 8 -4 10 0 c2 -4 6 -4 10 0 c-4 -1 -7 0 -10 4 c-3 -4 -6 -5 -10 -4Z"/></g>`,
+    gato: `<g transform="translate(176 330)"><path d="M-8 0 C-10 -9 -8 -15 -5 -17 L-6 -23 L-2 -19 L2 -19 L6 -23 L5 -17 C8 -15 9 -9 7 0Z" fill="var(--manganeso)" stroke="var(--cobalto)" stroke-width="1"/><path d="M7 -2 c6 0 7 -5 5 -9" stroke="var(--manganeso)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-3" cy="-13" r="1" fill="var(--amarillo)"/><circle cx="2" cy="-13" r="1" fill="var(--amarillo)"/></g>`
+  };
+  document.querySelectorAll(".motivo").forEach(b => b.addEventListener("click", () => {
+    if (b.classList.contains("puesto")){ avisar("Ya está pintado."); return; }
+    const precio = +b.dataset.precio;
+    if (estado.monedas < precio){ avisar(`Faltan ${precio - estado.monedas} monedas. Cada km da 10 y cada salida 20.`); return; }
+    const cosa = b.dataset.cosa;
+    if (cosa === "sombrero") $("sombrero").style.display = "";
+    else { const e = document.createElementNS(NS, "g"); e.innerHTML = motivos[cosa]; e.style.opacity = "0"; e.style.transition = "opacity .8s ease-out"; $("extras").appendChild(e); requestAnimationFrame(() => requestAnimationFrame(() => e.style.opacity = "1")); }
+    const antes = estado.monedas; estado.monedas -= precio; contar($("nmonedas"), antes, estado.monedas);
+    b.classList.add("puesto"); b.setAttribute("aria-disabled", "false");
+    b.setAttribute("aria-label", (cosa === "sombrero" ? "Brocha ya lleva su sombrero" : b.getAttribute("aria-label").split(" por")[0].replace("Pintar", "Ya pintado:")));
+    actualizarMonedas();
+    avisar(cosa === "sombrero" ? `Brocha estrena sombrero. Quedan ${estado.monedas} monedas.` : `Pintado. Quedan ${estado.monedas} monedas en el bote.`);
+  }));
+
+  /* ---------- la simulación ---------- */
+  const notaInicial = $("nota").innerHTML;
+  $("probar").addEventListener("click", () => {
+    if (estado.probado){ reiniciar(); return; }
+    estado.probado = true; $("probar").disabled = true;
+    const objetivo = [23, 24, 25, 26];
+    let i = 0;
+    (function siguiente(){
+      if (i >= objetivo.length){
+        saltar(objetivo[objetivo.length - 1], 27, () => {
+          aMedias(27, .2);
+          $("brocha").setAttribute("aria-label", "Brocha, la conejita, ha empezado el azulejo 28");
+          const antes = estado.monedas; estado.monedas += 62; contar($("nmonedas"), antes, estado.monedas);
+          $("mas").classList.add("ver"); setTimeout(() => $("mas").classList.remove("ver"), 2400);
+          actualizarMonedas();
+          $("naz").textContent = "27";
+          $("txt-progreso").textContent = "de 40 azulejos, y el 28 empezado. Con el panel entero se abren los almendros.";
+          $("nota").innerHTML = `<strong>Hoy Cristina ha corrido 4,2 km</strong> por Granada: cuatro azulejos nuevos, un poquito del siguiente y 62 monedas al bote.`;
+          $("probar").disabled = false; $("probar").textContent = "Volver a como estaba";
+        });
+        return;
+      }
+      const k = objetivo[i];
+      saltar(Math.max(23, k - 1 < 23 ? 23 : k - 1), k, () => { pintar(k, true); i++; setTimeout(siguiente, reduce ? 0 : 260); });
+    })();
+  });
+  function reiniciar(){
+    estado.km = 23; estado.monedas = 240; estado.probado = false;
+    for (let k = 23; k < 40; k++){ sinPintar(k); azulejos[k].querySelector(".crudo").removeAttribute("clip-path"); }
+    $("extras").innerHTML = ""; $("sombrero").style.display = "none";
+    document.querySelectorAll(".motivo").forEach(b => { b.classList.remove("puesto");
+      const n = { golondrinas:"Pintar golondrinas", gato:"Pintar un gato", sombrero:"Un sombrero de paja para Brocha" }[b.dataset.cosa];
+      b.setAttribute("aria-label", `${n} por ${b.dataset.precio} monedas`); });
+    ponerBrocha(23); $("nmonedas").textContent = "240"; $("naz").textContent = "23";
+    $("txt-progreso").textContent = "de 40 azulejos, uno por km. Con el panel entero se abren los almendros.";
+    $("nota").innerHTML = notaInicial; actualizarMonedas();
+    $("brocha").setAttribute("aria-label", "Brocha, la conejita, espera en el azulejo 24 con el pincel");
+    $("probar").textContent = "Probar: Cristina vuelve de correr 4,2 km";
+  }
+  $("correr").addEventListener("click", () => avisar("Aquí empezaría a grabar tu carrera. Brocha va mojando el pincel."));
+
+  for (let k = 0; k < 40; k++){ if (k < 23) pintar(k, false); else sinPintar(k); }
+  pintarCenefa(); ponerBrocha(23); actualizarMonedas();
+})();
+</script>
+</body>
+</html>

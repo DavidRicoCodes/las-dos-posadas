@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="pieza">
+<g transform="translate(162 22)">
+<path d="M18 0V11M11 26L9 34M18 27V36M25 25L28 34" fill="none" stroke="#4A2832"/>
+<path d="M18 31C-9 15 8 3 18 8C32 1 44 17 18 31Z" fill="#EE6F87" stroke="#4A2832"/>
+<path d="M8 5L15 6L18 2L21 6L29 5L24 11L18 9L12 12Z" fill="#A9D08A" stroke="#4A2832"/>
+<ellipse cx="11" cy="16" rx="1.6" ry="1.6" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="23" cy="16" rx="1.6" ry="1.6" fill="#FFF5E3" stroke="none"/>
+<ellipse cx="18" cy="23" rx="1.6" ry="1.6" fill="#FFF5E3" stroke="none"/>
+<path d="M5 18L12 21L17 18L24 21L31 17L27 23L17 21L10 23Z" fill="#F4A3A0" stroke="none"/>
+</g>
+</g>
+</svg>

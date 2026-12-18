@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<g id="accesorio">
+<path d="M11 21Q26 10 43 20L47 10" fill="none" stroke="#4A2832"/>
+<ellipse cx="47" cy="20" rx="7" ry="8" fill="#FCE0B8" stroke="#4A2832"/>
+<rect x="43" y="8" width="8" height="6" rx="2" fill="#C4874D" stroke="#4A2832"/>
+<path d="M44 19L47 22L50 19" fill="none" stroke="#4A2832"/>
+</g>
+</svg>

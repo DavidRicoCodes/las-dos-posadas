@@ -1,0 +1,66 @@
+[
+  {
+    "archivo": "1.html",
+    "titulo": "Casita de pegatinas",
+    "en_una_frase": "Vuestra casita es una página de álbum: cada carrera trae un sobre de pegatinas hinchadas, de fieltro o brillantes para ir llenándola entre las dos.",
+    "concepto": "La pantalla principal es una página de álbum de pegatinas, con su papel siliconado amarillo mantequilla, su trama, sus anillas y la tapa de vinilo cobalto con costura. En el centro está la casita de las dos, con la ventana de Mei y la de Cristina, y alrededor el jardín se monta pegando pegatinas sobre huecos numerados, como en un álbum de cromos. Sale de dos rituales que se cruzan: el «¿la tienes? ¿me la cambias?» de los cromos en el patio del colegio y la fiebre actual de las pegatinas hinchadas japonesas (Bonbon Drop), que hoy coleccionan e intercambian también las adultas. Encaja con ellas porque decorar es pegar, coleccionar y cambiar repes: un placer táctil y lento, muy de amigas.",
+    "jugabilidad": "Cada salida trae un sobre de tres pegatinas (correr 2 km cuenta igual que correr 8) y además 10 monedas por km y 20 por salir, que van al bote común. Las monedas se gastan en la papelería, donde se compran sobres extra o la pegatina concreta que os falta para cerrar una página. Las repes van al taco de cambios de cada una y se regalan o se cambian con la otra. Los km de las dos llenan una hoja de 40 puntos (uno por km, amarillo de Mei y rosa de Cristina), y al completarla se abre una página nueva del álbum, el huerto. Si corréis el mismo día, cada una recibe media pegatina y solo pegadas juntas forman el objeto (el banco para dos del jardín); esos puntos salen con forma de corazón.",
+    "estetica": "Material de pegatina de verdad dibujado en SVG: borde blanco troquelado, relieve hinchado con luz especular, vinilo brillante, fieltro con pelusa y purpurina, y una esquina que se levanta y enseña el dorso. Paleta de juguete (cobalto, mantequilla, cereza, verde hoja y rosa chicle), con Mochiy Pop One, la letra pop de la papelería japonesa.",
+    "como_funciona": [
+      "Correr → un sobre de 3 pegatinas por salida, más monedas (10/km + 20 por salir) al bote común.",
+      "El progreso → la hoja de puntos: un punto por km juntas; Caracolina avanza por ella y a los 40 km se abre la página del huerto.",
+      "Las casitas/el mundo → la casita compartida y su jardín se completan pegando en huecos numerados; las páginas completas (el salón) llevan su estrella en la pestaña.",
+      "Compartir → repes para cambiar entre las dos, pegatinas de mitades cuando corréis el mismo día y el sobre de la otra, que llega para que lo abras tú."
+    ],
+    "companera": "Caracolina, una caracola hinchada con la concha rosa chicle y un sobrecito atado encima. Es la cartera del álbum: trae los sobres y avanza punto a punto por la hoja de km, a su ritmo de caracol. Nunca tiene prisa ni se pone triste; si no corréis, se queda echándose la siesta en el último punto.",
+    "inspiracion": [
+      {"referencia": "Bonbon Drop stickers (Q-LiA, Japón)", "url": "https://en.wikipedia.org/wiki/Bonbon_Drop_stickers", "que_tomo": "El relieve de gota brillante y la idea de que coleccionar y cambiar pegatinas es un ritual de adultas, no solo de niñas."},
+      {"referencia": "Furor por las pegatinas en Japón (nippon.com)", "url": "https://www.nippon.com/es/japan-data/h02721/", "que_tomo": "El cuaderno de pegatinas con hojas de papel siliconado como soporte y el intercambio como parte del juego."},
+      {"referencia": "Pegatinas 3D «puku puku» (Tokyo Weekender)", "url": "https://www.tokyoweekender.com/art_and_culture/design/puku-puku-japan-3d-bubble-stickers/", "que_tomo": "La variedad de acabados (hinchada, resina, purpurina) como rarezas que dan gusto coleccionar."},
+      {"referencia": "Sticky Business (Spellgarden Games)", "url": "https://store.steampowered.com/app/2303350", "que_tomo": "Que un juego cozy entero pueda girar en torno al objeto pegatina, con su borde troquelado y su sobre."},
+      {"referencia": "Álbumes de cromos y repes (Panini España)", "url": "https://es.wallapop.com/coleccionismo/cromos", "que_tomo": "Huecos numerados con la silueta impresa, el «me falta / tengo repe» y el sobre como premio."},
+      {"referencia": "Pegatinas de los 80 (Click Americana)", "url": "https://clickamericana.com/toys-and-games/vintage-stickers-from-the-80s", "que_tomo": "Los acabados puffy, de purpurina y de fieltro, y el gusto de colocar cada pegatina a mano."}
+    ],
+    "paleta": ["#1E64A8", "#FBE9A0", "#D62F45", "#3FA34D", "#F59BB8", "#F6C531", "#1C2433", "#FFFFFF"],
+    "tipografias": ["Mochiy Pop One", "Zen Kaku Gothic New"],
+    "skills": [
+      {"skill": "impeccable (SKILL.md, craft-floor.md, new-work.md)", "uso": "Descarté el crema con serif que me pedía el tema cozy y elegí una paleta de juguete (cobalto, cereza y mantequilla). Del craft-floor: sombras con desplazamiento teñidas del color de la página (nunca gris), un solo momento de animación (la prensa al pegar la pegatina) y botones que nombran su acción («Abrir el sobre», «Pegarlas en el álbum»)."},
+      {"skill": "ui-ux-pro-max (scripts/search.py)", "uso": "La búsqueda de tipografía «playful rounded» devolvió Nunito, Fredoka y Baloo, justo las vetadas, y su estilo claymorphism proponía pasteles: lo descarté. De las pautas de UX tomé respetar prefers-reduced-motion y limitar la animación a 1-2 elementos por vista (los puntos nuevos y la prensa)."},
+      {"skill": "frontend-design", "uso": "Evité las tarjetas blancas en rejilla: la hoja de puntos es una hoja de pegatinas con su troquel y el aviso del sobre va directamente sobre la tapa, sin contenedor. Una tipografía con carácter (Mochiy) y otra clara para el texto, y nada de versalitas ni de «A · B · C»."},
+      {"skill": "mobile-design", "uso": "Puse la acción principal y la papelería en la zona del pulgar, con objetivos de 48 px o más, y el sobre se abre en una hoja inferior en vez de en otra pantalla."},
+      {"skill": "mobile-android-design", "uso": "Lo usé para no parecer Material: el mundo manda. Aun así, todo es implementable en Compose: los filtros de relieve equivalen a Canvas con sombras y degradados, y la prensa es un spring de escala."}
+    ],
+    "por_que_no_es_ia": "Las pegatinas tienen física de material: borde troquelado, relieve iluminado, fieltro con pelusa, purpurina y una esquina despegada con su dorso, en lugar de iconos planos. Y la mecánica de las mitades, una pegatina que solo existe cuando las dos corren el mismo día, sale del objeto y no de una plantilla de gamificación."
+  },
+  {
+    "archivo": "2.html",
+    "titulo": "La seta del musgo",
+    "en_una_frase": "Vivís en una seta sobre un cojín de musgo: cada carrera trae gotas de rocío, hace brotar una planta y acerca el anochecer de luciérnagas.",
+    "concepto": "La pantalla es un jardín de bolsillo visto a ras de suelo, como lo vería un bichito: un boleto convertido en casa, con la ventana de Mei arriba en el sombrero y la de Cristina abajo en el pie, sobre un cojín de musgo con sus cápsulas y entre helechos. Sale del fairycore de verdad: la luz dorada que se cuela entre helechos, el rocío, las setas que brillan de noche (como la yakoh-take japonesa) y las casitas dentro de los árboles de Brambly Hedge. La luz no es violeta ni de purpurina: es la de una tarde en el bosque, miel y verde musgo. Encaja con ellas porque es plantitas, bichitos y magia tranquila, y porque cada carrera deja algo que crece.",
+    "jugabilidad": "Cada carrera da gotas de rocío (10 por km y 20 por salir) y hace brotar una planta según la distancia: trébol en las cortas, helecho en las medianas y dedalera en las largas. Así el jardín es el diario de lo corrido. El rocío se gasta en cositas para la seta: farolillo de bellota, columpio de hoja, tetera de dedal… Los km de las dos mueven el sol por un hilo de telaraña con 40 gotas, una por km, y el cielo pasa de la mañana a la tarde dorada. A los 40 anochece: salen las luciérnagas, brillan las setitas y brota una seta nueva, que es una habitación más. Si corréis el mismo día, se encienden las dos ventanas y queda colgada para siempre una guirnalda de rocío en la puerta.",
+    "estetica": "Ilustración vectorial a ras de suelo con luz de tarde que cambia de verdad (el cielo se interpola con los km), musgo y helechos generados con trazo propio, rocío brillante y una seta boleto castaña. Elsie Swash Caps, con su aire de cuento eduardiano, para los títulos, y Alegreya Sans, humanista y cálida, para el texto, sobre un panel verde musgo hondo.",
+    "como_funciona": [
+      "Correr → gotas de rocío (10/km + 20 por salir) y una planta que brota en el musgo según la distancia.",
+      "El progreso → el sol camina por un hilo de telaraña de 40 gotas; el día del jardín avanza con los km juntas y a los 40 llega el anochecer de luciérnagas.",
+      "Las casitas/el mundo → una sola seta para las dos (Mei arriba, Cristina abajo) que se decora con cositas compradas con rocío.",
+      "Compartir → la carrera de la otra enciende su ventana y Candelita trae su rocío; el mismo día, una guirnalda de rocío que se queda."
+    ],
+    "companera": "Candelita, una luciérnaga regordeta con sombrerito de bellota y el farol de la tripa siempre encendido. Revolotea alrededor de la seta, trae el rocío de cada carrera y vuela a ver cada brote nuevo. De día brilla poquito y al anochecer reúne a sus amigas. Nunca se apaga ni se pone triste: si no corréis, se queda dormitando en la dedalera.",
+    "inspiracion": [
+      {"referencia": "Mycena chlorophos, la «yakoh-take» (seta luminosa)", "url": "https://en.wikipedia.org/wiki/Mycena_chlorophos", "que_tomo": "Que el brillo mágico sea real: setitas pálidas que se encienden al anochecer, con una luz verde lima y no violeta."},
+      {"referencia": "Lista de hongos bioluminiscentes (foxfire)", "url": "https://www.wikipedia.org/wiki/List_of_bioluminescent_fungi", "que_tomo": "La paleta nocturna: verde musgo hondo con luz lima, en vez del violeta-azul genérico."},
+      {"referencia": "Brambly Hedge, de Jill Barklem", "url": "https://en.wikipedia.org/wiki/Brambly_Hedge", "que_tomo": "Las casas dentro de la naturaleza, con ventanitas, farolillos y detalle doméstico a escala diminuta."},
+      {"referencia": "10 organismos que brillan en la oscuridad (RHS)", "url": "https://www.rhs.org.uk/grow-app-articles/10-organisms-that-glow-in-the-dark", "que_tomo": "Las luciérnagas y los hongos luminosos del jardín real como recompensa del anochecer."}
+    ],
+    "paleta": ["#263D24", "#3E5F2E", "#6E8F3A", "#C9D66B", "#F0B13F", "#F6DDA0", "#8A4A2B", "#F1E4C8", "#D9568A", "#EAF77C"],
+    "tipografias": ["Elsie Swash Caps", "Alegreya Sans"],
+    "skills": [
+      {"skill": "impeccable (SKILL.md, craft-floor.md, new-work.md)", "uso": "Apliqué el aviso de new-work sobre el crema con serif de lo infantil: la superficie dominante es el verde musgo (estrategia drenched) y no el crema. Elegí luz o noche por la escena, una tarde en el bosque que avanza con los km, y no por categoría. Del craft-floor: texto secundario teñido de liquen sobre el musgo, nunca gris, y un único momento animado al recoger la carrera."},
+      {"skill": "ui-ux-pro-max (scripts/search.py)", "uso": "La paleta «forest nature night» devolvió índigo y violeta de app de sueño (#4338CA, #7C3AED): la descarté a propósito y construí la noche con verde musgo y lima de luciérnaga. Sus pautas de animación me hicieron limitar el movimiento continuo a pocos elementos suaves y respetar reduced-motion."},
+      {"skill": "frontend-design", "uso": "Primero la paleta (4-6 hex con nombre) y luego la revisé contra el brief. La tienda no es una rejilla de tarjetas: son piedrecitas irregulares. El texto es corto y en voz tierna («Recogerlo», «Volver a verlo»)."},
+      {"skill": "mobile-design", "uso": "La escena ocupa la mitad superior y todo lo tocable está en el panel inferior, al alcance del pulgar, con 48 px o más. A 375×812 se revisó que no hubiera desbordes."},
+      {"skill": "mobile-android-design", "uso": "Comprobé que fuera implementable en Compose: los helechos y el musgo son procedurales (Canvas con semilla fija), el cielo es un Brush animado por los km y Candelita usa InfiniteTransition. No uso componentes Material visibles."}
+    ],
+    "por_que_no_es_ia": "La metáfora del progreso es la propia luz del jardín: el sol recorre un hilo de telaraña con 40 gotas de rocío y el cielo cambia de verdad con los km. El fairycore se construye con biología real (boleto, cápsulas de musgo, dedaleras, setas luminosas) y una paleta de musgo y miel, no con violeta y purpurina de stock."
+  }
+]

@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bastidor de seda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Meow+Script&family=Andika:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#25304E;
+  --indigo-hondo:#1C253D;
+  --lino:#EADFC9;
+  --lino-claro:#F4ECDC;
+  --rosa:#C9466A;
+  --rosa-boton:#AE375A;
+  --azafran:#E2A02E;
+  --morera:#4E7A45;
+  --segura:#3D73A6;
+  --lapiz:#3F5F92;
+  --tinta:#222943;
+  --texto-suave:#BCC5DE;
+  --madera:#C8955E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Andika",system-ui,sans-serif;
+  color:var(--lino);
+  background-color:var(--indigo);
+  /* tela de algodón índigo: trama y urdimbre */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 1.5h6M0 4.5h6' stroke='%23ffffff' stroke-opacity='.035' stroke-width='1.2'/%3E%3Cpath d='M1.5 0v6M4.5 0v6' stroke='%23000000' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E");
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--azafran);color:var(--tinta)}
+.app{
+  height:100%;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:14px 16px 112px;
+  scrollbar-width:thin;
+  scrollbar-color:#46527a transparent;
+}
+:focus-visible{outline:2.5px dashed var(--azafran);outline-offset:3px;border-radius:6px}
+
+/* cabecera */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.top h1{
+  font-family:"Meow Script",cursive;font-weight:400;
+  font-size:38px;line-height:1;color:var(--lino-claro);letter-spacing:.01em;
+}
+.top p{font-size:13px;color:var(--texto-suave);margin-top:2px}
+.lata{
+  display:flex;align-items:center;gap:8px;min-height:48px;
+  padding:4px 12px 4px 6px;border-radius:30px;
+  background:var(--indigo-hondo);
+  border:1.5px dashed #56628a;
+}
+.lata svg{width:44px;height:40px;flex:none}
+.lata strong{font-size:22px;line-height:1;color:var(--lino-claro);font-variant-numeric:tabular-nums;display:block}
+.lata span{font-size:12px;color:var(--texto-suave);display:block}
+
+/* bastidor */
+.hoop-wrap{display:flex;justify-content:center;margin:4px -8px 0}
+#hoop{width:min(100%,372px);height:auto;display:block;overflow:visible}
+
+/* cinta métrica */
+.medida{margin-top:6px}
+.medida .leyenda{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.medida b{font-size:22px;color:var(--lino-claro)}
+.medida b small{font-size:14px;font-weight:400;color:var(--texto-suave)}
+.medida b{white-space:nowrap}
+.medida .falta{font-size:13px;line-height:1.35;color:var(--texto-suave);text-align:right;max-width:60%}
+#cinta{width:100%;height:auto;display:block;margin-top:4px}
+
+h2{
+  font-family:"Meow Script",cursive;font-weight:400;
+  font-size:30px;line-height:1;color:var(--lino-claro);
+  margin:26px 0 4px;
+}
+.sub{font-size:14px;color:var(--texto-suave);line-height:1.45;max-width:40ch}
+
+/* costurero */
+.patrones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.patron{
+  font:inherit;text-align:left;cursor:pointer;
+  background:var(--lino);color:var(--tinta);
+  border:none;border-radius:4px;
+  padding:6px 6px 8px;min-height:48px;
+  position:relative;
+  box-shadow:0 2px 3px rgba(10,14,30,.35);
+  transform:rotate(var(--r,0deg));
+}
+.patron::after{content:"";position:absolute;inset:4px;border:1.4px dashed rgba(34,41,67,.35);border-radius:2px;pointer-events:none}
+.patron svg{width:100%;height:auto;display:block}
+.patron .n{font-weight:700;font-size:14px;display:block;margin-top:2px;padding:0 4px}
+.patron .p{font-size:12.5px;display:flex;align-items:center;gap:4px;padding:0 4px;color:#47406a}
+.patron .p svg{width:14px;height:14px}
+.patron.activo{background:var(--lino-claro)}
+.patron.activo .p{color:#7f2a45}
+.patron[aria-pressed="true"]{outline:2.5px solid var(--azafran);outline-offset:2px}
+.lazo-nota{
+  display:flex;gap:10px;align-items:flex-start;margin-top:14px;
+  font-size:14px;line-height:1.45;color:var(--texto-suave);
+}
+.lazo-nota svg{flex:none;width:40px;height:30px;margin-top:2px}
+.lazo-nota b{color:var(--lino-claro)}
+
+/* lo último */
+.feed{list-style:none;margin-top:8px}
+.feed li{
+  display:flex;gap:12px;align-items:center;padding:10px 0;
+  background-image:linear-gradient(90deg,#6a76a0 0 6px,transparent 6px 10px);
+  background-size:10px 1.6px;background-repeat:repeat-x;background-position:0 100%;
+}
+.feed li:last-child{background:none}
+.feed .ico{flex:none;width:40px;height:40px}
+.feed .txt{font-size:15px;line-height:1.35}
+.feed .txt small{display:block;font-size:13px;color:var(--texto-suave)}
+.nota{
+  width:100%;font:inherit;color:var(--tinta);cursor:pointer;text-align:left;
+  display:flex;gap:12px;align-items:center;
+  background:var(--lino-claro);border:none;border-radius:3px;
+  padding:10px 14px 10px 10px;min-height:56px;margin-top:10px;
+  box-shadow:0 3px 4px rgba(8,12,28,.4);transform:rotate(-.8deg);
+  position:relative;
+}
+.nota::before{content:"";position:absolute;inset:4px;border:1.4px dashed rgba(201,70,106,.55);pointer-events:none}
+.nota svg{flex:none;width:34px;height:42px}
+.nota b{display:block;font-size:15.5px}
+.nota span{font-size:13.5px;color:#5a3550}
+.nota[disabled]{opacity:.0;height:0;min-height:0;padding:0;margin:0;overflow:hidden;transition:all .4s}
+
+/* acción principal */
+.cta-bar{
+  position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,var(--indigo) 70%,rgba(37,48,78,0));
+}
+.cta{
+  width:100%;min-height:60px;border:none;cursor:pointer;
+  font:700 19px/1 "Andika",sans-serif;color:#FFF5EE;letter-spacing:.01em;
+  background:var(--rosa-boton);border-radius:30px;position:relative;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 4px 8px rgba(10,14,30,.45);
+  transition:transform .15s ease-out;
+}
+.cta::before{content:"";position:absolute;inset:5px;border:1.6px dashed rgba(255,236,228,.75);border-radius:26px;pointer-events:none}
+.cta:active{transform:translateY(2px) scale(.99)}
+.cta svg{width:30px;height:22px}
+
+/* hoja inferior de celebración */
+.velo{position:fixed;inset:0;background:rgba(16,20,36,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{
+  position:fixed;left:8px;right:8px;bottom:8px;
+  background:var(--lino-claro);color:var(--tinta);
+  border-radius:22px 22px 18px 18px;padding:18px 20px 16px;
+  transform:translateY(115%);transition:transform .5s cubic-bezier(.2,.9,.25,1);
+  box-shadow:0 -6px 18px rgba(8,12,28,.35);
+}
+.hoja::before{content:"";position:absolute;inset:6px;border:1.6px dashed rgba(201,70,106,.5);border-radius:17px 17px 13px 13px;pointer-events:none}
+.hoja.on{transform:none}
+.hoja h3{font-family:"Meow Script",cursive;font-weight:400;font-size:34px;line-height:1.05;color:#8f2c4c}
+.hoja ul{list-style:none;margin:10px 0 14px;font-size:15px;line-height:1.5}
+.hoja li{display:flex;justify-content:space-between;gap:10px}
+.hoja li b{font-variant-numeric:tabular-nums}
+.hoja .total{border-top:1.6px dashed rgba(34,41,67,.3);margin-top:6px;padding-top:6px}
+.hoja button{
+  width:100%;min-height:52px;border:none;border-radius:26px;cursor:pointer;
+  font:700 17px "Andika",sans-serif;background:var(--indigo);color:var(--lino-claro);position:relative;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header class="top">
+    <div>
+      <h1>Nuestra huerta</h1>
+      <p>Mei en Madrid, Cristina en Granada</p>
+    </div>
+    <div class="lata" role="status" aria-live="polite" aria-label="Botones en la lata común">
+      <svg viewBox="0 0 44 40" aria-hidden="true">
+        <ellipse cx="22" cy="31" rx="18" ry="6" fill="#1a2238"/>
+        <path d="M4 18v12c0 3.5 8 6.5 18 6.5s18-3 18-6.5V18" fill="#6E89B8"/>
+        <path d="M4 22c0 3.5 8 6.5 18 6.5s18-3 18-6.5" fill="none" stroke="#9db3d8" stroke-width="1.2" stroke-dasharray="2 1.6"/>
+        <ellipse cx="22" cy="18" rx="18" ry="6.5" fill="#4b6496"/>
+        <ellipse cx="22" cy="18" rx="15.5" ry="5" fill="#2c3a5f"/>
+        <g>
+          <circle cx="14" cy="17" r="4" fill="#E2A02E"/><circle cx="12.8" cy="16.4" r=".8" fill="#7a5512"/><circle cx="15.2" cy="16.4" r=".8" fill="#7a5512"/><circle cx="12.8" cy="18" r=".8" fill="#7a5512"/><circle cx="15.2" cy="18" r=".8" fill="#7a5512"/>
+          <circle cx="23" cy="15" r="4.4" fill="#C9466A"/><circle cx="21.8" cy="15" r=".9" fill="#6b1d35"/><circle cx="24.2" cy="15" r=".9" fill="#6b1d35"/>
+          <circle cx="30" cy="18.5" r="3.6" fill="#F4ECDC"/><circle cx="29" cy="18.5" r=".7" fill="#8a7d63"/><circle cx="31" cy="18.5" r=".7" fill="#8a7d63"/>
+          <circle cx="20" cy="20.5" r="3" fill="#4E7A45"/><circle cx="20" cy="20.5" r=".8" fill="#20361c"/>
+        </g>
+      </svg>
+      <div><strong id="coins">240</strong><span>botones</span></div>
+    </div>
+  </header>
+
+  <section class="hoop-wrap">
+    <svg id="hoop" viewBox="-22 -22 404 404" role="img"
+      aria-label="El bastidor: un bordado con la casita de Mei en Madrid con su madroño, la casita de Cristina en Granada con su ciprés y su granado, y en medio una barraca de la huerta de Murcia con una morera y el río Segura. Un camino bordado une las tres casas; el gusano de seda va dando puntadas y ya ha bordado 23 de los 40 kilómetros. Arriba, dibujado a lápiz, espera el huerto de azahar.">
+    </svg>
+  </section>
+
+  <section class="medida" aria-label="Progreso juntas">
+    <div class="leyenda">
+      <b><span id="km">23</span> km <small>juntas</small></b>
+      <span class="falta" id="falta">Faltan 17 km para bordar el huerto de azahar</span>
+    </div>
+    <svg id="cinta" viewBox="0 0 358 46" aria-hidden="true"></svg>
+  </section>
+
+  <h2>Costurero</h2>
+  <p class="sub">Cada salida borda el patrón que está en el bastidor. Con los botones elegís qué se borda después.</p>
+  <div class="patrones">
+    <button class="patron activo" style="--r:-1.2deg" aria-label="Gallinita, en el bastidor: se borda en la próxima salida">
+      <svg viewBox="0 0 90 64" aria-hidden="true" id="mini-gallina"></svg>
+      <span class="n">Gallinita</span>
+      <span class="p">En el bastidor</span>
+    </button>
+    <button class="patron" style="--r:.8deg" aria-pressed="false" aria-label="Limonero, 120 botones">
+      <svg viewBox="0 0 90 64" aria-hidden="true" id="mini-limonero"></svg>
+      <span class="n">Limonero</span>
+      <span class="p"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#E2A02E"/><circle cx="5.3" cy="5.3" r="1" fill="#7a5512"/><circle cx="8.7" cy="5.3" r="1" fill="#7a5512"/><circle cx="5.3" cy="8.7" r="1" fill="#7a5512"/><circle cx="8.7" cy="8.7" r="1" fill="#7a5512"/></svg>120</span>
+    </button>
+    <button class="patron" style="--r:-.4deg" aria-pressed="false" aria-label="Barca del Segura, 150 botones">
+      <svg viewBox="0 0 90 64" aria-hidden="true" id="mini-barca"></svg>
+      <span class="n">Barca</span>
+      <span class="p"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#E2A02E"/><circle cx="5.3" cy="5.3" r="1" fill="#7a5512"/><circle cx="8.7" cy="5.3" r="1" fill="#7a5512"/><circle cx="5.3" cy="8.7" r="1" fill="#7a5512"/><circle cx="8.7" cy="8.7" r="1" fill="#7a5512"/></svg>150</span>
+    </button>
+  </div>
+  <div class="lazo-nota">
+    <svg viewBox="0 0 40 30" aria-hidden="true">
+      <path d="M20 14C12 4 3 6 4 13s10 6 16 1C26 19 37 20 36 13S28 4 20 14Z" fill="none" stroke="#C9466A" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M20 14C12 4 3 6 4 13s10 6 16 1" fill="none" stroke="#E2A02E" stroke-width="1.1" stroke-dasharray="2 2"/>
+      <path d="M19 15l-7 12M21 15l7 12" stroke="#C9466A" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M19 15l-7 12M21 15l7 12" stroke="#E2A02E" stroke-width="1" stroke-dasharray="2 2"/>
+      <circle cx="20" cy="14" r="2.6" fill="#E2A02E"/>
+    </svg>
+    <p><b>Si salís el mismo día</b>, vuestros dos hilos se trenzan en un cordoncillo y queda un lazo bordado en el camino, con botones de regalo para la lata.</p>
+  </div>
+
+  <h2>Lo último</h2>
+  <button class="nota" id="nota" aria-label="Cristina ha vuelto de correr. Toca para bordar su carrera en el bastidor">
+    <svg viewBox="0 0 34 42" aria-hidden="true">
+      <line x1="17" y1="10" x2="17" y2="40" stroke="#8d97ad" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="16.2" y1="12" x2="16.2" y2="38" stroke="#e8ecf3" stroke-width=".6"/>
+      <circle cx="17" cy="9" r="7.5" fill="#E2A02E"/>
+      <circle cx="14.5" cy="6.6" r="2.4" fill="#fff" opacity=".55"/>
+    </svg>
+    <div><b>Cristina ha vuelto de correr</b><span>Toca para bordar su carrera en el bastidor</span></div>
+  </button>
+  <ul class="feed" id="feed">
+    <li>
+      <svg class="ico" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 19C13 10 5 12 6 18s9 5 14 1C25 23 35 24 34 18S27 10 20 19Z" fill="none" stroke="#C9466A" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M20 19C27 10 35 12 34 18" fill="none" stroke="#E2A02E" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <path d="M19 20l-6 12M21 20l6 12" stroke="#E2A02E" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="20" cy="19" r="2.8" fill="#F4ECDC"/>
+      </svg>
+      <div class="txt">Jueves, lazo: salisteis las dos<small>Mei 2,0 km en Madrid y Cristina 2,6 km en Granada</small></div>
+    </li>
+    <li>
+      <svg class="ico" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="11" y="6" width="18" height="4" rx="1.5" fill="#C8955E"/><rect x="11" y="30" width="18" height="4" rx="1.5" fill="#C8955E"/>
+        <rect x="13" y="10" width="14" height="20" fill="#E2A02E"/>
+        <path d="M13 13h14M13 16h14M13 19h14M13 22h14M13 25h14M13 28h14" stroke="#b97d16" stroke-width=".8"/>
+        <path d="M27 20c6 2 6 8 1 10" fill="none" stroke="#E2A02E" stroke-width="1.4"/>
+      </svg>
+      <div class="txt">Martes, Cristina<small>5,4 km por Granada</small></div>
+    </li>
+    <li>
+      <svg class="ico" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="11" y="6" width="18" height="4" rx="1.5" fill="#C8955E"/><rect x="11" y="30" width="18" height="4" rx="1.5" fill="#C8955E"/>
+        <rect x="13" y="10" width="14" height="20" fill="#C9466A"/>
+        <path d="M13 13h14M13 16h14M13 19h14M13 22h14M13 25h14M13 28h14" stroke="#8f2c4c" stroke-width=".8"/>
+        <path d="M27 20c6 2 6 8 1 10" fill="none" stroke="#C9466A" stroke-width="1.4"/>
+      </svg>
+      <div class="txt">Lunes, Mei<small>3,1 km por Madrid</small></div>
+    </li>
+  </ul>
+</main>
+
+<div class="cta-bar">
+  <button class="cta" id="cta">
+    <svg viewBox="0 0 30 22" aria-hidden="true">
+      <path d="M3 15c0-4 2-9 5-10l3 3c2 2 5 2 7 1l2-1c3 2 6 3 7 6 .6 2-.4 3-2 3H5c-1.5 0-2-.7-2-2Z" fill="#FFE9DF"/>
+      <path d="M3 17h24" stroke="#AE375A" stroke-width="1.4" stroke-dasharray="2 1.5"/>
+      <path d="M12 9l2 3M15 8.5l2 3" stroke="#AE375A" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    Salir a correr
+  </button>
+</div>
+
+<div class="velo" id="velo"></div>
+<section class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-t" aria-hidden="true">
+  <h3 id="hoja-t">Cristina ha corrido 4,2 km</h3>
+  <ul>
+    <li><span>Por los kilómetros</span><b>+42 botones</b></li>
+    <li><span>Por salir</span><b>+20 botones</b></li>
+    <li><span>La gallinita ya está bordada</span><b>1 patrón</b></li>
+    <li class="total"><span>En la lata</span><b>302 botones</b></li>
+  </ul>
+  <button id="cerrar">Qué bonito</button>
+</section>
+
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+let seed = 11;
+function rnd(){ seed = (seed*16807) % 2147483647; return (seed-1)/2147483646; }
+const pick = a => a[(rnd()*a.length)|0];
+
+const S = document.getElementById('hoop');
+const defs = el('defs',{},S);
+defs.innerHTML = `
+  <pattern id="trama" width="3" height="3" patternUnits="userSpaceOnUse">
+    <rect width="3" height="3" fill="#EADFC9"/>
+    <path d="M0 .8h3" stroke="#cbbd9f" stroke-width=".7" opacity=".55"/>
+    <path d="M2.2 0v3" stroke="#fff8ea" stroke-width=".7" opacity=".6"/>
+  </pattern>
+  <filter id="grano" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+    <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .26  0 0 0 .35 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="relieve" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx=".5" dy=".9" stdDeviation=".55" flood-color="#3b2e18" flood-opacity=".45"/>
+  </filter>
+  <filter id="hilo" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.6 .25" numOctaves="1" seed="9" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1"/>
+  </filter>
+  <radialGradient id="sombraTela" cx="50%" cy="45%" r="55%">
+    <stop offset="78%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#4a3a20" stop-opacity=".22"/>
+  </radialGradient>
+  <linearGradient id="vetas" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D9A770"/><stop offset=".5" stop-color="#C08750"/><stop offset="1" stop-color="#D3A068"/>
+  </linearGradient>
+  <clipPath id="dentro"><circle cx="180" cy="180" r="159"/></clipPath>
+`;
+
+/* ---------- tela sobrante que asoma por fuera del aro ---------- */
+(function telaFuera(){
+  let d='';
+  const n=46;
+  for(let i=0;i<=n;i++){
+    const a=i/n*Math.PI*2, r=176+ (i%2? 4: -1) + rnd()*3;
+    const x=180+Math.cos(a)*r, y=180+Math.sin(a)*r;
+    d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+  }
+  el('path',{d:d+'Z',fill:'#d8cbb0'},S);
+  // pliegues
+  for(let i=0;i<n;i+=2){
+    const a=i/n*Math.PI*2+.03;
+    el('line',{x1:180+Math.cos(a)*168,y1:180+Math.sin(a)*168,x2:180+Math.cos(a)*179,y2:180+Math.sin(a)*179,stroke:'#b8a782','stroke-width':1.2,'stroke-linecap':'round',opacity:.7},S);
+  }
+})();
+
+/* ---------- lienzo ---------- */
+el('circle',{cx:180,cy:180,r:162,fill:'url(#trama)'},S);
+el('circle',{cx:180,cy:180,r:162,fill:'#fff',filter:'url(#grano)',opacity:.9},S);
+const W = el('g',{'clip-path':'url(#dentro)'},S); // mundo bordado
+const capaPatrones = el('g',{},W);
+const capaCamino = el('g',{},W);
+const capaFlores = el('g',{},W);
+const capaGusano = el('g',{},W);
+
+/* ---------- utilidades de bordado ---------- */
+let nClip=0;
+function satin(parent, d, o){
+  const {angle=0,gap=1.35,colors,outline,ow=.9,sheen=true} = o;
+  const g0 = el('g',{filter:'url(#relieve)'},parent);
+  const id='cl'+(nClip++);
+  const cp=el('clipPath',{id},defs); el('path',{d},cp);
+  const g=el('g',{'clip-path':`url(#${id})`},g0);
+  const tmp=el('path',{d},S); const b=tmp.getBBox(); tmp.remove();
+  const cx=b.x+b.width/2, cy=b.y+b.height/2, R=Math.hypot(b.width,b.height)/2+2;
+  const a=angle*Math.PI/180, dx=Math.cos(a), dy=Math.sin(a), nx=-dy, ny=dx;
+  for(let t=-R;t<=R;t+=gap){
+    const ox=cx+nx*t, oy=cy+ny*t, j1=(rnd()-.5)*.7, j2=(rnd()-.5)*.7;
+    el('line',{x1:(ox-dx*R+nx*j1).toFixed(2),y1:(oy-dy*R+ny*j1).toFixed(2),x2:(ox+dx*R+nx*j2).toFixed(2),y2:(oy+dy*R+ny*j2).toFixed(2),stroke:pick(colors),'stroke-width':(gap*1.12).toFixed(2)},g);
+    if(sheen && rnd()<.28) el('line',{x1:(ox-dx*R).toFixed(2),y1:(oy-dy*R).toFixed(2),x2:(ox+dx*R).toFixed(2),y2:(oy+dy*R).toFixed(2),stroke:'#fff','stroke-opacity':.22,'stroke-width':.35},g);
+  }
+  if(outline) el('path',{d,fill:'none',stroke:outline,'stroke-width':ow,'stroke-dasharray':'3 .7','stroke-linecap':'round','stroke-linejoin':'round'},g0);
+  return g0;
+}
+function nudo(parent,x,y,c,r=2){ // punto de nudo francés
+  const g=el('g',{filter:'url(#relieve)'},parent);
+  el('circle',{cx:x,cy:y,r,fill:c},g);
+  el('path',{d:`M${x-r*.7} ${y} q${r*.7} ${-r*.9} ${r*1.4} 0`,fill:'none',stroke:'#000','stroke-opacity':.25,'stroke-width':.45},g);
+  el('circle',{cx:x-r*.35,cy:y-r*.35,r:r*.35,fill:'#fff',opacity:.45},g);
+  return g;
+}
+function pespunte(parent,d,c,w=1.1,dash='3.2 1'){ return el('path',{d,fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#relieve)'},parent); }
+function margarita(parent,x,y,c,centro,size=1){ // puntada margarita (lazy daisy)
+  const g=el('g',{transform:`translate(${x} ${y}) scale(${size})`},parent);
+  const gg=el('g',{filter:'url(#relieve)'},g);
+  for(let i=0;i<5;i++){
+    const a=i*72+rnd()*10;
+    el('ellipse',{cx:0,cy:-3.6,rx:1.55,ry:3.1,fill:'none',stroke:c,'stroke-width':1.25,transform:`rotate(${a})`},gg);
+    el('line',{x1:0,y1:-6.9,x2:0,y2:-7.6,stroke:c,'stroke-width':.9,transform:`rotate(${a})`},gg);
+  }
+  nudo(g,0,0,centro,1.7);
+  return g;
+}
+function lapiz(parent,d,w=.8){ return el('path',{d,fill:'none',stroke:'#4f72a8','stroke-width':w,'stroke-dasharray':'1.6 1.4','stroke-linecap':'round',opacity:.85},parent); }
+
+/* ---------- zona por desbloquear: huerto de azahar, solo dibujado a lápiz ---------- */
+const zona = el('g',{},W);
+[[124,96,16],[180,74,20],[236,96,16]].forEach(([x,y,r])=>{
+  let d='';
+  for(let i=0;i<=14;i++){ const a=i/14*Math.PI*2, rr=r*(i%2?1.06:.94); d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr*.88).toFixed(1); }
+  lapiz(zona,d+'Z');
+  lapiz(zona,`M${x} ${y+r*.8} L${x} ${y+r+12}`);
+  for(let k=0;k<4;k++){ const a=rnd()*6.28, rr=r*.5*rnd(); const cx=x+Math.cos(a)*rr, cy=y+Math.sin(a)*rr; el('circle',{cx,cy,r:2.4,fill:'none',stroke:'#4f72a8','stroke-width':.7,opacity:.85},zona); }
+});
+lapiz(zona,'M104 116 L170 116 M190 116 L258 116');
+for(let x=108;x<=254;x+=10){ if(x>166&&x<194) continue; lapiz(zona,`M${x} 110 L${x} 120`); }
+lapiz(zona,'M170 108 L170 122 M190 108 L190 122 M170 112 Q180 104 190 112',1);
+const tz=el('text',{x:180,y:44,'text-anchor':'middle','font-family':'Andika','font-style':'italic','font-size':11.5,fill:'#3F5F92'},zona); tz.textContent='huerto de azahar';
+const tk=el('text',{x:202,y:132,'font-family':'Andika','font-size':10,fill:'#3F5F92'},zona); tk.textContent='40 km';
+
+/* ---------- el Segura: punto de cadeneta ---------- */
+function cadeneta(d,c,off){
+  const p=el('path',{d,fill:'none'},S); const L=p.getTotalLength();
+  const g=el('g',{filter:'url(#relieve)'},W);
+  for(let s=off;s<L;s+=4.4){
+    const a=p.getPointAtLength(s), b=p.getPointAtLength(Math.min(L,s+1));
+    const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+    el('ellipse',{cx:a.x.toFixed(1),cy:a.y.toFixed(1),rx:2.5,ry:1.35,fill:'none',stroke:c,'stroke-width':1.05,transform:`rotate(${ang.toFixed(1)} ${a.x.toFixed(1)} ${a.y.toFixed(1)})`},g);
+  }
+  p.remove();
+}
+cadeneta('M58 276 C100 312 140 316 180 316 C220 316 260 312 302 276','#3D73A6',0);
+cadeneta('M70 290 C110 322 145 326 180 326 C215 326 250 322 290 290','#6f9fcc',2);
+cadeneta('M86 304 C120 330 150 334 180 334 C210 334 240 330 274 304','#3D73A6',1);
+const tm=el('text',{x:180,y:349,'text-anchor':'middle','font-family':'Meow Script','font-size':15,fill:'#2f5e8c'},W); tm.textContent='Murcia';
+
+/* ---------- casita de Mei (Madrid) y su madroño ---------- */
+const mei = el('g',{},W);
+satin(mei,'M62 155 L116 153 L117 239 L61 239 Z',{angle:0,colors:['#E8AE8E','#E3A385','#EDB99C'],outline:'#a8664a'});
+satin(mei,'M55 157 L89 128 L123 157 Z',{angle:62,colors:['#B4513A','#A8472F','#BF5E44'],outline:'#7d2f1f'});
+satin(mei,'M103 140 L103 129 L110 129 L110 146 Z',{angle:90,colors:['#9b4230','#a84a35']});
+[[67,166],[95,166]].forEach(([x,y])=>{
+  satin(mei,`M${x+3} ${y} L${x+13} ${y} L${x+13} ${y+19} L${x+3} ${y+19} Z`,{angle:90,colors:['#2E3A63','#36446f']});
+  satin(mei,`M${x} ${y} L${x+3} ${y} L${x+3} ${y+19} L${x} ${y+19} Z`,{angle:90,colors:['#4E7A45','#5a8851'],sheen:false});
+  satin(mei,`M${x+13} ${y} L${x+16} ${y} L${x+16} ${y+19} L${x+13} ${y+19} Z`,{angle:90,colors:['#4E7A45','#5a8851'],sheen:false});
+  pespunte(mei,`M${x-2} ${y+19} L${x+18} ${y+19} M${x-2} ${y+14} L${x+18} ${y+14}`,'#2b2b3a',.9,'2.4 .8');
+  for(let k=0;k<=5;k++) pespunte(mei,`M${x-1+k*3.6} ${y+14} L${x-1+k*3.6} ${y+19}`,'#2b2b3a',.7,'5 0');
+  nudo(mei,x+2,y+12,'#C9466A',1.5); nudo(mei,x+14,y+12,'#d8566f',1.5);
+});
+satin(mei,'M80 239 L80 219 Q89 207 98 219 L98 239 Z',{angle:90,colors:['#6B3E2A','#7A4A33','#734430'],outline:'#3f2316'});
+satin(mei,'M66 200 L76 200 L76 212 L66 212 Z',{angle:90,colors:['#2E3A63','#36446f']});
+satin(mei,'M102 200 L112 200 L112 212 L102 212 Z',{angle:90,colors:['#2E3A63','#36446f']});
+// madroño
+satin(mei,'M30 203 C24 189 34 178 44 181 C55 178 60 193 54 204 C49 214 34 214 30 203Z',{angle:35,colors:['#4E7A45','#5C8A50','#45703D'],outline:'#2f4d2a'});
+pespunte(mei,'M42 211 L42 238 M42 222 L36 216','#6b4a2e',1.6,'4 .8');
+[[36,192],[46,188],[50,199],[39,203],[44,196],[33,197],[52,192]].forEach(([x,y])=>nudo(mei,x,y,'#D2403F',1.7));
+const tmei=el('text',{x:72,y:122,'text-anchor':'middle','font-family':'Meow Script','font-size':17,fill:'#A63657'},mei); tmei.textContent='Mei';
+
+/* ---------- casita de Cristina (Granada), ciprés y granado ---------- */
+const cri = el('g',{},W);
+satin(cri,'M318 238 C309 212 312 178 319 152 C326 178 330 212 322 238 Z',{angle:82,colors:['#2F5A3A','#36673F','#2a5034'],outline:'#1d3b25'});
+satin(cri,'M236 172 L305 171 L306 239 L235 239 Z',{angle:0,colors:['#FBF7EE','#F1EBDD','#FFFFFF'],outline:'#a69a80'});
+satin(cri,'M230 175 L240 160 L300 160 L311 175 Z',{angle:70,colors:['#B4513A','#A8472F','#BF5E44'],outline:'#7d2f1f'});
+satin(cri,'M262 239 L262 215 Q270 203 278 215 L278 239 Z',{angle:90,colors:['#3F6B3A','#4E7A45'],outline:'#24401f'});
+satin(cri,'M244 198 L244 188 Q249 181 254 188 L254 198Z',{angle:90,colors:['#2E3A63','#36446f']});
+satin(cri,'M286 198 L286 188 Q291 181 296 188 L296 198Z',{angle:90,colors:['#2E3A63','#36446f']});
+[[246,204,'#3D73A6'],[291,204,'#3D73A6']].forEach(([x,y,c])=>{ satin(cri,`M${x-3} ${y} L${x+5} ${y} L${x+4} ${y+6} L${x-2} ${y+6}Z`,{angle:0,colors:[c,'#4a80b3'],sheen:false}); nudo(cri,x-1,y-2,'#C9466A',1.6); nudo(cri,x+3,y-2.4,'#E2A02E',1.5); });
+// granado
+satin(cri,'M290 254 C284 242 292 232 302 235 C312 233 314 246 308 254 C304 260 294 260 290 254Z',{angle:-30,colors:['#4E7A45','#5C8A50','#45703D'],outline:'#2f4d2a'});
+[[295,244],[304,241],[301,252]].forEach(([x,y])=>{ nudo(cri,x,y,'#B8323B',2.6); pespunte(cri,`M${x-1} ${y-2.6} L${x} ${y-4} L${x+1} ${y-2.6}`,'#7a1f26',.7,'5 0'); });
+pespunte(cri,'M299 259 L299 263','#6b4a2e',1.4,'5 0');
+const tcri=el('text',{x:270,y:152,'text-anchor':'middle','font-family':'Meow Script','font-size':17,fill:'#855a08'},cri); tcri.textContent='Cristina';
+
+/* ---------- Murcia: barraca de la huerta y morera ---------- */
+const mur = el('g',{},W);
+satin(mur,'M152 266 L208 266 L208 293 L152 293 Z',{angle:0,colors:['#FBF7EE','#F1EBDD','#FFFFFF'],outline:'#a69a80'});
+satin(mur,'M143 269 L180 221 L217 269 Z',{angle:90,gap:1.25,colors:['#C9A25A','#BF9650','#D4B06A','#b88c45'],outline:'#7d5f2a'});
+pespunte(mur,'M150 259 L210 259 M157 250 L203 250 M164 241 L196 241','#8d6b30',.7,'2 1.2');
+satin(mur,'M174 293 L174 277 L186 277 L186 293Z',{angle:90,colors:['#3D73A6','#356a9c']});
+satin(mur,'M158 274 L166 274 L166 282 L158 282Z',{angle:90,colors:['#3D73A6','#356a9c']});
+satin(mur,'M194 274 L202 274 L202 282 L194 282Z',{angle:90,colors:['#3D73A6','#356a9c']});
+// morera
+satin(mur,'M110 248 C102 232 114 220 126 224 C138 220 148 234 142 248 C138 260 116 262 110 248Z',{angle:20,colors:['#4E7A45','#5C8A50','#3f6b38'],outline:'#2f4d2a'});
+pespunte(mur,'M126 257 L126 276','#6b4a2e',1.8,'4 .8');
+[[116,238],[124,232],[133,242],[128,249],[119,248],[137,234]].forEach(([x,y])=>nudo(mur,x,y,'#5A2A4A',1.6));
+
+/* ---------- patrón pendiente: la gallinita, a lápiz ---------- */
+const HEN_BODY='M114 290 C112 278 122 271 130 275 C134 266 143 267 142 276 C147 283 142 294 131 296 C123 297 116 295 114 290Z';
+const gLapizHen = el('g',{transform:'translate(22 -86)'},capaPatrones);
+lapiz(gLapizHen,HEN_BODY,1);
+lapiz(gLapizHen,'M136 268 q2 -5 5 -1 q2 -4 4 1',1);
+lapiz(gLapizHen,'M142 273 l5 1.5 l-5 1.5',1);
+lapiz(gLapizHen,'M124 296 l-1 6 M131 296 l1 6',1);
+const gHen = el('g',{opacity:0,transform:'translate(22 -86)'},capaPatrones);
+satin(gHen,HEN_BODY,{angle:-20,colors:['#FBF7EE','#F1EBDD','#FFFFFF'],outline:'#8a7d63'});
+satin(gHen,'M135 268 q2 -6 5 -1.5 q2.5 -4.5 4.5 1.5 l-1 2 l-8 .5Z',{angle:90,colors:['#C9384A','#D2443F']});
+satin(gHen,'M142 273 l5 1.5 l-5 1.8Z',{angle:0,colors:['#E2A02E']});
+pespunte(gHen,'M120 282 q6 6 14 2','#c9b996',.9,'2 .8');
+nudo(gHen,138,273,'#222943',1.1);
+pespunte(gHen,'M124 296 l-1 6 M131 296 l1 6','#E2A02E',1.1,'5 0');
+
+/* ---------- el camino: Madrid, Murcia, Granada y el huerto ---------- */
+const PATH='M89 242 C95 274 140 302 180 302 C222 302 262 282 271 242 C262 258 222 258 214 236 C206 214 210 192 198 170 C188 152 178 140 180 118';
+const guia = el('path',{d:PATH,fill:'none',stroke:'none'},capaCamino);
+const L = guia.getTotalLength();
+const TOTAL_KM = 40;
+const kmToLen = km => Math.min(L, km/TOTAL_KM*L);
+const STITCH=5.2, GAP=3.1, STEP=STITCH+GAP;
+
+// lápiz de transferencia en todo el recorrido (queda debajo)
+const lapizCamino = el('g',{},capaCamino);
+for(let s=0;s<L;s+=4){ const p=guia.getPointAtLength(s); el('circle',{cx:p.x.toFixed(1),cy:p.y.toFixed(1),r:.75,fill:'#4f72a8',opacity:.8,'data-s':s},lapizCamino); }
+const puntadas = el('g',{filter:'url(#relieve)'},capaCamino);
+
+function puntada(s){
+  const a=guia.getPointAtLength(s), b=guia.getPointAtLength(Math.min(L,s+STITCH));
+  const j=()=>((rnd()-.5)*.6).toFixed(2);
+  const g=el('g',{},puntadas);
+  el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'#C9466A','stroke-width':2.3,'stroke-linecap':'round',transform:`translate(${j()} ${j()})`},g);
+  el('line',{x1:a.x,y1:a.y-.5,x2:b.x,y2:b.y-.5,stroke:'#f2a3b7','stroke-width':.55,'stroke-linecap':'round',opacity:.85},g);
+  // tapa el lápiz bajo la puntada
+  lapizCamino.querySelectorAll('circle').forEach(c=>{ const cs=+c.dataset.s; if(cs>=s-1 && cs<=s+STEP) c.setAttribute('opacity','0'); });
+  return g;
+}
+let bordado = 0; // longitud bordada
+function bordarHasta(len){ while(bordado+STEP<=len+.01){ puntada(bordado); bordado+=STEP; } }
+
+/* ---------- flores: cada carrera deja una flor bordada junto al camino ---------- */
+function florEn(km, quien, lado, size=1){
+  const s=kmToLen(km)-1.5, p=guia.getPointAtLength(s), q=guia.getPointAtLength(Math.min(L,s+1));
+  const ang=Math.atan2(q.y-p.y,q.x-p.x), nx=-Math.sin(ang)*lado*11, ny=Math.cos(ang)*lado*11;
+  const c = quien==='mei' ? '#C9466A' : '#E2A02E';
+  const centro = quien==='mei' ? '#E2A02E' : '#C9466A';
+  return margarita(capaFlores,(p.x+nx).toFixed(1),(p.y+ny).toFixed(1),c,centro,size);
+}
+const runs=[[4.6,'cri',1],[9.9,'mei',-1],[13.0,'mei',1],[18.4,'cri',-1],[20.4,'mei',1],[23.0,'cri',1]];
+runs.forEach(([k,q,l])=>florEn(k,q,l));
+// lazo del jueves entre las dos flores
+(function lazo(){
+  const s=kmToLen(21.7), p=guia.getPointAtLength(s);
+  const g=el('g',{transform:`translate(${(p.x+12).toFixed(1)} ${(p.y+2).toFixed(1)}) scale(.55)`,filter:'url(#relieve)'},capaFlores);
+  el('path',{d:'M0 0C-8 -10 -17 -8 -16 -1S-6 5 0 0C6 5 17 6 16 -1S8 -10 0 0Z',fill:'none',stroke:'#C9466A','stroke-width':2.6,'stroke-linecap':'round'},g);
+  el('path',{d:'M0 0C6 5 17 6 16 -1S8 -10 0 0',fill:'none',stroke:'#E2A02E','stroke-width':2.6,'stroke-linecap':'round'},g);
+  el('path',{d:'M-1 1l-6 12M1 1l6 12',stroke:'#E2A02E','stroke-width':2.4,'stroke-linecap':'round'},g);
+  el('path',{d:'M-1 1l-6 12',stroke:'#C9466A','stroke-width':2.4,'stroke-linecap':'round'},g);
+  el('circle',{r:2.8,fill:'#F4ECDC'},g);
+})();
+
+/* ---------- la compañera: gusano de seda ---------- */
+const gus = el('g',{},capaGusano);
+const hiloSeda = el('path',{fill:'none',stroke:'#fff8ec','stroke-width':.7,opacity:.95},capaGusano);
+const cuerpo = el('g',{transform:'scale(-1.45 1.45)'},gus);
+satin(cuerpo,'M-19 4 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0Z',{angle:90,gap:1.1,colors:['#FBF6EA','#F2EAD8','#FFFFFF'],outline:'#b7a888',ow:.7});
+satin(cuerpo,'M-13 2 a6.3 6.3 0 1 0 12.6 0 a6.3 6.3 0 1 0 -12.6 0Z',{angle:90,gap:1.1,colors:['#FBF6EA','#F2EAD8','#FFFFFF'],outline:'#b7a888',ow:.7});
+satin(cuerpo,'M-5.5 0 a7.3 7.3 0 1 0 14.6 0 a7.3 7.3 0 1 0 -14.6 0Z',{angle:90,gap:1.1,colors:['#FBF6EA','#F2EAD8','#FFFFFF'],outline:'#b7a888',ow:.7});
+satin(cuerpo,'M3 -6 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0Z',{angle:90,gap:1.1,colors:['#FFFDF7','#F6EFE0','#FFFFFF'],outline:'#b7a888',ow:.7});
+pespunte(cuerpo,'M8 -13 Q6 -18 3 -20 M14 -13 Q16 -18 18 -20','#8a7d63',.8,'5 0');
+nudo(cuerpo,3,-20,'#C9466A',1.6); nudo(cuerpo,18,-20,'#C9466A',1.6);
+nudo(cuerpo,8,-7,'#222943',1.15); nudo(cuerpo,15,-7,'#222943',1.15);
+el('circle',{cx:6,cy:-3,r:1.8,fill:'#f2a3b7',opacity:.8},cuerpo); el('circle',{cx:17,cy:-3,r:1.8,fill:'#f2a3b7',opacity:.8},cuerpo);
+pespunte(cuerpo,'M10 -3.6 q1.6 1.6 3.2 0','#8f2c4c',.7,'5 0');
+margarita(cuerpo,11,-15,'#ffffff','#E2A02E',.55);
+gus.setAttribute('role','img');
+
+function ponerGusano(len){
+  const p=guia.getPointAtLength(Math.min(L,len)), u=guia.getPointAtLength(Math.max(0,len-STEP+GAP));
+  gus.setAttribute('transform',`translate(${(p.x+8).toFixed(1)} ${(p.y-13).toFixed(1)})`);
+  hiloSeda.setAttribute('d',`M${(p.x-8).toFixed(1)} ${(p.y-14).toFixed(1)} Q${((p.x+u.x)/2-4).toFixed(1)} ${(p.y+4).toFixed(1)} ${u.x.toFixed(1)} ${u.y.toFixed(1)}`);
+}
+
+[capaPatrones,capaCamino,capaFlores,capaGusano].forEach(g=>W.appendChild(g));
+/* ---------- estado inicial: 23 km ---------- */
+let km = 23;
+bordarHasta(kmToLen(km));
+ponerGusano(bordado);
+
+/* ---------- aro de madera con su tornillo ---------- */
+const aro = el('g',{},S);
+el('circle',{cx:180,cy:180,r:162,fill:'url(#sombraTela)'},aro);
+el('circle',{cx:180,cy:180,r:168,fill:'none',stroke:'#7c5128','stroke-width':12,opacity:.35,transform:'translate(1.5 3)'},aro);
+el('circle',{cx:180,cy:180,r:168,fill:'none',stroke:'url(#vetas)','stroke-width':11},aro);
+el('circle',{cx:180,cy:180,r:162.6,fill:'none',stroke:'#9c6a3a','stroke-width':1.2},aro);
+el('circle',{cx:180,cy:180,r:173.4,fill:'none',stroke:'#a87443','stroke-width':1},aro);
+for(let i=0;i<26;i++){
+  const a0=rnd()*Math.PI*2, a1=a0+.15+rnd()*.45, r=164+rnd()*8;
+  el('path',{d:`M${180+Math.cos(a0)*r} ${180+Math.sin(a0)*r} A${r} ${r} 0 0 1 ${180+Math.cos(a1)*r} ${180+Math.sin(a1)*r}`,fill:'none',stroke:pick(['#e6bd8a','#a9743f','#b98250']),'stroke-width':.7,opacity:.8},aro);
+}
+// tornillo de latón
+const tor = el('g',{},aro);
+el('path',{d:'M168 -6 L192 -6 L192 16 L168 16 Z',fill:'#C08A52',stroke:'#8a5a2c','stroke-width':1},tor);
+el('line',{x1:180,y1:-6,x2:180,y2:16,stroke:'#8a5a2c','stroke-width':1.2},tor);
+el('rect',{x:156,y:-1,width:48,height:7,rx:3.5,fill:'#C9A24A',stroke:'#8d6d22','stroke-width':.9},tor);
+for(let x=160;x<=200;x+=2.6) el('line',{x1:x,y1:-.5,x2:x,y2:5.5,stroke:'#8d6d22','stroke-width':.6},tor);
+el('circle',{cx:206,cy:2.5,r:6,fill:'#D9B65A',stroke:'#8d6d22','stroke-width':.9},tor);
+el('path',{d:'M203 2.5h6',stroke:'#8d6d22','stroke-width':1.2},tor);
+el('rect',{x:157,y:-.4,width:46,height:2,rx:1,fill:'#fff',opacity:.35},tor);
+
+/* ---------- cinta métrica ---------- */
+const C = document.getElementById('cinta');
+const X0=12, X1=346, kx=(X1-X0)/40;
+el('rect',{x:X0-1,y:14,width:X1-X0+2,height:22,rx:1.5,fill:'#000',opacity:.25,transform:'translate(1 2)'},C);
+el('rect',{x:X0-1,y:14,width:X1-X0+2,height:22,rx:1.5,fill:'#EEC24D'},C);
+el('rect',{x:X0-1,y:14,width:X1-X0+2,height:2,fill:'#f7dc86'},C);
+el('rect',{x:2,y:13,width:11,height:24,rx:1.5,fill:'#AEB6C4',stroke:'#7c8597','stroke-width':.8},C);
+el('circle',{cx:6,cy:25,r:1.4,fill:'#7c8597'},C);
+for(let k=0;k<=40;k++){
+  const x=X0+k*kx, big=k%5===0;
+  el('line',{x1:x,y1:14,x2:x,y2:big?24:19,stroke:'#3a2c0c','stroke-width':big?1:.6},C);
+  if(big && k>0 && k<40){ const t=el('text',{x:x,y:33.5,'text-anchor':'middle','font-family':'Andika','font-size':8.5,fill:'#3a2c0c'},C); t.textContent=k; }
+}
+const t40=el('text',{x:X1-3,y:33.5,'text-anchor':'end','font-family':'Andika','font-size':8.5,'font-weight':700,fill:'#7f2a45'},C); t40.textContent='40';
+const hiloCinta = el('line',{x1:X0,y1:27.5,x2:X0+km*kx,y2:27.5,stroke:'#C9466A','stroke-width':2.2,'stroke-linecap':'round','stroke-dasharray':'5 2.6'},C);
+const alfiler = el('g',{transform:`translate(${X0+km*kx} 0)`},C);
+el('line',{x1:0,y1:6,x2:1.5,y2:40,stroke:'#8d97ad','stroke-width':1.3,'stroke-linecap':'round'},alfiler);
+el('circle',{cx:0,cy:6,r:5.2,fill:'#C9466A'},alfiler);
+el('circle',{cx:-1.6,cy:4.3,r:1.7,fill:'#fff',opacity:.55},alfiler);
+
+/* ---------- mini patrones del costurero ---------- */
+function mini(id, draw){ const s=document.getElementById(id); el('rect',{width:90,height:64,fill:'none'},s); draw(s); }
+const lp=(s,d)=>el('path',{d,fill:'none',stroke:'#3F5F92','stroke-width':1.3,'stroke-dasharray':'2.4 1.8','stroke-linecap':'round'},s);
+mini('mini-gallina',s=>{ const g=el('g',{transform:'translate(-62 -246) scale(.95)'},s); lp(g,HEN_BODY.replace(/(\d+(\.\d+)?)/g,m=>m)); lp(g,'M136 268 q2 -5 5 -1 q2 -4 4 1'); lp(g,'M142 273 l5 1.5 l-5 1.5'); lp(g,'M124 296 l-1 6 M131 296 l1 6'); s.querySelector('g').setAttribute('transform','translate(-105 -312) scale(1.2)'); });
+mini('mini-limonero',s=>{ lp(s,'M45 54 L45 36'); lp(s,'M27 30 C22 16 36 8 45 12 C56 8 68 18 62 30 C58 40 32 42 27 30Z'); [[36,24],[50,20],[54,30],[42,32]].forEach(([x,y])=>lp(s,`M${x-3} ${y} a3 2.4 0 1 0 6 0 a3 2.4 0 1 0 -6 0`)); });
+mini('mini-barca',s=>{ lp(s,'M18 40 L72 40 L64 50 L26 50 Z'); lp(s,'M45 40 L45 14 L62 36 Z'); lp(s,'M10 56 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0'); });
+
+/* ---------- elegir patrón (solo marca la elección) ---------- */
+document.querySelectorAll('.patron:not(.activo)').forEach(b=>b.addEventListener('click',()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  document.querySelectorAll('.patron:not(.activo)').forEach(o=>o.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed',String(on));
+}));
+
+/* ---------- la interacción: llega la carrera de Cristina ---------- */
+const coinsEl=document.getElementById('coins'), kmEl=document.getElementById('km'), faltaEl=document.getElementById('falta');
+const nota=document.getElementById('nota'), hoja=document.getElementById('hoja'), velo=document.getElementById('velo');
+const fmt = n => n.toLocaleString('es-ES',{minimumFractionDigits: n%1?1:0, maximumFractionDigits:1});
+function contar(from,to,ms){ if(reduce){ coinsEl.textContent=to; return; } const t0=performance.now(); (function f(t){ const k=Math.min(1,(t-t0)/ms); coinsEl.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); })(t0); }
+
+let hecho=false;
+nota.addEventListener('click',()=>{
+  if(hecho) return; hecho=true;
+  const nuevo = 4.2, kmFin = km+nuevo, objetivo = kmToLen(kmFin);
+  nota.disabled = true;
+  document.getElementById('hoop').scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'});
+  const fin = () => {
+    // la gallinita se borda
+    gHen.style.transition = reduce ? 'none' : 'opacity 1.2s ease-out';
+    gHen.setAttribute('opacity',1); gLapizHen.setAttribute('opacity',0);
+    const f = florEn(kmFin,'cri',-1,1);
+    if(!reduce){ f.style.transformBox='fill-box'; f.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'}); }
+    contar(240,302,1300);
+    const act=document.querySelector('.patron.activo'); act.querySelector('.p').textContent='Bordada hoy'; act.setAttribute('aria-label','Gallinita, bordada hoy');
+    kmEl.textContent = fmt(kmFin);
+    faltaEl.textContent = `Faltan ${fmt(TOTAL_KM-kmFin)} km para bordar el huerto de azahar`;
+    hiloCinta.setAttribute('x2', X0+kmFin*kx);
+    alfiler.style.transition = reduce ? 'none' : 'transform 1s cubic-bezier(.2,.9,.25,1)';
+    alfiler.setAttribute('transform',`translate(${X0+kmFin*kx} 0)`);
+    const li=document.createElement('li');
+    li.innerHTML = `<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="6" width="18" height="4" rx="1.5" fill="#C8955E"/><rect x="11" y="30" width="18" height="4" rx="1.5" fill="#C8955E"/><rect x="13" y="10" width="14" height="20" fill="#E2A02E"/><path d="M13 13h14M13 16h14M13 19h14M13 22h14M13 25h14M13 28h14" stroke="#b97d16" stroke-width=".8"/><path d="M27 20c6 2 6 8 1 10" fill="none" stroke="#E2A02E" stroke-width="1.4"/></svg><div class="txt">Hoy, Cristina<small>4,2 km por Granada y una gallinita bordada</small></div>`;
+    document.getElementById('feed').prepend(li);
+    setTimeout(()=>{ velo.classList.add('on'); hoja.classList.add('on'); hoja.setAttribute('aria-hidden','false'); document.getElementById('cerrar').focus(); }, reduce?0:1300);
+  };
+  if(reduce){ bordarHasta(objetivo); ponerGusano(bordado); fin(); return; }
+  setTimeout(function paso(){
+    if(bordado+STEP<=objetivo+.01){ puntada(bordado); bordado+=STEP; ponerGusano(bordado); setTimeout(paso,110); }
+    else fin();
+  }, 650);
+});
+function cerrar(){ velo.classList.remove('on'); hoja.classList.remove('on'); hoja.setAttribute('aria-hidden','true'); }
+document.getElementById('cerrar').addEventListener('click',cerrar);
+velo.addEventListener('click',cerrar);
+document.getElementById('cta').addEventListener('click',()=>{
+  const b=document.getElementById('cta'); b.animate && !reduce && b.animate([{transform:'scale(1)'},{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:260});
+});
+})();
+</script>
+</body>
+</html>

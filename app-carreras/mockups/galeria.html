@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diecisiete mundos para correr juntas</title>
+<meta name="claude:search" content="Galería de 17 mockups interactivos de una app móvil de running convertida en juego cute y cottagecore. Cada propuesta muestra una pantalla de móvil que se puede tocar y una ficha con su idea, estética, jugabilidad e inspiración. Se puede marcar por separado la estética y la jugabilidad que más gustan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --fondo: #191816; --panel: #23211e; --linea: #3a3631; --texto: #f1ece3; --tenue: #b8afa2; --acento: #f2b134; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fondo); color: var(--texto); font: 400 16px/1.55 "Atkinson Hyperlegible", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  header { max-width: 1320px; margin: 0 auto; padding: 48px 24px 8px; }
+  h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.05; letter-spacing: -0.02em; }
+  header p { color: var(--tenue); max-width: 62ch; margin-top: 12px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .filtros button { font: inherit; font-weight: 700; color: var(--texto); background: transparent; border: 2px solid var(--linea); border-radius: 999px; padding: 10px 16px; min-height: 48px; cursor: pointer; }
+  .filtros button[aria-pressed="true"] { background: var(--texto); color: var(--fondo); border-color: var(--texto); }
+
+  .lista { max-width: 1320px; margin: 0 auto; padding: 24px; display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 600px), 1fr)); }
+  .prop { display: grid; grid-template-columns: auto 1fr; gap: 20px; background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 18px; align-items: start; }
+  .prop[hidden] { display: none; }
+  .movil { width: calc(390px * var(--s, .72)); height: calc(844px * var(--s, .72)); border-radius: 22px; overflow: hidden; background: #000; position: relative; box-shadow: 0 0 0 6px #0d0c0b; }
+  .movil iframe { width: 390px; height: 844px; border: 0; transform: scale(var(--s, .72)); transform-origin: 0 0; display: block; }
+  .vacio { width: 100%; height: 100%; display: grid; place-items: center; color: var(--tenue); text-align: center; padding: 20px; font-size: 14px; }
+  .num { font-weight: 700; color: var(--acento); font-size: 14px; }
+  .terr { color: var(--tenue); font-size: 14px; }
+  .ficha h2 { font-size: 24px; line-height: 1.1; margin: 4px 0 6px; letter-spacing: -0.01em; }
+  .frase { font-weight: 700; font-size: 17px; }
+  .ficha p, .ficha li { color: #ddd5c8; font-size: 15px; }
+  .ficha h3 { font-size: 13px; color: var(--tenue); margin: 14px 0 4px; font-weight: 700; }
+  .ficha ul { padding-left: 18px; }
+  .paleta { display: flex; gap: 4px; margin-top: 6px; }
+  .paleta i { width: 22px; height: 22px; border-radius: 4px; border: 1px solid #0006; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .acciones a, .acciones button { font: inherit; font-weight: 700; font-size: 15px; color: var(--texto); background: transparent; border: 2px solid var(--linea); border-radius: 10px; padding: 10px 14px; min-height: 48px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .acciones button[aria-pressed="true"] { border-color: var(--acento); color: var(--acento); }
+  .acciones svg { width: 18px; height: 18px; }
+  details summary { cursor: pointer; color: var(--tenue); font-size: 14px; margin-top: 12px; min-height: 32px; }
+  .resumen { position: sticky; bottom: 0; background: #0f0e0dee; border-top: 1px solid var(--linea); padding: 14px 24px; text-align: center; font-weight: 700; }
+  .resumen b { color: var(--acento); }
+  @media (max-width: 720px) {
+    .prop { grid-template-columns: 1fr; }
+    .movil { margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Diecisiete mundos para correr juntas</h1>
+  <p>Dos ideas de juego. Las diez primeras: un mundo compartido entre Madrid, Granada y Murcia por el que avanza una compañera con los kilómetros de las dos. Las cinco siguientes: la casita de toda la vida, que se decora con lo que ganáis corriendo. Y las dos últimas nacen de los juegos a los que Mei más ha jugado. Todas son interactivas; prueba a tocar. Puedes marcar por separado la estética que te gusta y el juego que te gusta: se pueden mezclar.</p>
+  <div class="filtros" role="group" aria-label="Filtrar por familia">
+    <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-f="baraja" aria-pressed="false">Primera propuesta</button>
+    <button type="button" data-f="taller" aria-pressed="false">Taller · hecho a mano</button>
+    <button type="button" data-f="partida" aria-pressed="false">Partida · videojuego</button>
+    <button type="button" data-f="estampa" aria-pressed="false">Estampa · ilustración impresa</button>
+    <button type="button" data-f="casita" aria-pressed="false">La casita · decorar</button>
+    <button type="button" data-f="juegos" aria-pressed="false">Basadas en sus juegos</button>
+    <button type="button" data-f="fav" aria-pressed="false">Mis marcadas</button>
+  </div>
+</header>
+<main class="lista" id="lista" aria-live="polite"></main>
+<div class="resumen" id="resumen">Aún no has marcado ninguna.</div>
+
+<template id="tpl">
+  <article class="prop">
+    <div class="movil"></div>
+    <div class="ficha">
+      <span class="num"></span> <span class="terr"></span>
+      <h2></h2>
+      <p class="frase"></p>
+      <h3>La idea</h3><p class="concepto"></p>
+      <h3>Estética</h3><p class="estetica"></p>
+      <h3>Jugabilidad</h3><p class="juego"></p><ul class="como"></ul>
+      <h3>La compañera</h3><p class="comp"></p>
+      <h3 class="tdj" hidden>Qué se toma del juego</h3><p class="tdj" hidden></p>
+      <details><summary>Inspiración, skills, paleta y tipografías</summary>
+        <h3>Inspiración</h3><ul class="insp"></ul>
+        <h3>Skills de diseño usadas</h3><ul class="skills"></ul>
+        <div class="paleta"></div>
+        <p class="tipos"></p>
+        <p class="noia"></p>
+      </details>
+      <div class="acciones">
+        <button type="button" class="fav" data-tipo="est" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Me gusta cómo se ve</span></button>
+        <button type="button" class="fav" data-tipo="jue" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Me gusta cómo se juega</span></button>
+        <a class="abrir" target="_blank" rel="noopener">Abrir a pantalla completa</a>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script>
+const FAMILIAS = { baraja: 'Primera propuesta', taller: 'Taller · hecho a mano', partida: 'Partida · videojuego', estampa: 'Estampa · ilustración impresa', casita: 'La casita · decorar', juegos: 'Basadas en los juegos de Mei' };
+const BARAJA = [{
+  archivo: 'mundo.html', titulo: 'La baraja de la huerta',
+  en_una_frase: 'Cada carrera es un naipe con una flor de la huerta, y la semana es la mano que tenéis.',
+  concepto: 'Mezcla la gramática de las cartas japonesas de flores (hanafuda) con la flora de la huerta murciana: azahar, almendro, granado. Cinco tintas planas con contorno negro. El valle está pintado arriba y la mano de la semana abajo; la próxima zona es un naipe boca abajo.',
+  como_funciona: ['Correr → recibes una carta según la distancia: lisa, con cinta, con animalito o de luz.', 'Al girarla brota un árbol en el valle y caen monedas al bote común.', 'Los km de las dos rellenan la cinta de papel hasta abrir la siguiente zona (el río).', 'Juntar ciertas cartas cuenta como logro.'],
+  companera: 'Por decidir (hada de azahar, fresa, abubilla o caracol con casita).',
+  inspiracion: ['Hanafuda (naipes japoneses de flores)', 'Huerta murciana y barracas', 'Reto «Nieve» de Samsung Health'],
+  paleta: ['#c0321f', '#1d1915', '#2d6a46', '#e8a92b', '#6a4c9c', '#f6f0e2'],
+  tipografias: ['Dela Gothic One', 'Zen Maru Gothic'],
+  skills: [{skill: 'impeccable', uso: 'Concept-seed y contrato de dirección; descartó el valle de acuarela genérico y fijó los estados como marcas físicas.'}, {skill: 'ui-ux-pro-max', uso: 'Propuso Fredoka/Nunito para juego cozy; se descartaron por ser el look por defecto.'}, {skill: 'frontend-design', uso: 'Evitar crema+serif+terracota y las etiquetas en versalitas.'}],
+  estetica: 'Naipes japoneses de flores con tintas planas y contorno negro, sobre un valle pintado.',
+  jugabilidad: 'Cada carrera te da un naipe cuyo rango depende de la distancia. Al girarlo brota un árbol y caen monedas al bote común, que se gasta en la tienda para decorar el valle. Los km de las dos abren zonas nuevas, y correr el mismo día da un lazo extra. Juntar ciertas cartas cuenta como logro.',
+  por_que_no_es_ia: 'Una gramática visual concreta (los naipes) con estados como marcas físicas: carta boca abajo, esquina doblada, cinta atada.'
+}];
+let favs; try { favs = new Set(JSON.parse(localStorage.getItem('favs-mundos') || '[]')); } catch { favs = new Set(); }
+const guarda = () => { try { localStorage.setItem('favs-mundos', JSON.stringify([...favs])); } catch {} };
+const lista = document.getElementById('lista');
+const tpl = document.getElementById('tpl');
+let n = 0;
+
+function pinta(familia, base, fichas) {
+  fichas.forEach(f => {
+    n++;
+    const id = base ? base.replace('propuestas/', '') + f.archivo : `${familia}/${f.archivo}`;
+    const el = tpl.content.firstElementChild.cloneNode(true);
+    el.dataset.familia = familia; el.dataset.id = id;
+    el.querySelector('.num').textContent = String(n).padStart(2, '0');
+    el.querySelector('.terr').textContent = FAMILIAS[familia];
+    el.querySelector('h2').textContent = f.titulo || 'Sin título';
+    el.querySelector('.frase').textContent = f.en_una_frase || '';
+    el.querySelector('.concepto').textContent = f.concepto || '';
+    el.querySelector('.estetica').textContent = f.estetica || '';
+    el.querySelector('.juego').textContent = f.jugabilidad || '';
+    (f.como_funciona || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; el.querySelector('.como').append(li); });
+    el.querySelector('.comp').textContent = f.companera || '';
+    if (f.que_tomamos_del_juego) { el.querySelectorAll('.tdj').forEach(x => x.hidden = false); el.querySelector('p.tdj').textContent = f.que_tomamos_del_juego; }
+    (f.inspiracion || []).forEach(t => {
+      const li = document.createElement('li');
+      if (typeof t === 'string') li.textContent = t;
+      else {
+        if (t.url) { const a = document.createElement('a'); a.href = t.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t.referencia; a.style.color = 'var(--acento)'; li.append(a); }
+        else li.append(t.referencia || '');
+        if (t.que_tomo) li.append(': ' + t.que_tomo);
+      }
+      el.querySelector('.insp').append(li);
+    });
+    (f.skills || []).forEach(t => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = t.skill; li.append(b, ': ' + (t.uso || '')); el.querySelector('.skills').append(li); });
+    (f.paleta || []).forEach(c => { const i = document.createElement('i'); i.style.background = c; i.title = c; el.querySelector('.paleta').append(i); });
+    el.querySelector('.tipos').textContent = (f.tipografias || []).length ? 'Tipografías: ' + f.tipografias.join(' + ') : '';
+    el.querySelector('.noia').textContent = f.por_que_no_es_ia ? 'Por qué no parece IA: ' + f.por_que_no_es_ia : '';
+    const url = base + f.archivo;
+    const ifr = document.createElement('iframe');
+    ifr.src = url; ifr.loading = 'lazy'; ifr.title = 'Mockup: ' + (f.titulo || '');
+    el.querySelector('.movil').append(ifr);
+    el.querySelector('.abrir').href = url;
+    el.querySelectorAll('.fav').forEach(fb => {
+      const k = fb.dataset.tipo + ':' + id;
+      fb.setAttribute('aria-pressed', favs.has(k));
+      fb.addEventListener('click', () => {
+        favs.has(k) ? favs.delete(k) : favs.add(k);
+        fb.setAttribute('aria-pressed', favs.has(k));
+        guarda(); resumen();
+      });
+    });
+    lista.append(el);
+  });
+}
+function hueco(familia, texto) {
+  const el = document.createElement('article'); el.className = 'prop'; el.dataset.familia = familia;
+  el.innerHTML = `<div class="movil"><div class="vacio"></div></div><div class="ficha"><span class="terr"></span><h2>En preparación</h2></div>`;
+  el.querySelector('.vacio').textContent = texto; el.querySelector('.terr').textContent = FAMILIAS[familia];
+  lista.append(el);
+}
+function resumen() {
+  const props = [...document.querySelectorAll('.prop[data-id]')];
+  const de = tipo => props.filter(p => favs.has(tipo + ':' + p.dataset.id)).map(p => p.querySelector('.num').textContent + ' ' + p.querySelector('h2').textContent);
+  const est = de('est'), jue = de('jue');
+  const r = document.getElementById('resumen');
+  if (!est.length && !jue.length) { r.textContent = 'Aún no has marcado ninguna.'; return; }
+  r.textContent = '';
+  if (est.length) { r.append('Cómo se ve: '); const b = document.createElement('b'); b.textContent = est.join(' · '); r.append(b, '   '); }
+  if (jue.length) { r.append('Cómo se juega: '); const b = document.createElement('b'); b.textContent = jue.join(' · '); r.append(b); }
+}
+function escala() {
+  document.querySelectorAll('.movil').forEach(m => {
+    const ancho = m.parentElement.clientWidth;
+    const s = window.innerWidth <= 720 ? Math.min(1, (ancho) / 390) : Math.min(.72, (ancho * .5) / 390);
+    m.style.setProperty('--s', s.toFixed(3));
+  });
+}
+document.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filtros button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('.prop').forEach(p => { p.hidden = !(f === 'todas' || p.dataset.familia === f || (f === 'fav' && (favs.has('est:' + p.dataset.id) || favs.has('jue:' + p.dataset.id)))); });
+}));
+(async () => {
+  pinta('baraja', '', BARAJA);
+  for (const [fam, dir] of [['taller', 'taller'], ['partida', 'partida'], ['estampa', 'estampa'], ['casita', 'casa-a'], ['casita', 'casa-b'], ['juegos', 'juego-ar'], ['juegos', 'juego-cs']]) {
+    try {
+      const r = await fetch(`propuestas/${dir}/fichas.json`, { cache: 'no-store' });
+      if (!r.ok) throw 0;
+      pinta(fam, `propuestas/${dir}/`, await r.json());
+    } catch { hueco(fam, 'Estas propuestas aún se están diseñando.'); }
+  }
+  escala(); resumen();
+  new ResizeObserver(escala).observe(document.body);
+})();
+</script>
+</body>
+</html>
